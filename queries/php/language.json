@@ -1,0 +1,45 @@
+{
+  "id": "php",
+  "name": "PHP",
+  "extensions": [
+    ".php"
+  ],
+  "grammar": "php.wasm",
+  "comments": [
+    "comment"
+  ],
+  "sigSkip": [
+    "attribute_list"
+  ],
+  "nameStrip": [
+    "^\\$"
+  ],
+  "overloads": false,
+  "docComments": "before",
+  "docIgnore": [
+    "phpcs:",
+    "@codingStandards",
+    "@phpstan-ignore",
+    "@psalm-suppress",
+    "@noinspection",
+    "@codeCoverageIgnore",
+    "#region",
+    "#endregion",
+    "region",
+    "endregion",
+    "TODO",
+    "FIXME",
+    "XXX",
+    "HACK"
+  ],
+  "docStrip": [
+    "\\{?@inherit[dD]oc\\}?",
+    "\\{@(?:see|link)\\s+(?:[^\\s}]+\\s+)?([^}]*[^\\s}])\\s*\\}",
+    "</?(?:a|b|i|em|strong|code|tt|u|sub|sup|var|kbd|samp|small|span|cite|q)\\b[^>]*>"
+  ],
+  "preamble": [
+    "php_tag"
+  ],
+  "resolver": "",
+  "scope": "dir"
+}

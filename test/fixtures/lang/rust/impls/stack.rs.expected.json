@@ -1,0 +1,23 @@
+{
+  "lang": "rust",
+  "pkg": null,
+  "defs": [
+    { "sym": "Stack", "kind": "type", "tag": "struct", "l0": 5, "l1": 8, "sig": "pub struct Stack<T>", "doc": "A last-in, first-out list.", "bases": ["fmt::Display:conforms", "Index:conforms", "IntoIterator:conforms", "Sync:conforms"], "parts": [[10, 28], [31, 35], [37, 44], [46, 52], [54, 61], [63, 64]] },
+    { "sym": "Stack.items", "kind": "member", "tag": "field", "l0": 7, "l1": 7, "sig": "items: Vec<T>" },
+    { "sym": "Stack.DEFAULT_CAPACITY", "kind": "member", "tag": "const", "l0": 11, "l1": 11, "sig": "pub const DEFAULT_CAPACITY: usize" },
+    { "sym": "Stack.new", "kind": "member", "tag": "method", "l0": 13, "l1": 15, "sig": "pub fn new() -> Self" },
+    { "sym": "Stack.push", "kind": "member", "tag": "method", "l0": 18, "l1": 27, "sig": "pub fn push(&mut self, value: T)", "doc": "Adds a value on top." },
+    { "sym": "Stack.len", "kind": "member", "tag": "method", "l0": 32, "l1": 34, "sig": "pub fn len(&self) -> usize" },
+    { "sym": "Stack.fmt", "kind": "member", "tag": "method", "l0": 38, "l1": 43, "sig": "fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result" },
+    { "sym": "Stack.Output", "kind": "type", "tag": "alias", "l0": 47, "l1": 47, "sig": "type Output" },
+    { "sym": "Stack.index", "kind": "member", "tag": "method", "l0": 49, "l1": 51, "sig": "fn index(&self, at: usize) -> &Self::Output" },
+    { "sym": "Stack.Item", "kind": "type", "tag": "alias", "l0": 55, "l1": 55, "sig": "type Item" },
+    { "sym": "Stack.IntoIter", "kind": "type", "tag": "alias", "l0": 56, "l1": 56, "sig": "type IntoIter" },
+    { "sym": "Stack.into_iter", "kind": "member", "tag": "method", "l0": 58, "l1": 60, "sig": "fn into_iter(self) -> Self::IntoIter" }
+  ],
+  "imports": [
+    { "line": 1, "spec": "std::fmt", "names": ["fmt"], "flags": [] },
+    { "line": 2, "spec": "std::ops::Index", "names": ["Index"], "flags": [] }
+  ],
+  "exports": []
+}

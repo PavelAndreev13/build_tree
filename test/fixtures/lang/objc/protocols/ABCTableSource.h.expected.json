@@ -1,0 +1,24 @@
+{
+  "lang": "objc",
+  "pkg": null,
+  "defs": [
+    { "sym": "ABCRow", "kind": "type", "tag": "protocol", "l0": 7, "l1": 10, "sig": "@protocol ABCRow <NSObject>", "doc": "One line of a table.", "bases": ["NSObject"] },
+    { "sym": "ABCRow.title", "kind": "member", "tag": "property", "l0": 8, "l1": 8, "sig": "@property (nonatomic, copy, readonly) NSString *title", "flags": ["bodiless"] },
+    { "sym": "ABCRow.select", "kind": "member", "tag": "method", "l0": 9, "l1": 9, "sig": "- (void)select", "flags": ["bodiless"] },
+    { "sym": "ABCTableSource", "kind": "type", "tag": "protocol", "l0": 14, "l1": 32, "sig": "@protocol ABCTableSource <NSObject, NSCopying>", "doc": "Tells a table what to show.", "bases": ["NSObject", "NSCopying"] },
+    { "sym": "ABCTableSource.numberOfRowsInTable%3A", "kind": "member", "tag": "method", "l0": 16, "l1": 16, "sig": "- (NSInteger)numberOfRowsInTable:(ABCTable *)table", "flags": ["bodiless"] },
+    { "sym": "ABCTableSource.table%3ArowAtIndex%3A", "kind": "member", "tag": "method", "l0": 17, "l1": 17, "sig": "- (id<ABCRow>)table:(ABCTable *)table rowAtIndex:(NSInteger)index", "flags": ["bodiless"] },
+    { "sym": "ABCTableSource.table%3ArowForKey%3A", "kind": "member", "tag": "method", "l0": 18, "l1": 18, "sig": "- (id<ABCRow>)table:(ABCTable *)table rowForKey:(NSString *)key", "flags": ["bodiless"] },
+    { "sym": "ABCTableSource.tableShouldReload%3A", "kind": "member", "tag": "method", "l0": 22, "l1": 22, "sig": "- (BOOL)tableShouldReload:(ABCTable *)table", "doc": "Asked before every reload.", "flags": ["bodiless"] },
+    { "sym": "ABCTableSource.defaultRowCount", "kind": "member", "tag": "method", "l0": 24, "l1": 24, "sig": "+ (NSInteger)defaultRowCount", "flags": ["bodiless"] },
+    { "sym": "ABCTableSource.table%3AdidTapRow%3A", "kind": "member", "tag": "method", "l0": 26, "l1": 26, "sig": "- (void)table:(ABCTable *)table didTapRow:(id<ABCRow>)row", "flags": ["bodiless"] },
+    { "sym": "ABCTableSource.theme", "kind": "member", "tag": "property", "l0": 30, "l1": 30, "sig": "@property (nonatomic, readonly, nullable) id<ABCTheme> theme", "flags": ["bodiless"] },
+    { "sym": "ABCMarker", "kind": "type", "tag": "protocol", "l0": 34, "l1": 36, "sig": "@protocol ABCMarker" },
+    { "sym": "ABCListSource", "kind": "type", "tag": "class", "l0": 39, "l1": 41, "sig": "@interface ABCListSource : NSObject <ABCTableSource>", "doc": "Rows kept in memory.", "bases": ["NSObject", "ABCTableSource:conforms"] },
+    { "sym": "ABCListSource.rows", "kind": "member", "tag": "property", "l0": 40, "l1": 40, "sig": "@property (nonatomic, copy) NSArray<id<ABCRow>> *rows" }
+  ],
+  "imports": [
+    { "line": 1, "spec": "Foundation/Foundation.h", "names": [], "flags": ["star"], "form": "system" }
+  ],
+  "exports": []
+}

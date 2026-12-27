@@ -1,0 +1,26 @@
+{
+  "lang": "swift",
+  "pkg": null,
+  "defs": [
+    { "sym": "SessionTests", "kind": "type", "tag": "class", "l0": 19, "l1": 28, "sig": "final class SessionTests: NSObject", "bases": ["NSObject"] },
+    { "sym": "SessionTests.session", "kind": "member", "tag": "property", "l0": 21, "l1": 21, "sig": "let session" },
+    { "sym": "SessionTests.testRefresh", "kind": "member", "tag": "method", "l0": 23, "l1": 27, "sig": "func testRefresh() async throws" },
+    { "sym": "SessionObserver", "kind": "type", "tag": "protocol", "l0": 30, "l1": 32, "sig": "protocol SessionObserver" },
+    { "sym": "SessionObserver.sessionDidEnd", "kind": "member", "tag": "method", "l0": 31, "l1": 31, "sig": "optional func sessionDidEnd()" }
+  ],
+  "imports": [
+    { "line": 3, "spec": "Foundation", "names": [], "flags": ["star"] },
+    { "line": 4, "spec": "os.log", "names": [], "flags": ["star"] },
+    { "line": 5, "spec": "Foundation", "names": ["URL"], "flags": [] },
+    { "line": 6, "spec": "Dispatch", "names": ["DispatchQueue"], "flags": [] },
+    { "line": 6, "spec": "Darwin.C", "names": ["fputs"], "flags": [] },
+    { "line": 7, "spec": "SessionKit", "names": [], "flags": ["star"] },
+    { "line": 8, "spec": "SharedModels", "names": [], "flags": ["reexport", "star"] },
+    { "line": 9, "spec": "LegacyNetworking", "names": [], "flags": ["star"] },
+    { "line": 10, "spec": "Metrics", "names": [], "flags": ["star"] },
+    { "line": 11, "spec": "SessionStorage", "names": [], "flags": ["star"] },
+    { "line": 14, "spec": "UIKit", "names": [], "flags": ["star"] },
+    { "line": 16, "spec": "AppKit", "names": [], "flags": ["star"] }
+  ],
+  "exports": []
+}

@@ -1,0 +1,40 @@
+{
+  "id": "rust",
+  "name": "Rust",
+  "extensions": [
+    ".rs"
+  ],
+  "grammar": "rust.wasm",
+  "comments": [
+    "line_comment",
+    "block_comment"
+  ],
+  "attributes": [
+    "attribute_item"
+  ],
+  "nameStrip": [
+    "(^|:)r#"
+  ],
+  "overloads": false,
+  "apart": [
+    "macro"
+  ],
+  "docComments": "before",
+  "docIgnore": [
+    "//!",
+    "/*!",
+    "SAFETY:",
+    "rustfmt",
+    "TODO",
+    "FIXME",
+    "XXX",
+    "HACK"
+  ],
+  "resolver": "rust",
+  "entry": [
+    "lib.rs",
+    "mod.rs",
+    "main.rs"
+  ],
+  "scope": "file"
+}

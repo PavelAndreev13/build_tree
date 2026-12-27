@@ -1,0 +1,23 @@
+{
+  "lang": "c",
+  "pkg": null,
+  "defs": [
+    { "sym": "COMMAND", "kind": "member", "tag": "macro", "l0": 27, "l1": 27, "sig": "#define COMMAND(name, help)" },
+    { "sym": "dispatch", "kind": "member", "tag": "function", "l0": 32, "l1": 39, "sig": "int dispatch(int id, int client)", "doc": "Run one command by its number." }
+  ],
+  "imports": [
+    { "line": 5, "spec": "stdio.h", "names": [], "flags": ["star"], "form": "system" },
+    { "line": 6, "spec": "sys/types.h", "names": [], "flags": ["star"], "form": "system" },
+    { "line": 7, "spec": "server.h", "names": [], "flags": ["star"] },
+    { "line": 8, "spec": "net/socket.h", "names": [], "flags": ["star"] },
+    { "line": 9, "spec": "../common/log.h", "names": [], "flags": ["star"] },
+    { "line": 10, "spec": "limits.h", "names": [], "flags": ["star"], "form": "system" },
+    { "line": 13, "spec": "winsock2.h", "names": [], "flags": ["star"], "form": "system" },
+    { "line": 15, "spec": "unistd.h", "names": [], "flags": ["star"], "form": "system" },
+    { "line": 19, "spec": "CONFIG_HEADER", "names": [], "flags": ["star"], "form": "macro" },
+    { "line": 21, "spec": "PLATFORM_HEADER(socket)", "names": [], "flags": ["star"], "form": "macro" },
+    { "line": 28, "spec": "commands.def", "names": [], "flags": ["star"] },
+    { "line": 36, "spec": "commands.def", "names": [], "flags": ["star"] }
+  ],
+  "exports": []
+}

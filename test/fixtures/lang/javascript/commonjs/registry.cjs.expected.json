@@ -1,0 +1,23 @@
+{
+  "lang": "javascript",
+  "pkg": null,
+  "defs": [
+    { "sym": "loadPlugin", "kind": "member", "tag": "function", "l0": 12, "l1": 17, "sig": "function loadPlugin(name)", "doc": "Loads a plugin manifest from disk.","flags":[]},
+    { "sym": "Registry", "kind": "type", "tag": "class", "l0": 19, "l1": 26, "sig": "class Registry","flags":[]},
+    { "sym": "Registry.items", "kind": "member", "tag": "field", "l0": 20, "l1": 20, "sig": "items","flags":[]},
+    { "sym": "Registry.load", "kind": "member", "tag": "method", "l0": 22, "l1": 25, "sig": "load(id)","flags":[]}
+  ],
+  "imports": [
+    { "line": 3, "spec": "fs", "alias": "fs", "names": [], "flags": ["dynamic"] },
+    { "line": 4, "spec": "node:path", "names": ["join", "resolve as resolvePath"], "flags": ["dynamic"] },
+    { "line": 5, "spec": "./env.cjs", "names": [], "flags": ["dynamic"] },
+    { "line": 8, "spec": "./trace.cjs", "names": [], "flags": ["dynamic"] },
+    { "line": 13, "spec": "js-yaml", "alias": "yaml", "names": [], "flags": ["dynamic", "lazy"] },
+    { "line": 14, "spec": "./merge.cjs", "names": ["merge"], "flags": ["dynamic", "lazy"] },
+    { "line": 23, "spec": "./registry-hooks.cjs", "names": [], "flags": ["dynamic", "lazy"] }
+  ],
+  "exports": [
+    { "name": "Registry", "local": "Registry", "line": 35 },
+    { "name": "loadPlugin", "local": "loadPlugin", "line": 36 }
+  ]
+}

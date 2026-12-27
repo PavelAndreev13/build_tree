@@ -1,0 +1,22 @@
+{
+  "lang": "rust",
+  "pkg": null,
+  "defs": [
+    { "sym": "kib", "kind": "member", "tag": "function", "l0": 3, "l1": 5, "sig": "pub const fn kib(n: u64) -> u64" },
+    { "sym": "read_raw", "kind": "member", "tag": "function", "l0": 8, "l1": 10, "sig": "pub(crate) unsafe fn read_raw(ptr: *const u8) -> u8", "doc": "Reads one byte." },
+    { "sym": "fetch", "kind": "member", "tag": "function", "l0": 12, "l1": 12, "sig": "pub async fn fetch(url: &str) -> String" },
+    { "sym": "on_signal", "kind": "member", "tag": "function", "l0": 14, "l1": 14, "sig": "pub extern \"C\" fn on_signal(code: i32) -> i32" },
+    { "sym": "configure", "kind": "member", "tag": "function", "l0": 16, "l1": 30, "sig": "fn configure( name: &str, retries: u32, verbose: bool, ) -> bool" },
+    { "sym": "merge_indexes", "kind": "member", "tag": "function", "l0": 32, "l1": 50, "sig": "pub fn merge_indexes<K, V, F>( primary: &HashMap<K, Vec<V>>, secondary: &HashMap<K, Vec<V>>, resolve_conflict: F, keep_empty_groups: bool, ) -> HashMap<K, Vec<V>> where K: Clone + Eq + std::hash::Hash, V: Clone + PartialEq, F: Fn(&K, &[V],…" },
+    { "sym": "r%23match", "kind": "member", "tag": "function", "l0": 52, "l1": 52, "sig": "pub fn r#match(text: &str) -> bool" },
+    { "sym": "NEXT", "kind": "member", "tag": "var", "l0": 54, "l1": 54, "sig": "pub static NEXT: fn(i32) -> i32" },
+    { "sym": "getter", "kind": "member", "tag": "macro", "l0": 57, "l1": 62, "sig": "macro_rules! getter", "doc": "Declares a getter that returns a constant." },
+    { "sym": "cos", "kind": "member", "tag": "function", "l0": 73, "l1": 73, "sig": "pub fn cos(x: f64) -> f64", "doc": "Cosine from the C library." },
+    { "sym": "signgam", "kind": "member", "tag": "var", "l0": 74, "l1": 74, "sig": "static signgam: i32" },
+    { "sym": "printf", "kind": "member", "tag": "function", "l0": 75, "l1": 75, "sig": "fn printf(format: *const i8, ...) -> i32" }
+  ],
+  "imports": [
+    { "line": 1, "spec": "std::collections::HashMap", "names": ["HashMap"], "flags": [] }
+  ],
+  "exports": []
+}

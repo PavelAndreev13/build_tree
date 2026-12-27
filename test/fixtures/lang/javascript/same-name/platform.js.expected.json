@@ -1,0 +1,17 @@
+{
+  "lang": "javascript",
+  "pkg": null,
+  "defs": [
+    { "sym": "storage", "kind": "member", "tag": "var", "l0": 2, "l1": 2, "sig": "var storage", "parts": [[4, 4]],"flags":[]},
+    { "sym": "Session", "kind": "type", "tag": "class", "l0": 31, "l1": 55, "sig": "export class Session", "flags": ["exported"] },
+    { "sym": "Session.token", "kind": "member", "tag": "property", "l0": 32, "l1": 34, "sig": "get token()", "parts": [[36, 38]], "flags": ["accessor"] },
+    { "sym": "Session.expiry", "kind": "member", "tag": "property", "l0": 40, "l1": 42, "sig": "set expiry(date)", "parts": [[44, 46]], "flags": ["accessor"] },
+    { "sym": "Session.from+6c40", "kind": "member", "tag": "method", "l0": 48, "l1": 50, "sig": "static from(json)","flags":[]},
+    { "sym": "Session.from", "kind": "member", "tag": "method", "l0": 52, "l1": 54, "sig": "from(other)","flags":[]},
+    { "sym": "Codec", "kind": "type", "tag": "class", "l0": 57, "l1": 65, "sig": "export class Codec", "flags": ["exported"] },
+    { "sym": "Codec.encode+8c6c", "kind": "member", "tag": "method", "l0": 58, "l1": 60, "sig": "static encode(value)","flags":[]},
+    { "sym": "Codec.encode", "kind": "member", "tag": "method", "l0": 62, "l1": 64, "sig": "encode(value, limit = 9324)","flags":[]}
+  ],
+  "imports": [],
+  "exports": []
+}

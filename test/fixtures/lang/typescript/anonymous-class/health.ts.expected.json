@@ -1,0 +1,16 @@
+{
+  "lang": "typescript",
+  "pkg": null,
+  "defs": [
+    { "sym": "default", "kind": "type", "tag": "class", "l0": 5, "l1": 22, "sig": "export default class extends BaseController implements Probe", "doc": "Liveness and readiness probes.", "bases": ["BaseController", "Probe:conforms"], "flags": ["exported"] },
+    { "sym": "default.startedAt", "kind": "member", "tag": "field", "l0": 7, "l1": 7, "sig": "private startedAt: number","flags":[]},
+    { "sym": "default.uptime", "kind": "member", "tag": "property", "l0": 9, "l1": 11, "sig": "get uptime(): number", "flags": ["accessor"] },
+    { "sym": "default.ping+ad6f", "kind": "member", "tag": "method", "l0": 13, "l1": 15, "sig": "static ping(): string","flags":[]},
+    { "sym": "default.ping", "kind": "member", "tag": "method", "l0": 17, "l1": 21, "sig": "ping(): string","flags":[]}
+  ],
+  "imports": [
+    { "line": 1, "spec": "./http", "names": ["Controller", "Get"], "flags": [] },
+    { "line": 2, "spec": "./base", "names": ["BaseController"], "flags": [] }
+  ],
+  "exports": []
+}

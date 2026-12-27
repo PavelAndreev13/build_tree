@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+.vitest/
+*.tgz
+*.log
+*.tsbuildinfo
+.env*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+# the index that this tool writes into a project
+.build_tree/
+# grammar binaries are copied from devDependencies by `npm run grammars` and checked against grammars/grammars.lock.json
+grammars/*.wasm

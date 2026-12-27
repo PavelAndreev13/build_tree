@@ -1,0 +1,24 @@
+{
+  "lang": "cpp",
+  "pkg": null,
+  "defs": [
+    {"sym":"LOCAL_CONFIG","kind":"member","tag":"macro","l0":11,"l1":11,"sig":"#define LOCAL_CONFIG"},
+    {"sym":"register_commands","kind":"member","tag":"function","l0":32,"l1":36,"sig":"void register_commands(Registry& registry)","doc":"Registers every command listed in commands.def."}
+  ],
+  "imports": [
+    {"line":2,"spec":"app.h","names":[],"flags":["star"]},
+    {"line":4,"spec":"chrono","names":[],"flags":["star"]},
+    {"line":5,"spec":"memory","names":[],"flags":["star"]},
+    {"line":6,"spec":"sys/types.h","names":[],"flags":["star"]},
+    {"line":8,"spec":"../net/socket.hpp","names":[],"flags":["star"]},
+    {"line":9,"spec":"log.h","names":[],"flags":["star"]},
+    {"line":12,"spec":"LOCAL_CONFIG","names":[],"flags":["star"]},
+    {"line":15,"spec":"winsock2.h","names":[],"flags":["star"]},
+    {"line":16,"spec":"platform/win32.h","names":[],"flags":["star"]},
+    {"line":18,"spec":"platform/posix.h","names":[],"flags":["star"]},
+    {"line":22,"spec":"legacy/codec.h","names":[],"flags":["star"]},
+    {"line":34,"spec":"commands.def","names":[],"flags":["star"]},
+    {"line":40,"spec":"app.inl","names":[],"flags":["star"]}
+  ],
+  "exports": []
+}

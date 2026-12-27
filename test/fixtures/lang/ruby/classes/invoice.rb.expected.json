@@ -1,0 +1,32 @@
+{
+  "lang": "ruby",
+  "pkg": null,
+  "defs": [
+    {"sym":"Billing","kind":"type","tag":"module","l0":3,"l1":78,"sig":"module Billing"},
+    {"sym":"Billing.Invoice","kind":"type","tag":"class","l0":5,"l1":77,"sig":"class Invoice < ApplicationRecord","doc":"One bill sent to a customer.","bases":["ApplicationRecord","Comparable:conforms","Taxable:conforms","Billing::Auditable:conforms","Forwardable:conforms","Tracing:conforms"]},
+    {"sym":"Billing.Invoice.LIMIT","kind":"member","tag":"const","l0":11,"l1":11,"sig":"LIMIT"},
+    {"sym":"Billing.Invoice.CURRENCIES","kind":"member","tag":"const","l0":12,"l1":12,"sig":"CURRENCIES"},
+    {"sym":"Billing.Invoice.@@count","kind":"member","tag":"field","l0":13,"l1":13,"sig":"@@count"},
+    {"sym":"Billing.Invoice.@registry","kind":"member","tag":"field","l0":14,"l1":14,"sig":"@registry"},
+    {"sym":"Billing.Invoice.id","kind":"member","tag":"property","l0":17,"l1":17,"sig":"attr_reader :id","doc":"Number printed on the bill.","flags":["accessor"]},
+    {"sym":"Billing.Invoice.note","kind":"member","tag":"property","l0":18,"l1":18,"sig":":note","flags":["accessor"]},
+    {"sym":"Billing.Invoice.total","kind":"member","tag":"property","l0":18,"l1":18,"sig":":total","flags":["accessor"]},
+    {"sym":"Billing.Invoice.status","kind":"member","tag":"property","l0":19,"l1":19,"sig":"attr_writer :status","flags":["accessor"]},
+    {"sym":"Billing.Invoice.ledger","kind":"member","tag":"property","l0":20,"l1":20,"sig":"private attr_reader :ledger","flags":["accessor"]},
+    {"sym":"Billing.Invoice.initialize","kind":"member","tag":"constructor","l0":26,"l1":29,"sig":"def initialize(id, ledger: Ledger.new)","doc":"Builds the object without saving it."},
+    {"sym":"Billing.Invoice.build","kind":"member","tag":"method","l0":31,"l1":33,"sig":"def self.build(attrs)"},
+    {"sym":"Billing.Invoice.overdue","kind":"member","tag":"method","l0":37,"l1":39,"sig":"def overdue(on: Date.today)","doc":"Bills whose date has passed."},
+    {"sym":"Billing.Invoice.gateway","kind":"member","tag":"property","l0":41,"l1":41,"sig":"attr_accessor :gateway","flags":["accessor"]},
+    {"sym":"Billing.Invoice.paid%3F","kind":"member","tag":"method","l0":44,"l1":44,"sig":"def paid?"},
+    {"sym":"Billing.Invoice.close%21","kind":"member","tag":"method","l0":48,"l1":56,"sig":"def close!"},
+    {"sym":"Billing.Invoice.table_key","kind":"member","tag":"method","l0":58,"l1":60,"sig":"private_class_method def self.table_key"},
+    {"sym":"Billing.Invoice.number%3D","kind":"member","tag":"method","l0":64,"l1":66,"sig":"def number=(value)"},
+    {"sym":"Billing.Invoice.Line","kind":"type","tag":"class","l0":68,"l1":70,"sig":"class Line"},
+    {"sym":"Billing.Invoice.Line.amount","kind":"member","tag":"property","l0":69,"l1":69,"sig":":amount","flags":["accessor"]},
+    {"sym":"Billing.Invoice.Line.price","kind":"member","tag":"property","l0":69,"l1":69,"sig":":price","flags":["accessor"]},
+    {"sym":"Billing.Invoice.Rounding","kind":"type","tag":"module","l0":72,"l1":76,"sig":"module Rounding"},
+    {"sym":"Billing.Invoice.Rounding.round_up","kind":"member","tag":"method","l0":75,"l1":75,"sig":"def round_up(value)"}
+  ],
+  "imports": [],
+  "exports": []
+}

@@ -1,0 +1,31 @@
+{
+  "lang": "c_sharp",
+  "pkg": "Contoso.Web",
+  "defs": [
+    { "sym": "Startup", "kind": "type", "tag": "class", "l0": 29, "l1": 39, "sig": "public static class Startup" },
+    { "sym": "Startup.ReadHeaders", "kind": "member", "tag": "method", "l0": 31, "l1": 38, "sig": "public static Headers ReadHeaders(Endpoint endpoint)" },
+    { "sym": "Defaults", "kind": "type", "tag": "class", "l0": 43, "l1": 46, "sig": "internal static class Defaults" },
+    { "sym": "Defaults.Port", "kind": "member", "tag": "const", "l0": 45, "l1": 45, "sig": "public const int Port" },
+    { "sym": "Probe", "kind": "type", "tag": "class", "l0": 54, "l1": 57, "sig": "public static class Probe" },
+    { "sym": "Probe.PingAsync", "kind": "member", "tag": "method", "l0": 56, "l1": 56, "sig": "public static Task<bool> PingAsync(string url)" }
+  ],
+  "imports": [
+    { "line": 2, "spec": "Legacy", "names": [], "flags": [], "form": "extern" },
+    { "line": 4, "spec": "System.Linq", "names": [], "flags": ["star"], "form": "global" },
+    { "line": 5, "spec": "System.Math", "names": [], "flags": ["star"], "form": "global static" },
+    { "line": 6, "spec": "System.Text.Json.JsonSerializer", "alias": "Json", "names": [], "flags": [], "form": "global" },
+    { "line": 8, "spec": "System", "names": [], "flags": ["star"] },
+    { "line": 9, "spec": "System.IO", "names": [], "flags": ["star"] },
+    { "line": 10, "spec": "System.Globalization.CultureInfo", "names": [], "flags": ["star"], "form": "static" },
+    { "line": 11, "spec": "System.Environment", "alias": "Env", "names": [], "flags": [] },
+    { "line": 12, "spec": "System.Collections.Generic.Dictionary<string, string>", "alias": "Headers", "names": [], "flags": [] },
+    { "line": 14, "spec": "Legacy::Contoso.Billing", "names": [], "flags": ["star"] },
+    { "line": 15, "spec": "global::Contoso.Web.Routing", "names": [], "flags": ["star"] },
+    { "line": 17, "spec": "System.Collections.Frozen", "names": [], "flags": ["star"] },
+    { "line": 19, "spec": "System.Collections.Immutable", "names": [], "flags": ["star"] },
+    { "line": 26, "spec": "Hosting", "names": [], "flags": ["star"] },
+    { "line": 27, "spec": "Contoso.Diagnostics.Logger", "alias": "Log", "names": [], "flags": [] },
+    { "line": 52, "spec": "System.Threading.Tasks", "names": [], "flags": ["star"] }
+  ],
+  "exports": []
+}

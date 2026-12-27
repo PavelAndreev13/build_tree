@@ -1,0 +1,37 @@
+{
+  "lang": "python",
+  "pkg": null,
+  "doc": "Service configuration.",
+  "docLine": 1,
+  "defs": [
+    { "sym": "DEBUG", "kind": "member", "tag": "var", "l0": 7, "l1": 7, "sig": "DEBUG", "parts": [[45, 45]],"flags":[]},
+    { "sym": "TIMEOUT", "kind": "member", "tag": "var", "l0": 8, "l1": 8, "sig": "TIMEOUT: float","flags":[]},
+    { "sym": "API_URL", "kind": "member", "tag": "var", "l0": 9, "l1": 9, "sig": "API_URL: str","flags":[]},
+    { "sym": "RETRY_CODES", "kind": "member", "tag": "var", "l0": 10, "l1": 13, "sig": "RETRY_CODES","flags":[]},
+    { "sym": "on_event", "kind": "member", "tag": "var", "l0": 14, "l1": 14, "sig": "on_event","flags":[]},
+    { "sym": "π", "kind": "member", "tag": "var", "l0": 15, "l1": 15, "sig": "π","flags":[]},
+    { "sym": "__all__", "kind": "member", "tag": "var", "l0": 16, "l1": 16, "sig": "__all__","flags":[]},
+    { "sym": "log", "kind": "member", "tag": "var", "l0": 19, "l1": 19, "sig": "log","flags":[]},
+    { "sym": "SEPARATOR", "kind": "member", "tag": "var", "l0": 27, "l1": 27, "sig": "SEPARATOR", "parts": [[30, 30]],"flags":[]},
+    { "sym": "NEWLINE", "kind": "member", "tag": "var", "l0": 28, "l1": 28, "sig": "NEWLINE","flags":[]},
+    { "sym": "orjson", "kind": "member", "tag": "var", "l0": 35, "l1": 35, "sig": "orjson","flags":[]},
+    { "sym": "HAS_ORJSON", "kind": "member", "tag": "var", "l0": 36, "l1": 36, "sig": "HAS_ORJSON", "parts": [[38, 38]],"flags":[]},
+    { "sym": "LOADED", "kind": "member", "tag": "var", "l0": 40, "l1": 40, "sig": "LOADED","flags":[]},
+    { "sym": "HOME", "kind": "member", "tag": "var", "l0": 43, "l1": 43, "sig": "HOME: str","flags":[]},
+    { "sym": "Limits", "kind": "type", "tag": "class", "l0": 48, "l1": 67, "sig": "class Limits","flags":[]},
+    { "sym": "Limits.MAX_ITEMS", "kind": "member", "tag": "field", "l0": 49, "l1": 49, "sig": "MAX_ITEMS","flags":[]},
+    { "sym": "Limits.max_bytes", "kind": "member", "tag": "field", "l0": 50, "l1": 50, "sig": "max_bytes: int","flags":[]},
+    { "sym": "Limits.owner", "kind": "member", "tag": "field", "l0": 51, "l1": 51, "sig": "owner: str","flags":[]},
+    { "sym": "Limits.MAX_DEPTH", "kind": "member", "tag": "field", "l0": 55, "l1": 55, "sig": "MAX_DEPTH", "parts": [[57, 57]],"flags":[]},
+    { "sym": "Limits.SOFT_LIMIT", "kind": "member", "tag": "field", "l0": 62, "l1": 62, "sig": "SOFT_LIMIT","flags":[]},
+    { "sym": "Limits.CPU_COUNT", "kind": "member", "tag": "field", "l0": 65, "l1": 65, "sig": "CPU_COUNT: int", "parts": [[67, 67]],"flags":[]}
+  ],
+  "imports": [
+    { "line": 3, "spec": "contextlib", "names": [], "flags": [] },
+    { "line": 4, "spec": "logging", "names": [], "flags": [] },
+    { "line": 5, "spec": "os", "names": [], "flags": [] },
+    { "line": 33, "spec": "orjson", "names": [], "flags": [] },
+    { "line": 60, "spec": "resource", "names": [], "flags": [] }
+  ],
+  "exports": []
+}

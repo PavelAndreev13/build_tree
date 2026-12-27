@@ -1,0 +1,21 @@
+{
+  "lang": "c",
+  "pkg": null,
+  "defs": [
+    { "sym": "QUEUE_DEFAULT_SLOTS", "kind": "member", "tag": "macro", "l0": 12, "l1": 12, "sig": "#define QUEUE_DEFAULT_SLOTS", "doc": "Slots of a queue created without a size." },
+    { "sym": "queue", "kind": "type", "tag": "struct", "l0": 15, "l1": 15, "sig": "struct queue", "doc": "A bounded queue of pointers. The layout is private to queue.c.", "flags": ["bodiless"] },
+    { "sym": "queue_cursor_t", "kind": "type", "tag": "alias", "l0": 18, "l1": 18, "sig": "typedef struct queue_cursor queue_cursor_t", "doc": "Position of a reader inside a queue." },
+    { "sym": "queue_free_fn", "kind": "type", "tag": "alias", "l0": 21, "l1": 21, "sig": "typedef void (*queue_free_fn)(void *item, void *context)", "doc": "Called for every item left in a queue when it is freed." },
+    { "sym": "queue_total_pushed", "kind": "member", "tag": "var", "l0": 24, "l1": 24, "sig": "extern unsigned long queue_total_pushed", "doc": "Items pushed since the program started.", "flags": ["bodiless"] },
+    { "sym": "queue_new", "kind": "member", "tag": "function", "l0": 31, "l1": 31, "sig": "struct queue *queue_new(size_t slots, queue_free_fn free_item)", "doc": "Create a queue.", "flags": ["bodiless"] },
+    { "sym": "queue_free", "kind": "member", "tag": "function", "l0": 35, "l1": 35, "sig": "void queue_free(struct queue *q)", "flags": ["bodiless"] },
+    { "sym": "queue_pop", "kind": "member", "tag": "function", "l0": 37, "l1": 37, "sig": "queue_pop(struct queue *q, void **item)", "flags": ["bodiless"] },
+    { "sym": "queue_push", "kind": "member", "tag": "function", "l0": 37, "l1": 37, "sig": "queue_push(struct queue *q, void *item)", "flags": ["bodiless"] },
+    { "sym": "queue_panic", "kind": "member", "tag": "function", "l0": 40, "l1": 41, "sig": "void queue_panic(const char *fmt, ...)", "doc": "Report a broken queue and stop.", "flags": ["bodiless"] },
+    { "sym": "queue_dump", "kind": "member", "tag": "function", "l0": 45, "l1": 45, "sig": "void queue_dump(const struct queue *q)", "flags": ["bodiless"] }
+  ],
+  "imports": [
+    { "line": 5, "spec": "stddef.h", "names": [], "flags": ["star"], "form": "system" }
+  ],
+  "exports": []
+}

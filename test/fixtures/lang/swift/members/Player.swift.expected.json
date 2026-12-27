@@ -1,0 +1,30 @@
+{
+  "lang": "swift",
+  "pkg": null,
+  "defs": [
+    { "sym": "Clamped", "kind": "type", "tag": "struct", "l0": 2, "l1": 9, "sig": "struct Clamped", "doc": "Keeps a number inside a range." },
+    { "sym": "Clamped.value", "kind": "member", "tag": "property", "l0": 4, "l1": 4, "sig": "private var value" },
+    { "sym": "Clamped.wrappedValue", "kind": "member", "tag": "property", "l0": 5, "l1": 8, "sig": "var wrappedValue: Int" },
+    { "sym": "Player", "kind": "type", "tag": "class", "l0": 11, "l1": 78, "sig": "public class Player" },
+    { "sym": "Player.volume", "kind": "member", "tag": "property", "l0": 14, "l1": 14, "sig": "var volume: Int" },
+    { "sym": "Player.balance", "kind": "member", "tag": "property", "l0": 15, "l1": 16, "sig": "private(set) var balance: Int" },
+    { "sym": "Player.shared", "kind": "member", "tag": "property", "l0": 17, "l1": 17, "sig": "static let shared" },
+    { "sym": "Player.defaultName", "kind": "member", "tag": "property", "l0": 18, "l1": 18, "sig": "class var defaultName: String" },
+    { "sym": "Player.parent", "kind": "member", "tag": "property", "l0": 19, "l1": 19, "sig": "weak var parent: Player?" },
+    { "sym": "Player.id", "kind": "member", "tag": "property", "l0": 20, "l1": 20, "sig": "let id: Int" },
+    { "sym": "Player.speed", "kind": "member", "tag": "property", "l0": 21, "l1": 21, "sig": "speed" },
+    { "sym": "Player.pitch", "kind": "member", "tag": "property", "l0": 21, "l1": 21, "sig": "pitch" },
+    { "sym": "Player.title", "kind": "member", "tag": "property", "l0": 25, "l1": 30, "sig": "var title: String", "doc": "The title on screen." },
+    { "sym": "Player.queue", "kind": "member", "tag": "property", "l0": 32, "l1": 37, "sig": "lazy var queue: [Int]" },
+    { "sym": "Player.duration", "kind": "member", "tag": "property", "l0": 39, "l1": 45, "sig": "var duration: Double" },
+    { "sym": "Player.init+01d3", "kind": "member", "tag": "constructor", "l0": 47, "l1": 50, "sig": "init(id: Int = 0)" },
+    { "sym": "Player.init+c4ec", "kind": "member", "tag": "constructor", "l0": 52, "l1": 55, "sig": "convenience init?(name: String)" },
+    { "sym": "Player.deinit", "kind": "member", "tag": "destructor", "l0": 57, "l1": 59, "sig": "deinit" },
+    { "sym": "Player.subscript", "kind": "member", "tag": "subscript", "l0": 61, "l1": 64, "sig": "subscript(dynamicMember key: String) -> Int" },
+    { "sym": "Player.play", "kind": "member", "tag": "method", "l0": 66, "l1": 73, "sig": "public final func play(at index: Int) -> Bool" },
+    { "sym": "Player.redraw", "kind": "member", "tag": "method", "l0": 75, "l1": 75, "sig": "private func redraw()" },
+    { "sym": "Player.reset", "kind": "member", "tag": "method", "l0": 77, "l1": 77, "sig": "static func reset()" }
+  ],
+  "imports": [],
+  "exports": []
+}

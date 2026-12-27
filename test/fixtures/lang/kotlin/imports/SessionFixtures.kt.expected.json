@@ -1,0 +1,23 @@
+{
+  "lang": "kotlin",
+  "pkg": "com.acme.in.session",
+  "defs": [
+    {"sym": "RoleEntry", "kind": "type", "tag": "alias", "l0": 20, "l1": 20, "sig": "typealias RoleEntry"},
+    {"sym": "readerToken", "kind": "member", "tag": "function", "l0": 24, "l1": 28, "sig": "fun readerToken(name: String): AuthToken"},
+    {"sym": "stub", "kind": "member", "tag": "function", "l0": 30, "l1": 32, "sig": "fun stub(sessions: Sessions, key: Key)"}
+  ],
+  "imports": [
+    {"line": 9, "spec": "com.acme.auth.Role", "names": ["Role"], "flags": []},
+    {"line": 10, "spec": "com.acme.auth.Role", "names": [], "flags": ["star"]},
+    {"line": 11, "spec": "com.acme.auth.Role.Companion.fromHeader", "names": ["fromHeader"], "flags": []},
+    {"line": 12, "spec": "com.acme.auth.Token", "names": ["Token as AuthToken"], "flags": []},
+    {"line": 13, "spec": "com.acme.auth.model", "names": [], "flags": ["star"]},
+    {"line": 14, "spec": "com.acme.config.Defaults.timeout", "names": ["timeout"], "flags": []},
+    {"line": 14, "spec": "com.acme.text.shout", "names": ["shout"], "flags": []},
+    {"line": 15, "spec": "com.acme.`object`.Key", "names": ["Key"], "flags": []},
+    {"line": 16, "spec": "java.util.Map.Entry", "names": ["Entry"], "flags": []},
+    {"line": 17, "spec": "kotlin.math.max", "names": ["max"], "flags": []},
+    {"line": 18, "spec": "org.mockito.Mockito.`when`", "names": ["when as whenever"], "flags": []}
+  ],
+  "exports": []
+}

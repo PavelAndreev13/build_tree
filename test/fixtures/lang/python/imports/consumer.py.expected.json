@@ -1,0 +1,40 @@
+{
+  "lang": "python",
+  "pkg": null,
+  "doc": "One module, many ways to import.",
+  "docLine": 1,
+  "defs": [
+    { "sym": "export_csv", "kind": "member", "tag": "function", "l0": 34, "l1": 42, "sig": "def export_csv(rows: list[Any]) -> str","flags":[]},
+    { "sym": "Loader", "kind": "type", "tag": "class", "l0": 45, "l1": 54, "sig": "class Loader","flags":[]},
+    { "sym": "Loader.load", "kind": "member", "tag": "method", "l0": 46, "l1": 49, "sig": "def load(self)","flags":[]},
+    { "sym": "Loader.refresh", "kind": "member", "tag": "method", "l0": 51, "l1": 54, "sig": "async def refresh(self)","flags":[]}
+  ],
+  "imports": [
+    { "line": 3, "spec": "__future__", "names": ["annotations"], "flags": [] },
+    { "line": 5, "spec": "os", "names": [], "flags": [] },
+    { "line": 6, "spec": "os.path", "names": [], "flags": [] },
+    { "line": 7, "spec": "numpy", "alias": "np", "names": [], "flags": [] },
+    { "line": 8, "spec": "xml.etree.ElementTree", "alias": "ET", "names": [], "flags": [] },
+    { "line": 9, "spec": "json", "names": [], "flags": [] },
+    { "line": 9, "spec": "sys", "names": [], "flags": [] },
+    { "line": 10, "spec": "collections", "names": ["OrderedDict", "defaultdict as dd"], "flags": [] },
+    { "line": 11, "spec": ".", "names": ["helpers"], "flags": [] },
+    { "line": 12, "spec": ".models", "names": ["User", "Group as Team"], "flags": [] },
+    { "line": 13, "spec": "..core.config", "names": ["settings"], "flags": [] },
+    { "line": 14, "spec": "typing", "names": ["TYPE_CHECKING", "Any"], "flags": [] },
+    { "line": 18, "spec": ".constants", "names": [], "flags": ["star"] },
+    { "line": 19, "spec": "typing", "names": [], "flags": [] },
+    { "line": 22, "spec": "socket", "names": [], "flags": ["typeOnly"] },
+    { "line": 23, "spec": ".session", "names": ["Session"], "flags": ["typeOnly"] },
+    { "line": 26, "spec": "os", "names": ["PathLike"], "flags": ["typeOnly"] },
+    { "line": 29, "spec": "tomllib", "names": [], "flags": [] },
+    { "line": 31, "spec": "tomli", "alias": "tomllib", "names": [], "flags": [] },
+    { "line": 35, "spec": "csv", "names": [], "flags": ["lazy"] },
+    { "line": 36, "spec": "io", "names": ["StringIO"], "flags": ["lazy"] },
+    { "line": 39, "spec": ".", "names": ["formatting as fmt"], "flags": ["lazy"] },
+    { "line": 41, "spec": ".types", "names": ["Row"], "flags": ["lazy", "typeOnly"] },
+    { "line": 47, "spec": "yaml", "names": [], "flags": ["lazy"] },
+    { "line": 52, "spec": "..net", "names": ["client", "Request as Req"], "flags": ["lazy"] }
+  ],
+  "exports": []
+}

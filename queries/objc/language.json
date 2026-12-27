@@ -1,0 +1,41 @@
+{
+  "id": "objc",
+  "name": "Objective-C",
+  "extensions": [
+    ".m",
+    ".mm"
+  ],
+  "grammar": "objc.wasm",
+  "comments": [
+    "comment"
+  ],
+  "overloads": false,
+  "apart": [
+    "protocol"
+  ],
+  "docComments": "before",
+  "docIgnore": [
+    "///<",
+    "//!<",
+    "/**<",
+    "/*!<",
+    "NOLINT",
+    "clang-format",
+    "cppcheck-suppress",
+    "coverity[",
+    "IWYU pragma",
+    "-*-",
+    "TODO",
+    "FIXME",
+    "XXX",
+    "HACK",
+    "MARK:"
+  ],
+  "docStrip": [
+    "^[@\\\\](?:brief|short|details|abstract|discussion|description)\\s+",
+    "^[@\\\\](?:file|headerfile|header|class|struct|union|enum|interface|protocol|category|namespace|fn|def|function|method|property|typedef|var|const|constant|defgroup|addtogroup|ingroup|name)(?:\\s+\\S+)?$",
+    "[@\\\\](?:c|a|p|b|e|em|ref|link|endlink)\\s+(?=\\S)"
+  ],
+  "resolver": "cfamily",
+  "scope": "file"
+}

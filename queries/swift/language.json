@@ -1,0 +1,36 @@
+{
+  "id": "swift",
+  "name": "Swift",
+  "extensions": [
+    ".swift"
+  ],
+  "grammar": "swift.wasm",
+  "comments": [
+    "comment",
+    "multiline_comment"
+  ],
+  "sigSkip": [
+    "attribute"
+  ],
+  "nameStrip": [
+    "`"
+  ],
+  "overloads": true,
+  "pairBodiless": true,
+  "docComments": "before",
+  "docIgnore": [
+    "swift-tools-version",
+    "swiftlint:",
+    "swiftformat:",
+    "swift-format-ignore",
+    "sourcery:",
+    "MARK:",
+    "TODO",
+    "FIXME",
+    "XXX",
+    "HACK"
+  ],
+  "resolver": "swift",
+  "scope": "module",
+  "ecosystem": "swiftpm"
+}

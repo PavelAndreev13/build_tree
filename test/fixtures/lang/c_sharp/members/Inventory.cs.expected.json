@@ -1,0 +1,43 @@
+{
+  "lang": "c_sharp",
+  "pkg": "Warehouse",
+  "defs": [
+    { "sym": "StoreBase", "kind": "type", "tag": "class", "l0": 7, "l1": 15, "sig": "public abstract class StoreBase", "flags": ["exported"] },
+    { "sym": "StoreBase.StoreBase", "kind": "member", "tag": "constructor", "l0": 9, "l1": 9, "sig": "protected StoreBase(string code)", "flags": ["exported"] },
+    { "sym": "StoreBase.Code", "kind": "member", "tag": "property", "l0": 11, "l1": 11, "sig": "public string Code { get; }" },
+    { "sym": "StoreBase.Capacity", "kind": "member", "tag": "property", "l0": 13, "l1": 13, "sig": "protected abstract int Capacity { get; }", "flags": ["bodiless", "exported"] },
+    { "sym": "StoreBase.Flush", "kind": "member", "tag": "method", "l0": 14, "l1": 14, "sig": "public abstract void Flush()", "flags": ["bodiless", "exported"] },
+    { "sym": "Inventory", "kind": "type", "tag": "class", "l0": 17, "l1": 80, "sig": "public sealed class Inventory : StoreBase", "bases": ["StoreBase"], "flags": ["exported"] },
+    { "sym": "Inventory.DefaultCapacity", "kind": "member", "tag": "const", "l0": 19, "l1": 19, "sig": "DefaultCapacity", "flags": ["exported"] },
+    { "sym": "Inventory.MaxCapacity", "kind": "member", "tag": "const", "l0": 19, "l1": 19, "sig": "MaxCapacity", "flags": ["exported"] },
+    { "sym": "Inventory.Prefix", "kind": "member", "tag": "const", "l0": 20, "l1": 20, "sig": "private const string Prefix", "flags": [] },
+    { "sym": "Inventory.Gate", "kind": "member", "tag": "field", "l0": 21, "l1": 21, "sig": "private static readonly object Gate", "flags": [] },
+    { "sym": "Inventory._count", "kind": "member", "tag": "field", "l0": 22, "l1": 22, "sig": "_count" },
+    { "sym": "Inventory._version", "kind": "member", "tag": "field", "l0": 22, "l1": 22, "sig": "_version", "flags": [] },
+    { "sym": "Inventory.s_depth", "kind": "member", "tag": "field", "l0": 23, "l1": 24, "sig": "private static int s_depth" },
+    { "sym": "Inventory._grow", "kind": "member", "tag": "field", "l0": 25, "l1": 25, "sig": "private readonly Func<int, int> _grow", "flags": [] },
+    { "sym": "Inventory._items", "kind": "member", "tag": "field", "l0": 26, "l1": 26, "sig": "private string[] _items", "flags": [] },
+    { "sym": "Inventory._audited", "kind": "member", "tag": "field", "l0": 27, "l1": 27, "sig": "private EventHandler? _audited" },
+    { "sym": "Inventory.Emptied", "kind": "member", "tag": "event", "l0": 29, "l1": 29, "sig": "public event EventHandler? Emptied" },
+    { "sym": "Inventory.Added", "kind": "member", "tag": "event", "l0": 30, "l1": 30, "sig": "Added" },
+    { "sym": "Inventory.Removed", "kind": "member", "tag": "event", "l0": 30, "l1": 30, "sig": "Removed" },
+    { "sym": "Inventory.Inventory+333b", "kind": "member", "tag": "constructor", "l0": 32, "l1": 32, "sig": "static Inventory()", "flags": [] },
+    { "sym": "Inventory.Inventory+efc2", "kind": "member", "tag": "constructor", "l0": 33, "l1": 37, "sig": "public Inventory(string code)", "flags": ["exported"] },
+    { "sym": "Inventory.Inventory+61a0", "kind": "member", "tag": "constructor", "l0": 39, "l1": 39, "sig": "public Inventory()", "flags": ["exported"] },
+    { "sym": "Inventory.%7EInventory", "kind": "member", "tag": "destructor", "l0": 41, "l1": 41, "sig": "~Inventory()", "flags": [] },
+    { "sym": "Inventory.Audited", "kind": "member", "tag": "event", "l0": 43, "l1": 47, "sig": "public event EventHandler Audited", "flags": ["exported"] },
+    { "sym": "Inventory.Count", "kind": "member", "tag": "property", "l0": 49, "l1": 49, "sig": "public int Count", "flags": ["exported"] },
+    { "sym": "Inventory.Label", "kind": "member", "tag": "property", "l0": 50, "l1": 50, "sig": "public string Label { get; private set; }", "flags": ["exported"] },
+    { "sym": "Inventory.Owner", "kind": "member", "tag": "property", "l0": 51, "l1": 51, "sig": "public required string Owner { get; init; }" },
+    { "sym": "Inventory.Capacity", "kind": "member", "tag": "property", "l0": 53, "l1": 56, "sig": "protected override int Capacity", "flags": ["exported"] },
+    { "sym": "Inventory.this+5ea8", "kind": "member", "tag": "subscript", "l0": 58, "l1": 62, "sig": "public string this[int index]", "flags": ["exported"] },
+    { "sym": "Inventory.this+da27", "kind": "member", "tag": "subscript", "l0": 64, "l1": 64, "sig": "public int this[string item]", "flags": ["exported"] },
+    { "sym": "Inventory.Beep", "kind": "member", "tag": "method", "l0": 66, "l1": 67, "sig": "private static extern bool Beep(uint frequency, uint duration)", "flags": ["bodiless"] },
+    { "sym": "Inventory.Flush", "kind": "member", "tag": "method", "l0": 69, "l1": 79, "sig": "public override void Flush()", "flags": ["exported"] }
+  ],
+  "imports": [
+    { "line": 2, "spec": "System", "names": [], "flags": ["star"] },
+    { "line": 3, "spec": "System.Runtime.InteropServices", "names": [], "flags": ["star"] }
+  ],
+  "exports": []
+}

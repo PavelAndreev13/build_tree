@@ -1,0 +1,32 @@
+{
+  "lang": "java",
+  "pkg": "com.acme.json",
+  "defs": [
+    {"sym":"JsonWriter","kind":"type","tag":"class","l0":12,"l1":67,"sig":"public abstract class JsonWriter","doc":"Writes JSON text piece by piece."},
+    {"sym":"JsonWriter.out","kind":"member","tag":"field","l0":13,"l1":13,"sig":"protected final Writer out"},
+    {"sym":"JsonWriter.JsonWriter+a778","kind":"member","tag":"constructor","l0":15,"l1":17,"sig":"protected JsonWriter(Writer out)"},
+    {"sym":"JsonWriter.JsonWriter+5dbd","kind":"member","tag":"constructor","l0":19,"l1":21,"sig":"JsonWriter()"},
+    {"sym":"JsonWriter.open+ac09","kind":"member","tag":"method","l0":24,"l1":24,"sig":"protected abstract JsonWriter open(char bracket)","doc":"Opens an array or an object.","flags":["bodiless","exported"]},
+    {"sym":"JsonWriter.open+d31c","kind":"member","tag":"method","l0":26,"l1":26,"sig":"protected abstract JsonWriter open(String name, char bracket)","flags":["bodiless","exported"]},
+    {"sym":"JsonWriter.value+6826","kind":"member","tag":"method","l0":29,"l1":32,"sig":"public JsonWriter value(long number) throws IOException","doc":"Writes one number.","flags":["exported"]},
+    {"sym":"JsonWriter.value+9a19","kind":"member","tag":"method","l0":34,"l1":37,"sig":"public JsonWriter value(CharSequence text) throws IOException","flags":["exported"]},
+    {"sym":"JsonWriter.value+37d2","kind":"member","tag":"method","l0":39,"l1":39,"sig":"public abstract JsonWriter value(double number)","flags":["bodiless","exported"]},
+    {"sym":"JsonWriter.value+18b4","kind":"member","tag":"method","l0":41,"l1":45,"sig":"public <T> JsonWriter value( List<? extends T> items, Function<? super T, String> format)","flags":["exported"]},
+    {"sym":"JsonWriter.writeAll+365a","kind":"member","tag":"method","l0":47,"l1":55,"sig":"public static <K extends Comparable<K>, V> void writeAll( JsonWriter target, Map<? super K, ? extends List<? extends V>> entries, Function<? super K, ? extends CharSequence> keyFormat, Function<? super V, ? extends CharSequence> valueForma…"},
+    {"sym":"JsonWriter.writeAll+e2d8","kind":"member","tag":"method","l0":57,"l1":59,"sig":"static void writeAll(JsonWriter target, int... numbers) throws IOException"},
+    {"sym":"JsonWriter.Escape","kind":"type","tag":"class","l0":62,"l1":66,"sig":"static final class Escape","doc":"Nested types have overloads of their own."},
+    {"sym":"JsonWriter.Escape.of+668e","kind":"member","tag":"method","l0":63,"l1":63,"sig":"static String of(char symbol)"},
+    {"sym":"JsonWriter.Escape.of+01ca","kind":"member","tag":"method","l0":64,"l1":64,"sig":"static String of(String text)"},
+    {"sym":"JsonWriter.Escape.length","kind":"member","tag":"method","l0":65,"l1":65,"sig":"static int length(String text)[]"}
+  ],
+  "imports": [
+    {"line":3,"spec":"java.io.IOException","names":["IOException"],"flags":[]},
+    {"line":4,"spec":"java.io.Writer","names":["Writer"],"flags":[]},
+    {"line":5,"spec":"java.util.List","names":["List"],"flags":[]},
+    {"line":6,"spec":"java.util.Map","names":["Map"],"flags":[]},
+    {"line":7,"spec":"java.util.function.Function","names":["Function"],"flags":[]},
+    {"line":8,"spec":"javax.annotation.Nonnull","names":["Nonnull"],"flags":[]},
+    {"line":9,"spec":"javax.annotation.Nullable","names":["Nullable"],"flags":[]}
+  ],
+  "exports": []
+}

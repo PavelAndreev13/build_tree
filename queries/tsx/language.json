@@ -1,0 +1,60 @@
+{
+  "id": "tsx",
+  "name": "TSX",
+  "extensions": [
+    ".tsx"
+  ],
+  "grammar": "tsx.wasm",
+  "queries": "typescript",
+  "comments": [
+    "comment"
+  ],
+  "attributes": [
+    "decorator"
+  ],
+  "sigSkip": [
+    "decorator"
+  ],
+  "overloads": false,
+  "ownerPath": "nested",
+  "docComments": "before",
+  "docIgnore": [
+    "#!",
+    "#region",
+    "#endregion",
+    "/// <",
+    "eslint",
+    "jslint",
+    "jshint",
+    "tslint:",
+    "@ts-",
+    "@vite-ignore",
+    "@jsx",
+    "prettier-ignore",
+    "biome-ignore",
+    "deno-lint-ignore",
+    "deno-fmt-ignore",
+    "istanbul ignore",
+    "c8 ignore",
+    "v8 ignore",
+    "webpack",
+    "TODO",
+    "FIXME",
+    "XXX",
+    "HACK"
+  ],
+  "docStrip": [
+    "^@(?:fileoverview|file|overview|description|desc|summary|classdesc)\\s+",
+    "^@module(?:\\s+\\S+)?$",
+    "\\{@\\w+\\s+(?:[^\\s|}]+(?:\\s*\\|\\s*|\\s+))?([^}]*[^\\s}])\\s*\\}"
+  ],
+  "preamble": [
+    "hash_bang_line"
+  ],
+  "resolver": "ecmascript",
+  "entry": [
+    "index.*"
+  ],
+  "scope": "file",
+  "exportsOnly": true
+}

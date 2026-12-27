@@ -1,0 +1,26 @@
+{
+  "lang": "go",
+  "pkg": "geometry",
+  "defs": [
+    {"sym":"Point","kind":"type","tag":"struct","l0":12,"l1":14,"sig":"type Point struct","doc":"Point is a position on the plane.","flags":[]},
+    {"sym":"Point.X","kind":"member","tag":"field","l0":13,"l1":13,"sig":"X, Y float64","flags":[]},
+    {"sym":"Point.Y","kind":"member","tag":"field","l0":13,"l1":13,"sig":"X, Y float64","flags":[]},
+    {"sym":"Point.String","kind":"member","tag":"method","l0":47,"l1":49,"sig":"func (p Point) String() string","doc":"String implements fmt.Stringer.","flags":[]},
+    {"sym":"Point.Dimensions","kind":"member","tag":"method","l0":51,"l1":51,"sig":"func (Point) Dimensions() int","flags":[]},
+    {"sym":"Label","kind":"type","tag":"struct","l0":17,"l1":19,"sig":"type Label struct","doc":"Label is drawn next to a shape.","flags":[]},
+    {"sym":"Label.Text","kind":"member","tag":"field","l0":18,"l1":18,"sig":"Text string `json:\"text\"`","flags":[]},
+    {"sym":"Shape","kind":"type","tag":"struct","l0":21,"l1":34,"sig":"type Shape struct","bases":["Point","Label","sync.Mutex","io.SectionReader"],"flags":[]},
+    {"sym":"Shape.Name","kind":"member","tag":"field","l0":28,"l1":28,"sig":"Name string `json:\"name,omitempty\"`","doc":"Name identifies the shape.","flags":[]},
+    {"sym":"Shape.visible","kind":"member","tag":"field","l0":29,"l1":29,"sig":"visible bool","flags":[]},
+    {"sym":"Shape.parent","kind":"member","tag":"field","l0":30,"l1":30,"sig":"parent *Shape","flags":[]},
+    {"sym":"Shape.OnMove","kind":"member","tag":"field","l0":31,"l1":33,"sig":"OnMove func(from, to Point) error","flags":[]},
+    {"sym":"Shape.Move","kind":"member","tag":"method","l0":37,"l1":44,"sig":"func (s *Shape) Move(dx, dy float64)","doc":"Move shifts the shape by the given offset.","flags":[]},
+    {"sym":"Empty","kind":"type","tag":"struct","l0":53,"l1":53,"sig":"type Empty struct","flags":[]}
+  ],
+  "imports": [
+    {"line":4,"spec":"fmt","names":[],"flags":[]},
+    {"line":5,"spec":"io","names":[],"flags":[]},
+    {"line":6,"spec":"sync","names":[],"flags":[]}
+  ],
+  "exports": []
+}

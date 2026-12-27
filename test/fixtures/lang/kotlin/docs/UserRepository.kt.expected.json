@@ -1,0 +1,23 @@
+{
+  "lang": "kotlin",
+  "pkg": "com.acme.users",
+  "defs": [
+    {"sym": "UserStore", "kind": "type", "tag": "interface", "l0": 4, "l1": 4, "sig": "interface UserStore"},
+    {"sym": "UserRepository", "kind": "type", "tag": "class", "l0": 12, "l1": 52, "sig": "class UserRepository constructor( private val store: UserStore, val ttl: Duration = 5.minutes, val io: CoroutineDispatcher, )", "doc": "Loads users and keeps them for a while."},
+    {"sym": "UserRepository.store", "kind": "member", "tag": "property", "l0": 16, "l1": 16, "sig": "private val store: UserStore", "doc": "Where users live."},
+    {"sym": "UserRepository.ttl", "kind": "member", "tag": "property", "l0": 17, "l1": 17, "sig": "val ttl: Duration"},
+    {"sym": "UserRepository.io", "kind": "member", "tag": "property", "l0": 18, "l1": 19, "sig": "val io: CoroutineDispatcher"},
+    {"sym": "UserRepository.cache", "kind": "member", "tag": "property", "l0": 23, "l1": 23, "sig": "private val cache", "doc": "Users that were already loaded."},
+    {"sym": "UserRepository.hits", "kind": "member", "tag": "property", "l0": 24, "l1": 24, "sig": "private var hits"},
+    {"sym": "UserRepository.find", "kind": "member", "tag": "method", "l0": 28, "l1": 29, "sig": "fun find(id: Long , score: Float): User?", "doc": "Returns a user or null."},
+    {"sym": "UserRepository.clear", "kind": "member", "tag": "method", "l0": 32, "l1": 40, "sig": "internal fun clear()", "doc": "Drops everything."},
+    {"sym": "UserRepository.evict", "kind": "member", "tag": "method", "l0": 44, "l1": 48, "sig": "fun evict( ids: Set<Long>, onDone: (Int) -> Unit = {}, ): Unit"},
+    {"sym": "UserRepository.warmUp", "kind": "member", "tag": "method", "l0": 51, "l1": 51, "sig": "suspend fun warmUp(groups: List<Group>)", "doc": "Loads every user that belongs to one of the given groups and puts all of them into the cache, so that the next call to find returns at once and does not have to go to the store, which may be slow whe…"},
+    {"sym": "UserRepositoryTest", "kind": "type", "tag": "class", "l0": 54, "l1": 62, "sig": "class UserRepositoryTest"},
+    {"sym": "UserRepositoryTest.returns%20null%20for%20an%20unknown%20id", "kind": "member", "tag": "method", "l0": 55, "l1": 56, "sig": "fun `returns null for an unknown id`()"},
+    {"sym": "UserRepositoryTest.evict%28%29%20drops%20100%25%20of%20users", "kind": "member", "tag": "method", "l0": 58, "l1": 59, "sig": "fun `evict() drops 100% of users`()"},
+    {"sym": "UserRepositoryTest.in", "kind": "member", "tag": "property", "l0": 61, "l1": 61, "sig": "val `in`"}
+  ],
+  "imports": [],
+  "exports": []
+}

@@ -1,0 +1,28 @@
+{
+  "lang": "cpp",
+  "pkg": null,
+  "defs": [
+    {"sym":"scale","kind":"member","tag":"function","l0":6,"l1":6,"sig":"double scale(double value)","doc":"Twice the value.","parts":[[8,10]]},
+    {"sym":"Shape","kind":"type","tag":"class","l0":12,"l1":19,"sig":"class Shape"},
+    {"sym":"Shape.width_","kind":"member","tag":"field","l0":13,"l1":13,"sig":"int width_"},
+    {"sym":"Shape.height_","kind":"member","tag":"field","l0":14,"l1":14,"sig":"int height_"},
+    {"sym":"Shape.resize+9e94","kind":"member","tag":"method","l0":17,"l1":17,"sig":"void resize(int side)"},
+    {"sym":"Shape.resize+71dc","kind":"member","tag":"method","l0":18,"l1":18,"sig":"void resize(int width, int height)"},
+    {"sym":"Shape.resize+0505","kind":"member","tag":"method","l0":21,"l1":23,"sig":"void Shape::resize(int side)"},
+    {"sym":"Shape.resize+2571","kind":"member","tag":"method","l0":25,"l1":28,"sig":"void Shape::resize(int width, int height)"},
+    {"sym":"Circle","kind":"type","tag":"class","l0":30,"l1":43,"sig":"class Circle"},
+    {"sym":"Circle.radius_","kind":"member","tag":"field","l0":31,"l1":31,"sig":"double radius_"},
+    {"sym":"Circle.Circle","kind":"member","tag":"constructor","l0":34,"l1":34,"sig":"Circle()","parts":[[35,35]]},
+    {"sym":"Circle.%3D%3D","kind":"member","tag":"operator","l0":37,"l1":39,"sig":"friend bool operator==(const Circle& a, const Circle& b)"},
+    {"sym":"Circle.swap","kind":"member","tag":"method","l0":40,"l1":42,"sig":"friend void swap(Circle& a, Circle& b)"},
+    {"sym":"Cell","kind":"ext","tag":"methods","l0":45,"l1":47,"sig":""},
+    {"sym":"Cell.clear","kind":"member","tag":"method","l0":45,"l1":47,"sig":"void Grid::Cell::clear()"},
+    {"sym":"unit","kind":"member","tag":"function","l0":50,"l1":50,"sig":"double unit()","parts":[[54,54]]},
+    {"sym":"geo","kind":"ext","tag":"methods","l0":59,"l1":59,"sig":""},
+    {"sym":"geo.reset","kind":"member","tag":"method","l0":59,"l1":59,"sig":"void geo::reset()"}
+  ],
+  "imports": [
+    {"line":1,"spec":"shapes.hpp","names":[],"flags":["star"]}
+  ],
+  "exports": []
+}

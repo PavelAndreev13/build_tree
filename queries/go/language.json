@@ -1,0 +1,32 @@
+{
+  "id": "go",
+  "name": "Go",
+  "extensions": [
+    ".go"
+  ],
+  "grammar": "go.wasm",
+  "comments": [
+    "comment"
+  ],
+  "overloads": false,
+  "docComments": "before",
+  "docIgnore": [
+    "//go:",
+    "// +build",
+    "//line ",
+    "//export ",
+    "nolint",
+    "lint:",
+    "TODO",
+    "FIXME",
+    "XXX",
+    "HACK"
+  ],
+  "resolver": "go",
+  "entry": [
+    "doc.go",
+    "*.go",
+    "main.go"
+  ],
+  "scope": "dir"
+}

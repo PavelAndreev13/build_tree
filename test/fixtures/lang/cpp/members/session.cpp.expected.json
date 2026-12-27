@@ -1,0 +1,29 @@
+{
+  "lang": "cpp",
+  "pkg": null,
+  "defs": [
+    {"sym":"kRetryLimit","kind":"member","tag":"const","l0":9,"l1":9,"sig":"constexpr int kRetryLimit"},
+    {"sym":"trace","kind":"member","tag":"function","l0":12,"l1":19,"sig":"void trace(const char* message)","doc":"Writes one line to the log."},
+    {"sym":"Session","kind":"ext","tag":"methods","l0":23,"l1":26,"sig":""},
+    {"sym":"Session.Impl","kind":"type","tag":"struct","l0":23,"l1":26,"sig":"struct Session::Impl"},
+    {"sym":"Session.Impl.socket","kind":"member","tag":"field","l0":24,"l1":24,"sig":"int socket"},
+    {"sym":"Session.Impl.buffer","kind":"member","tag":"field","l0":25,"l1":25,"sig":"char buffer[512]"},
+    {"sym":"Session.opened","kind":"member","tag":"field","l0":28,"l1":28,"sig":"int Session::opened"},
+    {"sym":"Session.Session","kind":"member","tag":"constructor","l0":30,"l1":33,"sig":"Session::Session(std::string host, int port)"},
+    {"sym":"Session.%7ESession","kind":"member","tag":"destructor","l0":35,"l1":35,"sig":"Session::~Session()"},
+    {"sym":"Session.open","kind":"member","tag":"method","l0":38,"l1":45,"sig":"bool Session::open()","doc":"Opens the connection."},
+    {"sym":"Session.bool","kind":"member","tag":"operator","l0":47,"l1":49,"sig":"Session::operator bool() const"},
+    {"sym":"Session.%5B%5D","kind":"member","tag":"operator","l0":51,"l1":51,"sig":"char& Session::operator[](std::size_t index)"},
+    {"sym":"Session.%3C%3C","kind":"member","tag":"operator","l0":53,"l1":56,"sig":"Session& net::Session::operator<<(const char* text)"},
+    {"sym":"Backoff","kind":"type","tag":"class","l0":59,"l1":65,"sig":"class Backoff","doc":"Delay between two attempts."},
+    {"sym":"Backoff.delay_","kind":"member","tag":"field","l0":60,"l1":60,"sig":"int delay_"},
+    {"sym":"Backoff.Backoff","kind":"member","tag":"constructor","l0":67,"l1":67,"sig":"Backoff::Backoff(int delay)","parts":[[63,63]]},
+    {"sym":"Backoff.next","kind":"member","tag":"method","l0":69,"l1":71,"sig":"int Backoff::next()","parts":[[64,64]]}
+  ],
+  "imports": [
+    {"line":1,"spec":"session.hpp","names":[],"flags":["star"]},
+    {"line":3,"spec":"cstdio","names":[],"flags":["star"]},
+    {"line":4,"spec":"utility","names":[],"flags":["star"]}
+  ],
+  "exports": []
+}

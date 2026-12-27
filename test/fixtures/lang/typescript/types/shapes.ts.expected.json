@@ -1,0 +1,32 @@
+{
+  "lang": "typescript",
+  "pkg": null,
+  "doc": "Geometry contracts shared by the renderer and the editor.",
+  "docLine": 1,
+  "defs": [
+    { "sym": "Named", "kind": "type", "tag": "interface", "l0": 3, "l1": 6, "sig": "export interface Named", "flags": ["exported"] },
+    { "sym": "Named.name", "kind": "member", "tag": "property", "l0": 4, "l1": 4, "sig": "readonly name: string","flags":[]},
+    { "sym": "Named.title", "kind": "member", "tag": "property", "l0": 5, "l1": 5, "sig": "title?: string","flags":[]},
+    { "sym": "Shape", "kind": "type", "tag": "interface", "l0": 9, "l1": 17, "sig": "export interface Shape<T = number> extends Named, Comparable<Shape<T>>", "doc": "A drawable outline.", "bases": ["Named", "Comparable"], "flags": ["exported"] },
+    { "sym": "Shape.area", "kind": "member", "tag": "method", "l0": 11, "l1": 11, "sig": "area(): T", "flags": ["bodiless"] },
+    { "sym": "Shape.onChange", "kind": "member", "tag": "property", "l0": 12, "l1": 12, "sig": "onChange: (next: Shape<T>) => void","flags":[]},
+    { "sym": "Shape.move", "kind": "member", "tag": "method", "l0": 15, "l1": 15, "sig": "move(dx: number): void", "parts": [[16, 16]], "flags": ["bodiless"] },
+    { "sym": "Id", "kind": "type", "tag": "alias", "l0": 19, "l1": 19, "sig": "export type Id", "flags": ["exported"] },
+    { "sym": "Result", "kind": "type", "tag": "alias", "l0": 21, "l1": 23, "sig": "export type Result<T>", "flags": ["exported"] },
+    { "sym": "Point", "kind": "type", "tag": "alias", "l0": 26, "l1": 29, "sig": "type Point", "doc": "A position on the canvas.","flags":[]},
+    { "sym": "Color", "kind": "type", "tag": "enum", "l0": 31, "l1": 35, "sig": "export enum Color", "flags": ["exported"] },
+    { "sym": "Color.Red", "kind": "member", "tag": "case", "l0": 32, "l1": 32, "sig": "Red","flags":[]},
+    { "sym": "Color.Green", "kind": "member", "tag": "case", "l0": 33, "l1": 33, "sig": "Green","flags":[]},
+    { "sym": "Color.Blue", "kind": "member", "tag": "case", "l0": 34, "l1": 34, "sig": "Blue","flags":[]},
+    { "sym": "Flags", "kind": "type", "tag": "enum", "l0": 37, "l1": 39, "sig": "declare const enum Flags","flags":[]},
+    { "sym": "Flags.None", "kind": "member", "tag": "case", "l0": 38, "l1": 38, "sig": "None","flags":[]},
+    { "sym": "Settings", "kind": "type", "tag": "interface", "l0": 41, "l1": 43, "sig": "export interface Settings", "parts": [[45, 47]], "flags": ["exported"] },
+    { "sym": "Settings.theme", "kind": "member", "tag": "property", "l0": 42, "l1": 42, "sig": "theme: Color","flags":[]},
+    { "sym": "Settings.origin", "kind": "member", "tag": "property", "l0": 46, "l1": 46, "sig": "origin: Point","flags":[]},
+    { "sym": "Registry", "kind": "type", "tag": "interface", "l0": 49, "l1": 51, "sig": "export interface Registry", "flags": ["exported"] },
+    { "sym": "Registry.size", "kind": "member", "tag": "property", "l0": 50, "l1": 50, "sig": "size: number","flags":[]},
+    { "sym": "Registry+c6d1", "kind": "member", "tag": "const", "l0": 53, "l1": 56, "sig": "export const Registry: Registry", "flags": ["exported"] }
+  ],
+  "imports": [],
+  "exports": []
+}

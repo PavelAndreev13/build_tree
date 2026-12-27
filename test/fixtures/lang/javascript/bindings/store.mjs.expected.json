@@ -1,0 +1,26 @@
+{
+  "lang": "javascript",
+  "pkg": null,
+  "defs": [
+    { "sym": "PAGE_SIZE", "kind": "member", "tag": "const", "l0": 1, "l1": 1, "sig": "export const PAGE_SIZE", "flags": ["exported"] },
+    { "sym": "DEFAULT_FILTERS", "kind": "member", "tag": "const", "l0": 2, "l1": 4, "sig": "export const DEFAULT_FILTERS", "flags": ["exported"] },
+    { "sym": "cursor", "kind": "member", "tag": "var", "l0": 5, "l1": 5, "sig": "let cursor","flags":[]},
+    { "sym": "legacyMode", "kind": "member", "tag": "var", "l0": 6, "l1": 6, "sig": "var legacyMode","flags":[]},
+    { "sym": "double", "kind": "member", "tag": "function", "l0": 10, "l1": 10, "sig": "const double = (n)","flags":[]},
+    { "sym": "sum", "kind": "member", "tag": "function", "l0": 11, "l1": 15, "sig": "const sum = function (values)","flags":[]},
+    { "sym": "onMessage", "kind": "member", "tag": "function", "l0": 16, "l1": 19, "sig": "let onMessage = async (event)","flags":[]},
+    { "sym": "identity", "kind": "member", "tag": "function", "l0": 20, "l1": 20, "sig": "export const identity = value", "flags": ["exported"] },
+    { "sym": "Point", "kind": "type", "tag": "class", "l0": 21, "l1": 25, "sig": "const Point = class","flags":[]},
+    { "sym": "Point.norm", "kind": "member", "tag": "method", "l0": 22, "l1": 24, "sig": "norm()","flags":[]},
+    { "sym": "settings", "kind": "member", "tag": "const", "l0": 26, "l1": 35, "sig": "const settings","flags":[]},
+    { "sym": "cachedDouble", "kind": "member", "tag": "const", "l0": 36, "l1": 36, "sig": "const cachedDouble","flags":[]},
+    { "sym": "clonePolyfill", "kind": "member", "tag": "function", "l0": 39, "l1": 39, "sig": "var clonePolyfill = (value)","flags":[]}
+  ],
+  "imports": [],
+  "exports": [
+    { "name": "default", "local": "settings", "line": 48 },
+    { "name": "double", "local": "double", "line": 49 },
+    { "name": "total", "local": "sum", "line": 49 },
+    { "name": "Vector", "local": "Point", "line": 49 }
+  ]
+}

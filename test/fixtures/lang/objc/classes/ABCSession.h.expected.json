@@ -1,0 +1,40 @@
+{
+  "lang": "objc",
+  "pkg": null,
+  "defs": [
+    { "sym": "ABCCompletion", "kind": "type", "tag": "alias", "l0": 9, "l1": 9, "sig": "typedef void (^ABCCompletion)(NSData *_Nullable data, NSError *_Nullable error)", "doc": "Called when a request finishes." },
+    { "sym": "ABCSession", "kind": "type", "tag": "class", "l0": 13, "l1": 53, "sig": "@interface ABCSession : UIResponder <NSCopying, NSSecureCoding>", "doc": "Keeps one connection to the server.", "bases": ["UIResponder", "NSCopying:conforms", "NSSecureCoding:conforms", "NSURLSessionDelegate:conforms"], "parts": [[55, 58]] },
+    { "sym": "ABCSession._baseURL", "kind": "member", "tag": "field", "l0": 17, "l1": 17, "sig": "NSURL *_baseURL", "doc": "Set once, read from several queues." },
+    { "sym": "ABCSession._failures", "kind": "member", "tag": "field", "l0": 19, "l1": 19, "sig": "*_failures" },
+    { "sym": "ABCSession._retries", "kind": "member", "tag": "field", "l0": 19, "l1": 19, "sig": "_retries" },
+    { "sym": "ABCSession._delegate", "kind": "member", "tag": "field", "l0": 20, "l1": 20, "sig": "__weak id<ABCSessionDelegate> _delegate" },
+    { "sym": "ABCSession._verbose", "kind": "member", "tag": "field", "l0": 21, "l1": 21, "sig": "BOOL _verbose" },
+    { "sym": "ABCSession._flags", "kind": "member", "tag": "field", "l0": 23, "l1": 23, "sig": "struct { unsigned int didStart : 1; } _flags" },
+    { "sym": "ABCSession.baseURL", "kind": "member", "tag": "property", "l0": 28, "l1": 28, "sig": "@property (nonatomic, copy, readonly) NSURL *baseURL", "doc": "The address every request starts from." },
+    { "sym": "ABCSession.sharedSession", "kind": "member", "tag": "property", "l0": 30, "l1": 30, "sig": "@property (class, nonatomic, readonly) ABCSession *sharedSession", "doc": "Shared by the whole application." },
+    { "sym": "ABCSession.statusLabel", "kind": "member", "tag": "property", "l0": 31, "l1": 31, "sig": "@property (nonatomic, weak, nullable) IBOutlet UILabel *statusLabel" },
+    { "sym": "ABCSession.onChange", "kind": "member", "tag": "property", "l0": 32, "l1": 32, "sig": "@property (nonatomic, copy, nullable) void (^onChange)(NSInteger state)" },
+    { "sym": "ABCSession.height", "kind": "member", "tag": "property", "l0": 33, "l1": 33, "sig": "height" },
+    { "sym": "ABCSession.width", "kind": "member", "tag": "property", "l0": 33, "l1": 33, "sig": "width" },
+    { "sym": "ABCSession.open", "kind": "member", "tag": "property", "l0": 34, "l1": 34, "sig": "@property (nonatomic, getter=isOpen) BOOL open" },
+    { "sym": "ABCSession.tag", "kind": "member", "tag": "property", "l0": 35, "l1": 35, "sig": "@property id tag" },
+    { "sym": "ABCSession.initWithURL%3A", "kind": "member", "tag": "method", "l0": 39, "l1": 39, "sig": "- (instancetype)initWithURL:(NSURL *)url" },
+    { "sym": "ABCSession.init", "kind": "member", "tag": "method", "l0": 40, "l1": 40, "sig": "- (instancetype)init" },
+    { "sym": "ABCSession.new", "kind": "member", "tag": "method", "l0": 41, "l1": 41, "sig": "+ (instancetype)new" },
+    { "sym": "ABCSession.sendData%3AwithTimeout%3Acompletion%3A", "kind": "member", "tag": "method", "l0": 47, "l1": 49, "sig": "- (nullable ABCRequest *)sendData:(NSData *)data withTimeout:(NSTimeInterval)timeout completion:(nullable ABCCompletion)completion", "doc": "Starts one request." },
+    { "sym": "ABCSession.reconnect%3A", "kind": "member", "tag": "method", "l0": 50, "l1": 50, "sig": "- (IBAction)reconnect:(id)sender" },
+    { "sym": "ABCSession.log%3A", "kind": "member", "tag": "method", "l0": 51, "l1": 51, "sig": "- (void)log:(NSString *)format, ..." },
+    { "sym": "ABCSession.pendingUploads", "kind": "member", "tag": "property", "l0": 56, "l1": 56, "sig": "@property (nonatomic, readonly) NSInteger pendingUploads" },
+    { "sym": "ABCSession.cancelUploads", "kind": "member", "tag": "method", "l0": 57, "l1": 57, "sig": "- (void)cancelUploads" },
+    { "sym": "ABCConnection", "kind": "type", "tag": "alias", "l0": 60, "l1": 60, "sig": "@compatibility_alias ABCConnection ABCSession" },
+    { "sym": "ABCQueue", "kind": "type", "tag": "class", "l0": 63, "l1": 66, "sig": "@interface ABCQueue<__covariant ObjectType> : NSObject <NSFastEnumeration>", "doc": "Keeps values in order.", "bases": ["NSObject", "NSFastEnumeration:conforms"] },
+    { "sym": "ABCQueue.push%3A", "kind": "member", "tag": "method", "l0": 64, "l1": 64, "sig": "- (void)push:(ObjectType)value" },
+    { "sym": "ABCQueue.pop", "kind": "member", "tag": "method", "l0": 65, "l1": 65, "sig": "- (nullable ObjectType)pop" },
+    { "sym": "ABCNameQueue", "kind": "type", "tag": "class", "l0": 68, "l1": 69, "sig": "@interface ABCNameQueue : ABCQueue<NSString *> <NSCoding>", "bases": ["ABCQueue", "NSCoding:conforms"] },
+    { "sym": "ABCRoot", "kind": "type", "tag": "class", "l0": 72, "l1": 74, "sig": "@interface ABCRoot", "doc": "The root of everything that is not an NSObject." }
+  ],
+  "imports": [
+    { "line": 1, "spec": "UIKit/UIKit.h", "names": [], "flags": ["star"], "form": "system" }
+  ],
+  "exports": []
+}

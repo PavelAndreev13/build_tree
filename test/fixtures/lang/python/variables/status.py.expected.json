@@ -1,0 +1,18 @@
+{
+  "lang": "python",
+  "pkg": null,
+  "doc": "Exit statuses with their aliases.",
+  "docLine": 1,
+  "defs": [
+    { "sym": "OK", "kind": "member", "tag": "var", "l0": 3, "l1": 3, "sig": "OK","flags":[]},
+    { "sym": "SUCCESS", "kind": "member", "tag": "var", "l0": 3, "l1": 3, "sig": "SUCCESS","flags":[]},
+    { "sym": "PENDING", "kind": "member", "tag": "var", "l0": 4, "l1": 4, "sig": "PENDING","flags":[]},
+    { "sym": "QUEUED", "kind": "member", "tag": "var", "l0": 4, "l1": 4, "sig": "QUEUED","flags":[]},
+    { "sym": "WAITING", "kind": "member", "tag": "var", "l0": 4, "l1": 4, "sig": "WAITING","flags":[]},
+    { "sym": "Exit", "kind": "type", "tag": "class", "l0": 7, "l1": 8, "sig": "class Exit","flags":[]},
+    { "sym": "Exit.clean", "kind": "member", "tag": "field", "l0": 8, "l1": 8, "sig": "clean","flags":[]},
+    { "sym": "Exit.normal", "kind": "member", "tag": "field", "l0": 8, "l1": 8, "sig": "normal","flags":[]}
+  ],
+  "imports": [],
+  "exports": []
+}

@@ -1,0 +1,24 @@
+{
+  "lang": "swift",
+  "pkg": null,
+  "defs": [
+    { "sym": "Loader", "kind": "type", "tag": "struct", "l0": 3, "l1": 50, "sig": "struct Loader<Key, Value> where Key: Hashable, Value: Sendable" },
+    { "sym": "Loader.fallback", "kind": "member", "tag": "property", "l0": 12, "l1": 12, "sig": "var fallback: Value?", "doc": "Fallback used when nothing is found." },
+    { "sym": "Loader.retries", "kind": "member", "tag": "property", "l0": 13, "l1": 13, "sig": "var retries: Int" },
+    { "sym": "Loader.delay", "kind": "member", "tag": "property", "l0": 13, "l1": 13, "sig": "var delay: Double" },
+    { "sym": "Loader.size", "kind": "member", "tag": "property", "l0": 14, "l1": 14, "sig": "var size" },
+    { "sym": "Loader.limit", "kind": "member", "tag": "property", "l0": 15, "l1": 15, "sig": "var limit" },
+    { "sym": "Loader.load", "kind": "member", "tag": "method", "l0": 18, "l1": 28, "sig": "func load( _ key: Key, timeout: Double = 1.5, transform: (Value) -> Value ) async throws -> Value? where Value: Equatable", "doc": "Loads one value." },
+    { "sym": "Loader.clear", "kind": "member", "tag": "method", "l0": 32, "l1": 33, "sig": "public func clear(_ keys: Key...) -> [Key: Value]", "doc": "Plain comments count too." },
+    { "sym": "Loader.isEmpty", "kind": "member", "tag": "method", "l0": 37, "l1": 37, "sig": "func isEmpty() -> Bool" },
+    { "sym": "Loader.makeRequest", "kind": "member", "tag": "method", "l0": 42, "l1": 44, "sig": "static func makeRequest(host: String, path: String, query: [String: String], headers: [String: String], body: [UInt8]?, timeout: Double, retries: Int, allowsCellular: Bool, allowsCache: Bool, priority: Int, identifier: String, cookies: [St…", "doc": "Builds a request from its parts." },
+    { "sym": "Loader.makePair", "kind": "member", "tag": "method", "l0": 46, "l1": 49, "sig": "func makePair<First, Second>( first: First, second: Second ) -> (First, Second) where First: Sendable, Second: Sendable" },
+    { "sym": "Panel", "kind": "type", "tag": "struct", "l0": 52, "l1": 59, "sig": "struct Panel<Content>" },
+    { "sym": "Panel.content", "kind": "member", "tag": "property", "l0": 53, "l1": 53, "sig": "let content: Content" },
+    { "sym": "Panel.init", "kind": "member", "tag": "constructor", "l0": 55, "l1": 58, "sig": "init( title: String, content: () -> Content )" },
+    { "sym": "PanelBuilder", "kind": "type", "tag": "enum", "l0": 61, "l1": 64, "sig": "enum PanelBuilder" },
+    { "sym": "PanelBuilder.buildBlock", "kind": "member", "tag": "method", "l0": 63, "l1": 63, "sig": "static func buildBlock<Part>(_ part: Part) -> Part" }
+  ],
+  "imports": [],
+  "exports": []
+}

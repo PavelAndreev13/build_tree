@@ -1,0 +1,24 @@
+{
+  "lang": "php",
+  "pkg": "App\\Http",
+  "defs": [
+    { "sym": "OrderController", "kind": "type", "tag": "class", "l0": 6, "l1": 61, "sig": "final class OrderController extends Controller", "doc": "Orders over HTTP.", "bases": ["Controller"] },
+    { "sym": "OrderController.LIMIT", "kind": "member", "tag": "const", "l0": 10, "l1": 11, "sig": "public const LIMIT" },
+    { "sym": "OrderController.%24clock", "kind": "member", "tag": "field", "l0": 13, "l1": 13, "sig": "private Clock $clock" },
+    { "sym": "OrderController.%24seen", "kind": "member", "tag": "field", "l0": 16, "l1": 20, "sig": "protected array $seen", "doc": "@var array<int, Order>" },
+    { "sym": "OrderController.__construct", "kind": "member", "tag": "constructor", "l0": 22, "l1": 28, "sig": "public function __construct( private OrderRepository $orders, string $token = '', )" },
+    { "sym": "OrderController.%24orders", "kind": "member", "tag": "field", "l0": 24, "l1": 25, "sig": "private OrderRepository $orders", "doc": "Reads and writes orders." },
+    { "sym": "OrderController.show", "kind": "member", "tag": "method", "l0": 35, "l1": 44, "sig": "public function show( int $id, string $format = '#[html]', ): Response", "doc": "Shows one order." },
+    { "sym": "OrderController.index", "kind": "member", "tag": "method", "l0": 47, "l1": 52, "sig": "public function index( int $page = 1 )" },
+    { "sym": "OrderController.destroy", "kind": "member", "tag": "method", "l0": 56, "l1": 56, "sig": "public function destroy(int $id)", "doc": "Removes an order." },
+    { "sym": "OrderController.edit", "kind": "member", "tag": "method", "l0": 60, "l1": 60, "sig": "public function edit(int $id): Response" },
+    { "sym": "Format", "kind": "type", "tag": "enum", "l0": 63, "l1": 67, "sig": "enum Format" },
+    { "sym": "Format.Html", "kind": "member", "tag": "case", "l0": 65, "l1": 66, "sig": "case Html" },
+    { "sym": "order_url", "kind": "member", "tag": "function", "l0": 69, "l1": 71, "sig": "function order_url(int $id): string" },
+    { "sym": "Cached", "kind": "type", "tag": "class", "l0": 73, "l1": 73, "sig": "class Cached" },
+    { "sym": "Renders", "kind": "type", "tag": "trait", "l0": 75, "l1": 75, "sig": "trait Renders" },
+    { "sym": "Renderable", "kind": "type", "tag": "interface", "l0": 77, "l1": 78, "sig": "interface Renderable" }
+  ],
+  "imports": [],
+  "exports": []
+}

@@ -1,0 +1,20 @@
+{
+  "lang": "ruby",
+  "pkg": null,
+  "defs": [
+    {"sym":"%24dry_run","kind":"member","tag":"var","l0":7,"l1":7,"sig":"$dry_run"},
+    {"sym":"ROOT","kind":"member","tag":"const","l0":8,"l1":8,"sig":"ROOT"},
+    {"sym":"log","kind":"member","tag":"function","l0":14,"l1":16,"sig":"def log(message, level: :info)","doc":"Prints one line of progress."},
+    {"sym":"usage","kind":"member","tag":"function","l0":18,"l1":20,"sig":"def self.usage"},
+    {"sym":"dump_path","kind":"member","tag":"function","l0":32,"l1":35,"sig":"def dump_path(name)"},
+    {"sym":"Deployable","kind":"type","tag":"module","l0":38,"l1":52,"sig":"module Deployable","bases":["ActiveSupport::Concern:conforms"]},
+    {"sym":"Deployable.TARGETS","kind":"member","tag":"const","l0":42,"l1":42,"sig":"TARGETS"},
+    {"sym":"Deployable.latest","kind":"member","tag":"method","l0":48,"l1":50,"sig":"def latest","doc":"Newest release of the application."},
+    {"sym":"sh","kind":"member","tag":"function","l0":55,"l1":57,"sig":"def sh(command)"}
+  ],
+  "imports": [
+    {"line":4,"spec":"optparse","names":[],"flags":["star"]},
+    {"line":5,"spec":"../lib/release","names":[],"flags":["star"],"form":"relative"}
+  ],
+  "exports": []
+}

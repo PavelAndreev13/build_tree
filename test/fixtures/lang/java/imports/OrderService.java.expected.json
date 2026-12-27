@@ -1,0 +1,23 @@
+{
+  "lang": "java",
+  "pkg": "com.acme.orders",
+  "defs": [
+    {"sym":"OrderService","kind":"type","tag":"class","l0":17,"l1":23,"sig":"public class OrderService"},
+    {"sym":"OrderService.clock","kind":"member","tag":"field","l0":18,"l1":18,"sig":"private final java.time.Clock clock"},
+    {"sym":"OrderService.total","kind":"member","tag":"method","l0":20,"l1":22,"sig":"Money total(List<Line> lines)"}
+  ],
+  "imports": [
+    {"line":3,"spec":"com.acme.money.Money","names":["Money"],"flags":[]},
+    {"line":4,"spec":"com.acme.orders.model","names":[],"flags":["star"]},
+    {"line":5,"spec":"com.acme.orders.model.Order.Status","names":["Status"],"flags":[]},
+    {"line":6,"spec":"com.acme.orders.model.Order","names":[],"flags":["star"]},
+    {"line":9,"spec":"com.acme.money.Currencies.EUR","names":["EUR"],"flags":[],"form":"static"},
+    {"line":10,"spec":"com.acme.util.Checks","names":[],"flags":["star"],"form":"static"},
+    {"line":11,"spec":"com.acme.orders.model.Order.Line","names":["Line"],"flags":[],"form":"static"},
+    {"line":12,"spec":"java.util.Map.Entry.comparingByKey","names":["comparingByKey"],"flags":[],"form":"static"},
+    {"line":14,"spec":"java.util.List","names":["List"],"flags":[]},
+    {"line":14,"spec":"java.util.Map","names":["Map"],"flags":[]},
+    {"line":15,"spec":"java.util.concurrent.atomic","names":[],"flags":["star"]}
+  ],
+  "exports": []
+}

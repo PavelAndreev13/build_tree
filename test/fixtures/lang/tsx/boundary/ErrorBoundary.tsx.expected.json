@@ -1,0 +1,23 @@
+{
+  "lang": "tsx",
+  "pkg": null,
+  "defs": [
+    { "sym": "State", "kind": "type", "tag": "interface", "l0": 3, "l1": 5, "sig": "interface State","flags":[]},
+    { "sym": "State.error", "kind": "member", "tag": "property", "l0": 4, "l1": 4, "sig": "error: Error | null","flags":[]},
+    { "sym": "ErrorBoundary", "kind": "type", "tag": "class", "l0": 7, "l1": 25, "sig": "export class ErrorBoundary extends React.Component<Props, State>", "bases": ["React.Component"], "flags": ["exported"] },
+    { "sym": "ErrorBoundary.displayName", "kind": "member", "tag": "field", "l0": 8, "l1": 8, "sig": "static displayName","flags":[]},
+    { "sym": "ErrorBoundary.state", "kind": "member", "tag": "field", "l0": 9, "l1": 9, "sig": "state: State","flags":[]},
+    { "sym": "ErrorBoundary.getDerivedStateFromError", "kind": "member", "tag": "method", "l0": 11, "l1": 13, "sig": "static getDerivedStateFromError(error: Error): State","flags":[]},
+    { "sym": "ErrorBoundary.componentDidCatch", "kind": "member", "tag": "method", "l0": 15, "l1": 18, "sig": "componentDidCatch(error: Error)","flags":[]},
+    { "sym": "ErrorBoundary.render", "kind": "member", "tag": "method", "l0": 20, "l1": 24, "sig": "render()","flags":[]},
+    { "sym": "Fallback", "kind": "member", "tag": "function", "l0": 27, "l1": 29, "sig": "export function Fallback({ error }: { error: Error })", "flags": ["exported"] },
+    { "sym": "identity", "kind": "member", "tag": "function", "l0": 31, "l1": 31, "sig": "export const identity = <T,>(value: T): T", "flags": ["exported"] }
+  ],
+  "imports": [
+    { "line": 1, "spec": "react", "names": ["* as React"], "flags": [] },
+    { "line": 16, "spec": "./reporter", "alias": "reporter", "names": [], "flags": ["dynamic", "lazy"] }
+  ],
+  "exports": [
+    { "name": "Boundary", "local": "ErrorBoundary", "line": 33 }
+  ]
+}

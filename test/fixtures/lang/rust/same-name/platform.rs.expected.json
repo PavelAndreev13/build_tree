@@ -1,0 +1,25 @@
+{
+  "lang": "rust",
+  "pkg": null,
+  "defs": [
+    { "sym": "Handle", "kind": "type", "tag": "struct", "l0": 3, "l1": 6, "sig": "pub struct Handle", "parts": [[8, 11]] },
+    { "sym": "Handle.fd", "kind": "member", "tag": "field", "l0": 5, "l1": 5, "sig": "fd: c_int" },
+    { "sym": "Handle.raw", "kind": "member", "tag": "field", "l0": 10, "l1": 10, "sig": "raw: *mut c_void" },
+    { "sym": "page_size", "kind": "member", "tag": "function", "l0": 13, "l1": 16, "sig": "pub fn page_size() -> usize", "parts": [[18, 21]] },
+    { "sym": "getpid", "kind": "member", "tag": "function", "l0": 28, "l1": 31, "sig": "unsafe extern \"C\" fn getpid() -> c_int", "parts": [[24, 25]] },
+    { "sym": "exists+69db", "kind": "member", "tag": "function", "l0": 33, "l1": 36, "sig": "pub fn exists(path: &CStr) -> bool" },
+    { "sym": "exists+b4ca", "kind": "member", "tag": "function", "l0": 38, "l1": 41, "sig": "pub fn exists(path: &[u16]) -> bool" },
+    { "sym": "trace+0e7e", "kind": "member", "tag": "macro", "l0": 43, "l1": 47, "sig": "macro_rules! trace" },
+    { "sym": "trace+5e5e", "kind": "member", "tag": "function", "l0": 49, "l1": 51, "sig": "fn trace(text: &str)" },
+    { "sym": "flags+d7d3", "kind": "type", "tag": "module", "l0": 53, "l1": 55, "sig": "pub mod flags" },
+    { "sym": "flags+d7d3.READ", "kind": "member", "tag": "const", "l0": 54, "l1": 54, "sig": "pub const READ: u32" },
+    { "sym": "flags+dd71", "kind": "member", "tag": "function", "l0": 57, "l1": 59, "sig": "pub fn flags() -> u32" },
+    { "sym": "Limits", "kind": "type", "tag": "struct", "l0": 61, "l1": 63, "sig": "pub struct Limits", "parts": [[65, 73]] },
+    { "sym": "Limits.depth", "kind": "member", "tag": "method", "l0": 66, "l1": 68, "sig": "pub fn depth(&self) -> usize", "parts": [[62, 62]] },
+    { "sym": "Limits.set_depth", "kind": "member", "tag": "method", "l0": 70, "l1": 72, "sig": "pub fn set_depth(&mut self, depth: usize)" }
+  ],
+  "imports": [
+    { "line": 1, "spec": "std::ffi::{c_int, c_void, CStr}", "names": ["c_int", "c_void", "CStr"], "flags": [] }
+  ],
+  "exports": []
+}

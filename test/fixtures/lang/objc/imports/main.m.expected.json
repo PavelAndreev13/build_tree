@@ -1,0 +1,24 @@
+{
+  "lang": "objc",
+  "pkg": null,
+  "defs": [
+    { "sym": "main", "kind": "member", "tag": "function", "l0": 29, "l1": 34, "sig": "int main(int argc, char *argv[])", "doc": "Starts the application." }
+  ],
+  "imports": [
+    { "line": 5, "spec": "AppDelegate.h", "names": [], "flags": ["star"] },
+    { "line": 6, "spec": "UIKit/UIKit.h", "names": [], "flags": ["star"], "form": "system" },
+    { "line": 7, "spec": "objc/runtime.h", "names": [], "flags": ["star"], "form": "system" },
+    { "line": 8, "spec": "stdio.h", "names": [], "flags": ["star"], "form": "system" },
+    { "line": 9, "spec": "net/socket.h", "names": [], "flags": ["star"] },
+    { "line": 10, "spec": "UIImage+Resize.h", "names": [], "flags": ["star"] },
+    { "line": 11, "spec": "Demo-Swift.h", "names": [], "flags": ["star"] },
+    { "line": 12, "spec": "CoreData", "names": [], "flags": ["star"], "form": "module" },
+    { "line": 13, "spec": "os.log", "names": [], "flags": ["star"], "form": "module" },
+    { "line": 14, "spec": "APP_CONFIG_HEADER", "names": [], "flags": ["star"], "form": "macro" },
+    { "line": 17, "spec": "Sentry/Sentry.h", "names": [], "flags": ["star"], "form": "system" },
+    { "line": 19, "spec": "WebKit", "names": [], "flags": ["star"], "form": "module" },
+    { "line": 22, "spec": "net/socket.h", "names": [], "flags": ["star"] },
+    { "line": 30, "spec": "startup.inc", "names": [], "flags": ["star"] }
+  ],
+  "exports": []
+}

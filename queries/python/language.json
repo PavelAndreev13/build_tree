@@ -1,0 +1,25 @@
+{
+  "id": "python",
+  "name": "Python",
+  "extensions": [
+    ".py",
+    ".pyi"
+  ],
+  "entry": [
+    "__init__.py",
+    "__init__.pyi"
+  ],
+  "grammar": "python.wasm",
+  "comments": [
+    "comment"
+  ],
+  "sigSkip": [
+    "decorator"
+  ],
+  "overloads": false,
+  "docComments": "none",
+  "resolver": "python",
+  "scope": "file",
+  "nesting": "own",
+  "order": "text"
+}

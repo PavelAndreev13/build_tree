@@ -1,0 +1,16 @@
+{
+  "lang": "javascript",
+  "pkg": null,
+  "doc": "Job queue worker.",
+  "docLine": 1,
+  "defs": [
+    { "sym": "idSequence", "kind": "member", "tag": "function", "l0": 3, "l1": 6, "sig": "export function* idSequence(start = 1)", "flags": ["exported"] },
+    { "sym": "readLines", "kind": "member", "tag": "function", "l0": 8, "l1": 10, "sig": "async function* readLines(stream)","flags":[]},
+    { "sym": "processQueue", "kind": "member", "tag": "function", "l0": 12, "l1": 24, "sig": "export default async function processQueue(queue)", "flags": ["exported"] }
+  ],
+  "imports": [],
+  "exports": [
+    { "name": "default", "local": "processQueue", "line": 12 },
+    { "name": "lines", "local": "readLines", "line": 26 }
+  ]
+}

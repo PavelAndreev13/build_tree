@@ -1,0 +1,19 @@
+{
+  "lang": "php",
+  "pkg": "App\\V1",
+  "defs": [
+    { "sym": "State", "kind": "type", "tag": "enum", "l0": 6, "l1": 16, "sig": "enum State" },
+    { "sym": "State.Busy", "kind": "member", "tag": "case", "l0": 10, "l1": 10, "sig": "case Busy" },
+    { "sym": "State.Idle", "kind": "member", "tag": "method", "l0": 12, "l1": 15, "sig": "public static function Idle(): self", "doc": "Nothing is running.", "parts": [[9, 9]] },
+    { "sym": "Job", "kind": "type", "tag": "interface", "l0": 18, "l1": 24, "sig": "interface Job" },
+    { "sym": "Job.priority", "kind": "member", "tag": "const", "l0": 21, "l1": 21, "sig": "const priority", "doc": "Used when the job names no priority.", "parts": [[23, 23]] },
+    { "sym": "endpoint", "kind": "member", "tag": "function", "l0": 26, "l1": 26, "sig": "function endpoint(): string", "parts": [[35, 35]] },
+    { "sym": "Client", "kind": "type", "tag": "class", "l0": 28, "l1": 31, "sig": "class Client", "parts": [[37, 41]] },
+    { "sym": "Client.send", "kind": "member", "tag": "method", "l0": 30, "l1": 30, "sig": "public function send(string $body): void", "parts": [[39, 39]] },
+    { "sym": "Client.close", "kind": "member", "tag": "method", "l0": 40, "l1": 40, "sig": "public function close(): void" }
+  ],
+  "imports": [
+    { "line": 4, "spec": "App\\Support", "names": ["Facades\\Cache", "Facades\\Log as Journal"], "flags": [], "form": "group" }
+  ],
+  "exports": []
+}

@@ -1,0 +1,14 @@
+{
+  "lang": "python",
+  "pkg": null,
+  "defs": [
+    { "sym": "fetch", "kind": "member", "tag": "function", "l0": 4, "l1": 31, "sig": "def fetch(url: str, timeout: float = 5.0, headers: dict | None = None) -> bytes", "doc": "Download a resource and return its body.","flags":[]},
+    { "sym": "drain", "kind": "member", "tag": "function", "l0": 34, "l1": 39, "sig": "async def drain(queue, limit = 10)","flags":[]},
+    { "sym": "build_report", "kind": "member", "tag": "function", "l0": 42, "l1": 54, "sig": "def build_report(source_directory: str, destination_directory: str, *, include_hidden_files: bool = False, follow_symbolic_links: bool = False, maximum_depth: int = 16, file_name_pattern: str = \"*.json\", encoding: str = \"utf-8\", overwrite_…", "doc": "Walk the source directory, collect every file that matches the pattern, count the records of each one and write a summary into the destination directory, skipping whatever cannot be decoded with the given encoding.","flags":[]},
+    { "sym": "ping", "kind": "member", "tag": "function", "l0": 58, "l1": 59, "sig": "def ping() -> None","flags":[]}
+  ],
+  "imports": [
+    { "line": 1, "spec": "app.retry", "names": ["retry", "traced"], "flags": [] }
+  ],
+  "exports": []
+}

@@ -1,0 +1,24 @@
+{
+  "lang": "objc",
+  "pkg": null,
+  "defs": [
+    { "sym": "Counter", "kind": "type", "tag": "class", "l0": 4, "l1": 13, "sig": "@interface Counter : NSObject", "doc": "Counts events.", "bases": ["NSObject", "NSCopying:conforms"], "parts": [[15, 18], [20, 79]] },
+    { "sym": "Counter.total", "kind": "member", "tag": "property", "l0": 5, "l1": 5, "sig": "@property (nonatomic, readonly) NSInteger total" },
+    { "sym": "Counter.history", "kind": "member", "tag": "property", "l0": 16, "l1": 16, "sig": "@property (nonatomic, strong) NSMutableArray<NSNumber *> *history" },
+    { "sym": "Counter.size", "kind": "member", "tag": "property", "l0": 17, "l1": 17, "sig": "@property (nonatomic, readonly) NSUInteger size" },
+    { "sym": "Counter._step", "kind": "member", "tag": "field", "l0": 21, "l1": 21, "sig": "NSInteger _step" },
+    { "sym": "Counter._queue", "kind": "member", "tag": "field", "l0": 22, "l1": 22, "sig": "dispatch_queue_t _queue" },
+    { "sym": "Counter.init", "kind": "member", "tag": "method", "l0": 29, "l1": 35, "sig": "- (instancetype)init" },
+    { "sym": "Counter.dealloc", "kind": "member", "tag": "method", "l0": 37, "l1": 39, "sig": "- (void)dealloc" },
+    { "sym": "Counter.increment", "kind": "member", "tag": "method", "l0": 41, "l1": 52, "sig": "- (void)increment", "doc": "Adds one event.", "parts": [[7, 7]] },
+    { "sym": "Counter.labelForStep%3A", "kind": "member", "tag": "method", "l0": 54, "l1": 56, "sig": "- (NSString *)labelForStep:(NSInteger)step", "doc": "Text for one step.", "parts": [[9, 9]] },
+    { "sym": "Counter.reset", "kind": "member", "tag": "method", "l0": 59, "l1": 61, "sig": "- (void)reset", "doc": "Drops the history too.", "parts": [[11, 11]] },
+    { "sym": "Counter.limit", "kind": "member", "tag": "method", "l0": 63, "l1": 65, "sig": "+ (NSInteger)limit", "parts": [[12, 12]] },
+    { "sym": "Counter.platform", "kind": "member", "tag": "method", "l0": 68, "l1": 70, "sig": "- (NSString *)platform", "parts": [[72, 74]] },
+    { "sym": "Counter.copyWithZone%3A", "kind": "member", "tag": "method", "l0": 77, "l1": 77, "sig": "- (id)copyWithZone:(NSZone *)zone" }
+  ],
+  "imports": [
+    { "line": 1, "spec": "Foundation/Foundation.h", "names": [], "flags": ["star"], "form": "system" }
+  ],
+  "exports": []
+}

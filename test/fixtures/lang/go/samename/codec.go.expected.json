@@ -1,0 +1,18 @@
+{
+  "lang": "go",
+  "pkg": "codec",
+  "defs": [
+    {"sym":"Frame","kind":"type","tag":"struct","l0":6,"l1":12,"sig":"type Frame struct","doc":"Frame is padded to keep its hot field on a separate cache line.","flags":[]},
+    {"sym":"Frame.Size","kind":"member","tag":"field","l0":7,"l1":7,"sig":"Size uint32","flags":[]},
+    {"sym":"Frame.Seq","kind":"member","tag":"field","l0":9,"l1":9,"sig":"Seq uint32","flags":[]},
+    {"sym":"nopCodec","kind":"type","tag":"struct","l0":14,"l1":14,"sig":"type nopCodec struct","flags":[]},
+    {"sym":"nopCodec.Read","kind":"member","tag":"method","l0":26,"l1":26,"sig":"func (nopCodec) Read(p []byte) (int, error)","flags":[]},
+    {"sym":"nopCodec.Write","kind":"member","tag":"method","l0":28,"l1":28,"sig":"func (nopCodec) Write(p []byte) (int, error)","flags":[]},
+    {"sym":"registry","kind":"member","tag":"var","l0":19,"l1":19,"sig":"var registry","flags":[]},
+    {"sym":"init","kind":"member","tag":"function","l0":22,"l1":24,"sig":"func init()","doc":"Text formats register first.","parts":[[30,32]],"flags":[]}
+  ],
+  "imports": [
+    {"line":3,"spec":"io","names":[],"flags":[]}
+  ],
+  "exports": []
+}

@@ -1,0 +1,36 @@
+{
+  "lang": "java",
+  "pkg": "com.acme.audit",
+  "defs": [
+    {"sym":"Audited","kind":"type","tag":"annotation","l0":11,"l1":67,"sig":"public @interface Audited","doc":"Marks a method whose calls go to the audit log."},
+    {"sym":"Audited.value","kind":"member","tag":"method","l0":17,"l1":17,"sig":"String value()","doc":"Key in the log.","flags":["bodiless","exported"]},
+    {"sym":"Audited.level","kind":"member","tag":"method","l0":19,"l1":19,"sig":"Level level() default Level.INFO","flags":["bodiless","exported"]},
+    {"sym":"Audited.tags","kind":"member","tag":"method","l0":21,"l1":21,"sig":"String[] tags() default {}","flags":["bodiless","exported"]},
+    {"sym":"Audited.limit","kind":"member","tag":"method","l0":23,"l1":23,"sig":"int limit() default LIMIT","flags":["bodiless","exported"]},
+    {"sym":"Audited.LIMIT","kind":"member","tag":"field","l0":25,"l1":25,"sig":"int LIMIT"},
+    {"sym":"Audited.Level","kind":"type","tag":"enum","l0":28,"l1":59,"sig":"enum Level implements IntUnaryOperator","doc":"Severity of a record.","bases":["IntUnaryOperator:conforms"]},
+    {"sym":"Audited.Level.DEBUG","kind":"member","tag":"case","l0":29,"l1":29,"sig":"DEBUG"},
+    {"sym":"Audited.Level.INFO","kind":"member","tag":"case","l0":30,"l1":30,"sig":"INFO"},
+    {"sym":"Audited.Level.NOTICE","kind":"member","tag":"case","l0":32,"l1":34,"sig":"NOTICE","doc":"Written once per request."},
+    {"sym":"Audited.Level.ERROR","kind":"member","tag":"case","l0":35,"l1":42,"sig":"ERROR"},
+    {"sym":"Audited.Level.FATAL","kind":"member","tag":"case","l0":42,"l1":42,"sig":"FATAL"},
+    {"sym":"Audited.Level.weight","kind":"member","tag":"field","l0":45,"l1":45,"sig":"private final int weight","doc":"Position in the sort order."},
+    {"sym":"Audited.Level.Level+0d78","kind":"member","tag":"constructor","l0":47,"l1":49,"sig":"Level()"},
+    {"sym":"Audited.Level.Level+dd8e","kind":"member","tag":"constructor","l0":51,"l1":53,"sig":"Level(int weight)"},
+    {"sym":"Audited.Level.applyAsInt","kind":"member","tag":"method","l0":55,"l1":58,"sig":"public int applyAsInt(int offset)"},
+    {"sym":"Audited.Sink","kind":"type","tag":"enum","l0":62,"l1":62,"sig":"enum Sink","doc":"Where the records go."},
+    {"sym":"Audited.Sink.DATABASE","kind":"member","tag":"case","l0":62,"l1":62,"sig":"DATABASE"},
+    {"sym":"Audited.Sink.FILE","kind":"member","tag":"case","l0":62,"l1":62,"sig":"FILE"},
+    {"sym":"Audited.Group","kind":"type","tag":"annotation","l0":64,"l1":66,"sig":"@interface Group"},
+    {"sym":"Audited.Group.value","kind":"member","tag":"method","l0":65,"l1":65,"sig":"Audited[] value()","flags":["bodiless","exported"]}
+  ],
+  "imports": [
+    {"line":3,"spec":"java.lang.annotation.Documented","names":["Documented"],"flags":[]},
+    {"line":4,"spec":"java.lang.annotation.ElementType","names":["ElementType"],"flags":[]},
+    {"line":5,"spec":"java.lang.annotation.Retention","names":["Retention"],"flags":[]},
+    {"line":6,"spec":"java.lang.annotation.RetentionPolicy","names":["RetentionPolicy"],"flags":[]},
+    {"line":7,"spec":"java.lang.annotation.Target","names":["Target"],"flags":[]},
+    {"line":8,"spec":"java.util.function.IntUnaryOperator","names":["IntUnaryOperator"],"flags":[]}
+  ],
+  "exports": []
+}

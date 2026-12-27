@@ -1,0 +1,15 @@
+{
+  "lang": "python",
+  "pkg": null,
+  "defs": [
+    { "sym": "Account", "kind": "type", "tag": "class", "l0": 1, "l1": 39, "sig": "class Account", "doc": "A customer account.","flags":[]},
+    { "sym": "Account.currency", "kind": "member", "tag": "field", "l0": 4, "l1": 4, "sig": "currency: str","flags":[]},
+    { "sym": "Account.__init__", "kind": "member", "tag": "method", "l0": 6, "l1": 8, "sig": "def __init__(self, balance: float = 0.0) -> None","flags":[]},
+    { "sym": "Account.balance", "kind": "member", "tag": "property", "l0": 10, "l1": 13, "sig": "def balance(self) -> float", "doc": "Money available right now.", "parts": [[15, 19], [21, 23]], "flags": ["accessor"] },
+    { "sym": "Account.is_empty", "kind": "member", "tag": "property", "l0": 25, "l1": 27, "sig": "def is_empty(self) -> bool", "flags": ["accessor"] },
+    { "sym": "Account.deposit", "kind": "member", "tag": "method", "l0": 29, "l1": 30, "sig": "def deposit(self, amount: float) -> None","flags":[]},
+    { "sym": "Account.note", "kind": "member", "tag": "property", "l0": 32, "l1": 34, "sig": "def note(self)", "parts": [[36, 39]], "flags": ["accessor"] }
+  ],
+  "imports": [],
+  "exports": []
+}

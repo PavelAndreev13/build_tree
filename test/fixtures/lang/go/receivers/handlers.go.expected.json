@@ -1,0 +1,22 @@
+{
+  "lang": "go",
+  "pkg": "server",
+  "defs": [
+    {"sym":"Server","kind":"ext","tag":"methods","l0":9,"l1":11,"sig":"","flags":["synthetic"]},
+    {"sym":"Server.ServeHTTP","kind":"member","tag":"method","l0":9,"l1":11,"sig":"func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request)","doc":"ServeHTTP answers health checks.","flags":[]},
+    {"sym":"Server.Addr","kind":"member","tag":"method","l0":22,"l1":24,"sig":"func (s Server) Addr() string","flags":[]},
+    {"sym":"Server.Reset","kind":"member","tag":"method","l0":41,"l1":41,"sig":"func (*Server) Reset()","flags":[]},
+    {"sym":"newMux","kind":"member","tag":"function","l0":13,"l1":17,"sig":"func newMux(s *Server) *http.ServeMux","flags":[]},
+    {"sym":"Cache","kind":"ext","tag":"methods","l0":20,"l1":20,"sig":"","flags":["synthetic"]},
+    {"sym":"Cache.Len","kind":"member","tag":"method","l0":20,"l1":20,"sig":"func (c Cache[K, V]) Len() int","doc":"Len reports how many items are cached.","flags":[]},
+    {"sym":"Cache.Put","kind":"member","tag":"method","l0":30,"l1":35,"sig":"func (c *Cache[K, V]) Put(key K, value V)","flags":[]},
+    {"sym":"Middleware","kind":"type","tag":"struct","l0":26,"l1":28,"sig":"type Middleware struct","flags":[]},
+    {"sym":"Middleware.next","kind":"member","tag":"field","l0":27,"l1":27,"sig":"next http.Handler","flags":[]},
+    {"sym":"Middleware.ServeHTTP","kind":"member","tag":"method","l0":37,"l1":39,"sig":"func (m *Middleware) ServeHTTP(w http.ResponseWriter, r *http.Request)","flags":[]}
+  ],
+  "imports": [
+    {"line":4,"spec":"fmt","names":[],"flags":[]},
+    {"line":5,"spec":"net/http","names":[],"flags":[]}
+  ],
+  "exports": []
+}

@@ -1,0 +1,27 @@
+{
+  "lang": "swift",
+  "pkg": null,
+  "defs": [
+    { "sym": "Describable", "kind": "type", "tag": "protocol", "l0": 1, "l1": 3, "sig": "protocol Describable" },
+    { "sym": "Describable.summary", "kind": "member", "tag": "property", "l0": 2, "l1": 2, "sig": "var summary: String { get }" },
+    { "sym": "Session", "kind": "type", "tag": "struct", "l0": 6, "l1": 12, "sig": "struct Session", "doc": "A signed-in user.", "bases": ["Equatable:conforms", "Describable:conforms", "Swift.Hashable:conforms"], "parts": [[15, 19], [21, 30]] },
+    { "sym": "Session.user", "kind": "member", "tag": "property", "l0": 7, "l1": 7, "sig": "let user: String" },
+    { "sym": "Session.Token", "kind": "type", "tag": "struct", "l0": 9, "l1": 11, "sig": "struct Token" },
+    { "sym": "Session.Token.value", "kind": "member", "tag": "property", "l0": 10, "l1": 10, "sig": "let value: String" },
+    { "sym": "Session.%3D%3D", "kind": "member", "tag": "operator", "l0": 16, "l1": 18, "sig": "static func == (lhs: Session, rhs: Session) -> Bool" },
+    { "sym": "Session.Scope", "kind": "type", "tag": "enum", "l0": 23, "l1": 23, "sig": "enum Scope" },
+    { "sym": "Session.Scope.read", "kind": "member", "tag": "case", "l0": 23, "l1": 23, "sig": "case read" },
+    { "sym": "Session.summary", "kind": "member", "tag": "property", "l0": 25, "l1": 25, "sig": "var summary: String" },
+    { "sym": "Session.hash", "kind": "member", "tag": "method", "l0": 27, "l1": 29, "sig": "func hash(into hasher: inout Hasher)" },
+    { "sym": "Session%2EToken", "kind": "ext", "tag": "extension", "l0": 32, "l1": 34, "sig": "extension Session.Token: Describable", "bases": ["Describable:conforms"] },
+    { "sym": "Session%2EToken.summary", "kind": "member", "tag": "property", "l0": 33, "l1": 33, "sig": "var summary: String" },
+    { "sym": "String", "kind": "ext", "tag": "extension", "l0": 37, "l1": 39, "sig": "extension String", "doc": "Helpers for user names.", "parts": [[41, 43]] },
+    { "sym": "String.isBlank", "kind": "member", "tag": "property", "l0": 38, "l1": 38, "sig": "var isBlank: Bool" },
+    { "sym": "String.quoted", "kind": "member", "tag": "method", "l0": 42, "l1": 42, "sig": "func quoted() -> String" },
+    { "sym": "Array", "kind": "ext", "tag": "extension", "l0": 45, "l1": 47, "sig": "extension Array: Describable where Element == String", "bases": ["Describable:conforms"] },
+    { "sym": "Array.summary", "kind": "member", "tag": "property", "l0": 46, "l1": 46, "sig": "var summary: String" },
+    { "sym": "Int", "kind": "ext", "tag": "extension", "l0": 49, "l1": 49, "sig": "extension Int" }
+  ],
+  "imports": [],
+  "exports": []
+}

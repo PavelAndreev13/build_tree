@@ -1,0 +1,32 @@
+{
+  "lang": "typescript",
+  "pkg": null,
+  "defs": [
+    { "sym": "BaseRepo", "kind": "type", "tag": "class", "l0": 5, "l1": 57, "sig": "export abstract class BaseRepo<T extends Entity> extends EventSource<T> implements Closeable, Iterable<T>", "doc": "Shared plumbing for repositories.", "bases": ["EventSource", "Closeable:conforms", "Iterable:conforms"], "flags": ["exported"] },
+    { "sym": "BaseRepo.%23instances", "kind": "member", "tag": "field", "l0": 9, "l1": 9, "sig": "static #instances","flags":[]},
+    { "sym": "BaseRepo.items", "kind": "member", "tag": "field", "l0": 10, "l1": 10, "sig": "protected readonly items: Map<string, T>","flags":[]},
+    { "sym": "BaseRepo.%23cache", "kind": "member", "tag": "field", "l0": 11, "l1": 11, "sig": "#cache?: T[]","flags":[]},
+    { "sym": "BaseRepo.retries", "kind": "member", "tag": "field", "l0": 12, "l1": 12, "sig": "private retries: number","flags":[]},
+    { "sym": "BaseRepo.constructor", "kind": "member", "tag": "constructor", "l0": 14, "l1": 18, "sig": "constructor(private readonly db: Database, public name: string)","flags":[]},
+    { "sym": "BaseRepo.db", "kind": "member", "tag": "field", "l0": 14, "l1": 14, "sig": "private readonly db: Database","flags":[]},
+    { "sym": "BaseRepo.name", "kind": "member", "tag": "field", "l0": 14, "l1": 14, "sig": "public name: string","flags":[]},
+    { "sym": "BaseRepo.size", "kind": "member", "tag": "property", "l0": 22, "l1": 24, "sig": "get size(): number", "doc": "Cached number of rows. Recomputed lazily.", "parts": [[26, 28]], "flags": ["accessor"] },
+    { "sym": "BaseRepo.load", "kind": "member", "tag": "method", "l0": 30, "l1": 30, "sig": "abstract load(id: string): Promise<T>", "flags": ["bodiless"] },
+    { "sym": "BaseRepo.find", "kind": "member", "tag": "method", "l0": 34, "l1": 40, "sig": "find(query: string | string[]): T | T[] | undefined", "parts": [[32, 32], [33, 33]],"flags":[]},
+    { "sym": "BaseRepo.%23evict", "kind": "member", "tag": "method", "l0": 46, "l1": 46, "sig": "#evict(): void","flags":[]},
+    { "sym": "BaseRepo.close", "kind": "member", "tag": "method", "l0": 52, "l1": 56, "sig": "public async close(): Promise<void>", "doc": "Flushes pending writes. Safe to call twice.","flags":[]},
+    { "sym": "UserRepo", "kind": "type", "tag": "class", "l0": 59, "l1": 77, "sig": "export class UserRepo extends BaseRepo<User>", "bases": ["BaseRepo"], "flags": ["exported"] },
+    { "sym": "UserRepo.email", "kind": "member", "tag": "field", "l0": 63, "l1": 63, "sig": "email!: string","flags":[]},
+    { "sym": "UserRepo.load", "kind": "member", "tag": "method", "l0": 65, "l1": 72, "sig": "load(id: string): Promise<User>","flags":[]},
+    { "sym": "UserRepo.create", "kind": "member", "tag": "method", "l0": 74, "l1": 76, "sig": "static create(db: Database): UserRepo","flags":[]},
+    { "sym": "AuditRepo", "kind": "type", "tag": "class", "l0": 79, "l1": 79, "sig": "export default class AuditRepo extends UserRepo", "bases": ["UserRepo"], "flags": ["exported"] }
+  ],
+  "imports": [
+    { "line": 1, "spec": "./decorators", "names": ["Column", "Injectable", "Log"], "flags": [] },
+    { "line": 2, "spec": "./entity", "names": ["Entity"], "flags": ["typeOnly"] },
+    { "line": 54, "spec": "./writer", "names": [], "flags": ["dynamic", "lazy"] }
+  ],
+  "exports": [
+    { "name": "default", "local": "AuditRepo", "line": 79 }
+  ]
+}

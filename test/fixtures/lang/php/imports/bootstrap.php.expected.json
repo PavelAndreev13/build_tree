@@ -1,0 +1,39 @@
+{
+  "lang": "php",
+  "pkg": "App",
+  "defs": [
+    { "sym": "load", "kind": "member", "tag": "function", "l0": 40, "l1": 43, "sig": "function load(string $name): array", "doc": "Loads one module by name." },
+    { "sym": "Kernel", "kind": "type", "tag": "class", "l0": 50, "l1": 55, "sig": "final class Kernel extends M\\Kernel implements Exporter", "bases": ["M\\Kernel", "Exporter:conforms", "Concerns\\Boots"] },
+    { "sym": "Kernel.boot", "kind": "member", "tag": "method", "l0": 54, "l1": 54, "sig": "public function boot(): void" }
+  ],
+  "imports": [
+    { "line": 5, "spec": "App\\Contracts\\Exporter", "names": ["Exporter"], "flags": [] },
+    { "line": 6, "spec": "Psr\\Log\\LoggerInterface", "names": ["LoggerInterface as Logger"], "flags": [] },
+    { "line": 7, "spec": "Exception", "names": ["Exception"], "flags": [] },
+    { "line": 8, "spec": "\\DateTimeImmutable", "names": ["DateTimeImmutable"], "flags": [] },
+    { "line": 9, "spec": "App\\Models", "names": ["Models as M"], "flags": [] },
+    { "line": 10, "spec": "App\\Events\\Dispatcher", "names": ["Dispatcher"], "flags": [] },
+    { "line": 10, "spec": "App\\Events\\Listener", "names": ["Listener as Handler"], "flags": [] },
+    { "line": 11, "spec": "App\\Events\\Subscriber", "names": ["Subscriber"], "flags": [] },
+    { "line": 12, "spec": "App\\Http", "names": ["Request", "Response as Reply"], "flags": [], "form": "group" },
+    { "line": 13, "spec": "App\\Support", "names": ["Collection", "Pipeline", "Log as Journal", "tap", "PAGE_SIZE as SIZE"], "flags": [], "form": "group" },
+    { "line": 20, "spec": "App\\Support\\retry", "names": ["retry"], "flags": [], "form": "function" },
+    { "line": 21, "spec": "App\\Support\\str_slug", "names": ["str_slug as slug"], "flags": [], "form": "function" },
+    { "line": 22, "spec": "App\\Support\\LIMIT", "names": ["LIMIT"], "flags": [], "form": "const" },
+    { "line": 23, "spec": "App\\Math", "names": ["sum", "mean as average"], "flags": [], "form": "function-group" },
+    { "line": 24, "spec": "App\\Math", "names": ["PI", "E"], "flags": [], "form": "const-group" },
+    { "line": 26, "spec": "config/constants.php", "names": [], "flags": ["star"], "form": "include" },
+    { "line": 27, "spec": "__DIR__ . '/../vendor/autoload.php'", "names": [], "flags": ["star"], "form": "computed" },
+    { "line": 28, "spec": "partials/header.php", "names": [], "flags": ["star"], "form": "include" },
+    { "line": 29, "spec": "$plugin", "names": [], "flags": ["star"], "form": "computed" },
+    { "line": 30, "spec": "__DIR__ . '/routes.php'", "names": [], "flags": ["star"], "form": "computed" },
+    { "line": 31, "spec": "dirname(__DIR__) . '/helpers.php'", "names": [], "flags": ["star"], "form": "computed" },
+    { "line": 33, "spec": "\"lang/{$locale}.php\"", "names": [], "flags": ["star"], "form": "computed" },
+    { "line": 36, "spec": "ABSPATH . 'cli.php'", "names": [], "flags": ["star"], "form": "computed" },
+    { "line": 42, "spec": "\"modules/$name.php\"", "names": [], "flags": ["lazy", "star"], "form": "computed" },
+    { "line": 45, "spec": "late.php", "names": [], "flags": ["lazy", "star"], "form": "include" },
+    { "line": 47, "spec": "jobs.php", "names": [], "flags": ["lazy", "star"], "form": "include" },
+    { "line": 54, "spec": "__DIR__ . '/boot.php'", "names": [], "flags": ["lazy", "star"], "form": "computed" }
+  ],
+  "exports": []
+}

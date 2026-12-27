@@ -1,0 +1,22 @@
+{
+  "lang": "tsx",
+  "pkg": null,
+  "defs": [
+    { "sym": "Settings", "kind": "member", "tag": "const", "l0": 5, "l1": 5, "sig": "const Settings","flags":[]},
+    { "sym": "CardProps", "kind": "type", "tag": "interface", "l0": 7, "l1": 10, "sig": "export interface CardProps", "flags": ["exported"] },
+    { "sym": "CardProps.user", "kind": "member", "tag": "property", "l0": 8, "l1": 8, "sig": "user: User","flags":[]},
+    { "sym": "CardProps.onSelect", "kind": "member", "tag": "method", "l0": 9, "l1": 9, "sig": "onSelect?(id: string): void", "flags": ["bodiless"] },
+    { "sym": "Avatar", "kind": "member", "tag": "function", "l0": 13, "l1": 15, "sig": "export const Avatar = ({ user }: CardProps)", "doc": "Round picture of the user.", "flags": ["exported"] },
+    { "sym": "MemoAvatar", "kind": "member", "tag": "const", "l0": 17, "l1": 17, "sig": "export const MemoAvatar", "flags": ["exported"] },
+    { "sym": "UserCard", "kind": "member", "tag": "function", "l0": 19, "l1": 34, "sig": "export default function UserCard({ user, onSelect }: CardProps)", "flags": ["exported"] }
+  ],
+  "imports": [
+    { "line": 1, "spec": "react", "names": ["default as React", "lazy", "useState"], "flags": [] },
+    { "line": 2, "spec": "../models", "names": ["User"], "flags": ["typeOnly"] },
+    { "line": 3, "spec": "./card.module.css", "names": ["default as styles"], "flags": [] },
+    { "line": 5, "spec": "./Settings", "names": [], "flags": ["dynamic", "lazy"] }
+  ],
+  "exports": [
+    { "name": "default", "local": "UserCard", "line": 19 }
+  ]
+}

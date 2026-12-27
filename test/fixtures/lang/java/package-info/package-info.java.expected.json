@@ -1,0 +1,9 @@
+{
+  "lang": "java",
+  "pkg": "com.acme.orders.storage",
+  "defs": [],
+  "imports": [
+    {"line":7,"spec":"org.jspecify.annotations.NullMarked","names":["NullMarked"],"flags":[]}
+  ],
+  "exports": []
+}

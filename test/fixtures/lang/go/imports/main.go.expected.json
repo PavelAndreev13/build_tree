@@ -1,0 +1,21 @@
+{
+  "lang": "go",
+  "pkg": "main",
+  "doc": "Command report prints its first argument as JSON.",
+  "docLine": 1,
+  "defs": [
+    {"sym":"errEmpty","kind":"member","tag":"var","l0":18,"l1":18,"sig":"var errEmpty","flags":[]},
+    {"sym":"main","kind":"member","tag":"function","l0":20,"l1":25,"sig":"func main()","flags":[]},
+    {"sym":"run","kind":"member","tag":"function","l0":27,"l1":36,"sig":"func run(args []string) error","flags":[]}
+  ],
+  "imports": [
+    {"line":4,"spec":"errors","names":[],"flags":[]},
+    {"line":7,"spec":"fmt","names":[],"flags":[]},
+    {"line":8,"spec":"os","names":[],"flags":[]},
+    {"line":10,"spec":"encoding/json","alias":"j","names":[],"flags":[]},
+    {"line":12,"spec":"net/http/pprof","alias":"_","names":[],"flags":[]},
+    {"line":13,"spec":"strings","alias":".","names":[],"flags":["star"]},
+    {"line":15,"spec":"example.com/report/internal/render","names":[],"flags":[]}
+  ],
+  "exports": []
+}

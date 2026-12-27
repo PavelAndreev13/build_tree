@@ -1,0 +1,29 @@
+{
+  "lang": "typescript",
+  "pkg": null,
+  "defs": [
+    { "sym": "VERSION", "kind": "member", "tag": "const", "l0": 3, "l1": 3, "sig": "declare const VERSION: string","flags":[]},
+    { "sym": "init", "kind": "member", "tag": "function", "l0": 6, "l1": 6, "sig": "export function init(): void", "flags": ["bodiless", "exported"] },
+    { "sym": "Window", "kind": "type", "tag": "interface", "l0": 10, "l1": 12, "sig": "interface Window","flags":[]},
+    { "sym": "Window.appVersion", "kind": "member", "tag": "property", "l0": 11, "l1": 11, "sig": "appVersion: string","flags":[]},
+    { "sym": "Geometry", "kind": "type", "tag": "namespace", "l0": 16, "l1": 29, "sig": "export namespace Geometry", "doc": "Geometry helpers.", "parts": [[31, 35]], "flags": ["exported"] },
+    { "sym": "Geometry.ORIGIN", "kind": "member", "tag": "const", "l0": 17, "l1": 17, "sig": "export const ORIGIN", "flags": ["exported"] },
+    { "sym": "Geometry.length", "kind": "member", "tag": "function", "l0": 20, "l1": 23, "sig": "export function length(x: number, y: number): number", "doc": "Distance from the origin.", "flags": ["exported"] },
+    { "sym": "Geometry.Units", "kind": "type", "tag": "namespace", "l0": 25, "l1": 28, "sig": "export namespace Units", "flags": ["exported"] },
+    { "sym": "Geometry.Units.toRadians", "kind": "member", "tag": "function", "l0": 26, "l1": 26, "sig": "export const toRadians = (deg: number)", "flags": ["exported"] },
+    { "sym": "Geometry.Units.Angle", "kind": "type", "tag": "alias", "l0": 27, "l1": 27, "sig": "export type Angle", "flags": ["exported"] },
+    { "sym": "Geometry.Circle", "kind": "type", "tag": "class", "l0": 32, "l1": 34, "sig": "export class Circle", "flags": ["exported"] },
+    { "sym": "Geometry.Circle.radius", "kind": "member", "tag": "field", "l0": 33, "l1": 33, "sig": "radius","flags":[]},
+    { "sym": "Legacy", "kind": "type", "tag": "namespace", "l0": 37, "l1": 39, "sig": "module Legacy","flags":[]},
+    { "sym": "Legacy.counter", "kind": "member", "tag": "var", "l0": 38, "l1": 38, "sig": "let counter","flags":[]},
+    { "sym": "Polygon", "kind": "type", "tag": "class", "l0": 41, "l1": 43, "sig": "export const Polygon = class extends mixin(Base)", "bases": ["mixin"], "flags": ["exported"] },
+    { "sym": "Polygon.sides", "kind": "member", "tag": "field", "l0": 42, "l1": 42, "sig": "sides","flags":[]},
+    { "sym": "registry", "kind": "member", "tag": "const", "l0": 45, "l1": 45, "sig": "const registry","flags":[]}
+  ],
+  "imports": [
+    { "line": 1, "spec": "./theme", "names": ["Theme"], "flags": ["typeOnly"] }
+  ],
+  "exports": [
+    { "name": "default", "local": "registry", "line": 47 }
+  ]
+}

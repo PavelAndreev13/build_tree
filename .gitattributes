@@ -1,0 +1,6 @@
+# Every checkout has LF line ends, whatever core.autocrlf says. With CRLF a line such as "#!/usr/bin/env node" does not
+# work, `npm run grammars` changes the texts that it copies from the packages, and tests that compare whole files fail.
+* text=auto eol=lf
+
+*.png binary
+*.wasm binary

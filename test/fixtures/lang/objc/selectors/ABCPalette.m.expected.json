@@ -1,0 +1,24 @@
+{
+  "lang": "objc",
+  "pkg": null,
+  "defs": [
+    { "sym": "ABCPalette", "kind": "ext", "tag": "implementation", "l0": 3, "l1": 66, "sig": "@implementation ABCPalette" },
+    { "sym": "ABCPalette.palette+ba10", "kind": "member", "tag": "method", "l0": 6, "l1": 11, "sig": "+ (instancetype)palette", "doc": "The palette everyone shares." },
+    { "sym": "ABCPalette.palette+c14d", "kind": "member", "tag": "method", "l0": 14, "l1": 16, "sig": "- (ABCPalette *)palette", "doc": "A copy of this palette." },
+    { "sym": "ABCPalette.initWithName%3A", "kind": "member", "tag": "method", "l0": 18, "l1": 20, "sig": "- (instancetype)initWithName:(NSString *)name" },
+    { "sym": "ABCPalette.initWithName%3Acolor%3A", "kind": "member", "tag": "method", "l0": 22, "l1": 26, "sig": "- (instancetype)initWithName:(NSString *)name color:(UIColor *)color" },
+    { "sym": "ABCPalette.red", "kind": "member", "tag": "method", "l0": 31, "l1": 31, "sig": "- (CGFloat)red", "doc": "How much red there is." },
+    { "sym": "ABCPalette.setRed%3A", "kind": "member", "tag": "method", "l0": 33, "l1": 33, "sig": "- (void)setRed:(CGFloat)red" },
+    { "sym": "ABCPalette.mix%3A%3A", "kind": "member", "tag": "method", "l0": 35, "l1": 35, "sig": "- (CGFloat)mix:(CGFloat)first :(CGFloat)second" },
+    { "sym": "ABCPalette.log%3A", "kind": "member", "tag": "method", "l0": 37, "l1": 40, "sig": "- (void)log:(NSString *)format, ..." },
+    { "sym": "ABCPalette.describe", "kind": "member", "tag": "method", "l0": 42, "l1": 42, "sig": "- describe" },
+    { "sym": "ABCPalette.tableView%3AnumberOfRowsInSection%3A", "kind": "member", "tag": "method", "l0": 44, "l1": 48, "sig": "- (NSInteger) tableView : (UITableView *) tableView numberOfRowsInSection : (NSInteger) section" },
+    { "sym": "ABCPalette.tableView%3AcellForRowAtIndexPath%3A", "kind": "member", "tag": "method", "l0": 50, "l1": 54, "sig": "- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)path" },
+    { "sym": "ABCPalette.notify%3Aname%3A", "kind": "member", "tag": "method", "l0": 56, "l1": 58, "sig": "- (void)notify:(id)sender name:(NSString *)name" },
+    { "sym": "ABCPalette.fillRect%3AwithColor%3Aalpha%3AcornerRadius%3AborderWidth%3AborderColor%3Aanimated%3Acompletion%3A", "kind": "member", "tag": "method", "l0": 60, "l1": 64, "sig": "- (void)fillRect:(CGRect)rect withColor:(UIColor *)color alpha:(CGFloat)alpha cornerRadius:(CGFloat)cornerRadius borderWidth:(CGFloat)borderWidth borderColor:(UIColor *)borderColor animated:(BOOL)animated completion:(void (^)(BOOL finished…" }
+  ],
+  "imports": [
+    { "line": 1, "spec": "ABCPalette.h", "names": [], "flags": ["star"] }
+  ],
+  "exports": []
+}

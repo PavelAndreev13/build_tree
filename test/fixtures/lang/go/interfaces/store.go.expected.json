@@ -1,0 +1,25 @@
+{
+  "lang": "go",
+  "pkg": "store",
+  "defs": [
+    {"sym":"Reader","kind":"type","tag":"interface","l0":10,"l1":17,"sig":"type Reader interface","doc":"Reader loads records.","flags":[]},
+    {"sym":"Reader.Get","kind":"member","tag":"method","l0":12,"l1":12,"sig":"Get(ctx context.Context, key string) (Record, error)","doc":"Get returns one record by key.","flags":["bodiless"]},
+    {"sym":"Reader.List","kind":"member","tag":"method","l0":13,"l1":16,"sig":"List(ctx context.Context, prefix string) ([]Record, error)","flags":["bodiless"]},
+    {"sym":"Store","kind":"type","tag":"interface","l0":20,"l1":30,"sig":"type Store interface","doc":"Store is a Reader that can also write.","bases":["Reader","io.Closer","fmt.Stringer"],"flags":[]},
+    {"sym":"Store.Put","kind":"member","tag":"method","l0":29,"l1":29,"sig":"Put(ctx context.Context, r Record) error","doc":"Put saves a record. It overwrites silently.","flags":["bodiless"]},
+    {"sym":"Iterator","kind":"type","tag":"interface","l0":32,"l1":34,"sig":"type Iterator[T any] interface","flags":[]},
+    {"sym":"Iterator.Next","kind":"member","tag":"method","l0":33,"l1":33,"sig":"Next() (T, bool)","flags":["bodiless"]},
+    {"sym":"Cursor","kind":"type","tag":"interface","l0":37,"l1":41,"sig":"type Cursor interface","doc":"Cursor walks records in key order.","bases":["Iterator"],"flags":[]},
+    {"sym":"Cursor.Seek","kind":"member","tag":"method","l0":39,"l1":39,"sig":"Seek(key string) bool","flags":["bodiless"]},
+    {"sym":"Cursor.Reset","kind":"member","tag":"method","l0":40,"l1":40,"sig":"Reset()","flags":["bodiless"]},
+    {"sym":"Record","kind":"type","tag":"struct","l0":43,"l1":46,"sig":"type Record struct","flags":[]},
+    {"sym":"Record.Key","kind":"member","tag":"field","l0":44,"l1":44,"sig":"Key string","flags":[]},
+    {"sym":"Record.Value","kind":"member","tag":"field","l0":45,"l1":45,"sig":"Value []byte","flags":[]}
+  ],
+  "imports": [
+    {"line":4,"spec":"context","names":[],"flags":[]},
+    {"line":5,"spec":"fmt","names":[],"flags":[]},
+    {"line":6,"spec":"io","names":[],"flags":[]}
+  ],
+  "exports": []
+}

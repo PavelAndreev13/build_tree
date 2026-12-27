@@ -1,0 +1,29 @@
+{
+  "lang": "rust",
+  "pkg": null,
+  "defs": [
+    { "sym": "Entity", "kind": "type", "tag": "trait", "l0": 4, "l1": 24, "sig": "pub trait Entity: Debug + Send + 'static", "doc": "Something that is stored under a key.", "bases": ["Debug", "Send"] },
+    { "sym": "Entity.Key", "kind": "type", "tag": "alias", "l0": 6, "l1": 6, "sig": "type Key: Clone + Eq", "doc": "Type of the key." },
+    { "sym": "Entity.Row", "kind": "type", "tag": "alias", "l0": 7, "l1": 9, "sig": "type Row<'a> where Self: 'a" },
+    { "sym": "Entity.TABLE", "kind": "member", "tag": "const", "l0": 11, "l1": 11, "sig": "const TABLE: &'static str" },
+    { "sym": "Entity.VERSION", "kind": "member", "tag": "const", "l0": 12, "l1": 12, "sig": "const VERSION: u32" },
+    { "sym": "Entity.key", "kind": "member", "tag": "method", "l0": 14, "l1": 14, "sig": "fn key(&self) -> Self::Key" },
+    { "sym": "Entity.label", "kind": "member", "tag": "method", "l0": 17, "l1": 19, "sig": "fn label(&self) -> String", "doc": "Name shown to a person." },
+    { "sym": "Entity.load", "kind": "member", "tag": "method", "l0": 21, "l1": 23, "sig": "fn load(key: &Self::Key) -> Option<Self> where Self: Sized" },
+    { "sym": "Zeroed", "kind": "type", "tag": "trait", "l0": 28, "l1": 28, "sig": "pub unsafe trait Zeroed", "doc": "# Safety" },
+    { "sym": "Visitor", "kind": "type", "tag": "trait", "l0": 30, "l1": 32, "sig": "pub trait Visitor<T>: fmt::Write + for<'a> Fn(&'a T) -> bool", "bases": ["fmt::Write", "Fn"] },
+    { "sym": "Visitor.visit", "kind": "member", "tag": "method", "l0": 31, "l1": 31, "sig": "fn visit(&mut self, node: &T)" },
+    { "sym": "Describe", "kind": "type", "tag": "trait", "l0": 34, "l1": 36, "sig": "pub trait Describe" },
+    { "sym": "Describe.describe", "kind": "member", "tag": "method", "l0": 35, "l1": 35, "sig": "fn describe(&self) -> String" },
+    { "sym": "T", "kind": "ext", "tag": "impl", "l0": 38, "l1": 42, "sig": "impl<T: Display + ?Sized> Describe for T", "bases": ["Describe:conforms"] },
+    { "sym": "T.describe", "kind": "member", "tag": "method", "l0": 39, "l1": 41, "sig": "fn describe(&self) -> String" },
+    { "sym": "Plugin", "kind": "type", "tag": "trait", "l0": 44, "l1": 46, "sig": "pub trait Plugin", "bases": ["Debug:conforms"], "parts": [[48, 52], [54, 58]] },
+    { "sym": "Plugin.name", "kind": "member", "tag": "method", "l0": 45, "l1": 45, "sig": "fn name(&self) -> &str" },
+    { "sym": "Plugin.is_builtin", "kind": "member", "tag": "method", "l0": 49, "l1": 51, "sig": "pub fn is_builtin(&self) -> bool" },
+    { "sym": "Plugin.fmt", "kind": "member", "tag": "method", "l0": 55, "l1": 57, "sig": "fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result" }
+  ],
+  "imports": [
+    { "line": 1, "spec": "std::fmt::{self, Debug, Display}", "names": ["self", "Debug", "Display"], "flags": [] }
+  ],
+  "exports": []
+}

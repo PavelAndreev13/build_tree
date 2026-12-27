@@ -1,0 +1,34 @@
+{
+  "lang": "rust",
+  "pkg": null,
+  "defs": [
+    { "sym": "token", "kind": "type", "tag": "module", "l0": 6, "l1": 28, "sig": "pub mod token", "doc": "Tokens and the rules that produce them." },
+    { "sym": "token.Token", "kind": "type", "tag": "enum", "l0": 9, "l1": 13, "sig": "pub enum Token" },
+    { "sym": "token.Token.Number", "kind": "member", "tag": "case", "l0": 11, "l1": 11, "sig": "Number(u32)" },
+    { "sym": "token.Token.End", "kind": "member", "tag": "case", "l0": 12, "l1": 12, "sig": "End" },
+    { "sym": "token.rules", "kind": "type", "tag": "module", "l0": 15, "l1": 25, "sig": "pub(super) mod rules" },
+    { "sym": "token.rules.MAX_DIGITS", "kind": "member", "tag": "const", "l0": 20, "l1": 20, "sig": "pub(in crate::parser) const MAX_DIGITS: usize", "doc": "A plain comment is documentation too." },
+    { "sym": "token.rules.end", "kind": "member", "tag": "method", "l0": 22, "l1": 24, "sig": "pub fn end(_parser: &Parser) -> Token" },
+    { "sym": "codes", "kind": "type", "tag": "module", "l0": 32, "l1": 36, "sig": "pub mod codes", "doc": "Exit codes of the command line." },
+    { "sym": "codes.OK", "kind": "member", "tag": "const", "l0": 34, "l1": 34, "sig": "pub const OK: i32" },
+    { "sym": "codes.FAILED", "kind": "member", "tag": "const", "l0": 35, "l1": 35, "sig": "pub const FAILED: i32" },
+    { "sym": "Parser", "kind": "type", "tag": "struct", "l0": 41, "l1": 46, "sig": "pub struct Parser<'a>", "doc": "Turns text into tokens.", "parts": [[48, 62]] },
+    { "sym": "Parser.chars", "kind": "member", "tag": "field", "l0": 42, "l1": 42, "sig": "chars: Chars<'a>" },
+    { "sym": "Parser.line", "kind": "member", "tag": "field", "l0": 43, "l1": 43, "sig": "line: u32" },
+    { "sym": "Parser.column", "kind": "member", "tag": "field", "l0": 45, "l1": 45, "sig": "column: u32", "doc": "Column, counted from one." },
+    { "sym": "Parser.new", "kind": "member", "tag": "method", "l0": 50, "l1": 53, "sig": "pub fn new(text: &'a str) -> Self" },
+    { "sym": "Parser.next", "kind": "member", "tag": "method", "l0": 59, "l1": 61, "sig": "pub fn next(&mut self) -> token::Token", "doc": "Reads the next token." },
+    { "sym": "tests", "kind": "type", "tag": "module", "l0": 64, "l1": 73, "sig": "mod tests" },
+    { "sym": "tests.empty_text_has_no_tokens", "kind": "member", "tag": "method", "l0": 69, "l1": 72, "sig": "fn empty_text_has_no_tokens()" }
+  ],
+  "imports": [
+    { "line": 3, "spec": "std::str::Chars", "names": ["Chars"], "flags": [] },
+    { "line": 7, "spec": "std::fmt::{self, Display}", "names": ["self", "Display"], "flags": [] },
+    { "line": 16, "spec": "super::Token", "names": ["Token"], "flags": [] },
+    { "line": 17, "spec": "super::super::Parser", "names": ["Parser"], "flags": [] },
+    { "line": 27, "spec": "table", "names": [], "flags": [] },
+    { "line": 66, "spec": "super::token::{self, Token}", "names": ["self", "Token"], "flags": [] },
+    { "line": 67, "spec": "super::*", "names": [], "flags": ["star"] }
+  ],
+  "exports": []
+}

@@ -1,0 +1,27 @@
+{
+  "lang": "kotlin",
+  "pkg": "com.acme.wire",
+  "defs": [
+    {"sym": "Response", "kind": "type", "tag": "class", "l0": 3, "l1": 12, "sig": "class Response( val code: Int, val message: String = \"OK\", )"},
+    {"sym": "Response.code+d93a", "kind": "member", "tag": "property", "l0": 4, "l1": 4, "sig": "val code: Int", "flags": ["exported"]},
+    {"sym": "Response.message+91d9", "kind": "member", "tag": "property", "l0": 5, "l1": 5, "sig": "val message: String", "flags": ["exported"]},
+    {"sym": "Response.code+5c65", "kind": "member", "tag": "method", "l0": 7, "l1": 8, "sig": "fun code(): Int", "flags": ["exported"]},
+    {"sym": "Response.message+4392", "kind": "member", "tag": "method", "l0": 10, "l1": 11, "sig": "fun message(): String", "flags": ["exported"]},
+    {"sym": "Logger", "kind": "type", "tag": "interface", "l0": 14, "l1": 21, "sig": "interface Logger"},
+    {"sym": "Logger.log+9d10", "kind": "member", "tag": "method", "l0": 16, "l1": 16, "sig": "fun log(text: String)", "doc": "Writes one line.", "flags": ["bodiless", "exported"]},
+    {"sym": "Logger.log+1d64", "kind": "member", "tag": "method", "l0": 18, "l1": 20, "sig": "fun log(text: String, cause: Throwable)", "flags": ["exported"]},
+    {"sym": "Job+7d02", "kind": "type", "tag": "interface", "l0": 23, "l1": 25, "sig": "interface Job"},
+    {"sym": "Job+7d02.cancel", "kind": "member", "tag": "method", "l0": 24, "l1": 24, "sig": "fun cancel()", "flags": ["bodiless", "exported"]},
+    {"sym": "Job+46f0", "kind": "member", "tag": "function", "l0": 28, "l1": 28, "sig": "fun Job(parent: Job? = null): Job", "doc": "Makes a job that belongs to the given one.", "flags": ["exported"]},
+    {"sym": "ChartView", "kind": "type", "tag": "class", "l0": 30, "l1": 32, "sig": "class ChartView : View, Refreshable", "bases": ["View:conforms", "Refreshable:conforms"]},
+    {"sym": "ChartView.constructor", "kind": "member", "tag": "constructor", "l0": 31, "l1": 31, "sig": "constructor(context: Context)", "flags": ["exported"]},
+    {"sym": "WireException", "kind": "type", "tag": "class", "l0": 34, "l1": 34, "sig": "expect class WireException(message: String) : Exception", "bases": ["Exception:conforms"]},
+    {"sym": "Companion", "kind": "ext", "tag": "methods", "l0": 36, "l1": 36, "sig": "", "flags": ["synthetic"]},
+    {"sym": "Companion.parse+28a6", "kind": "member", "tag": "method", "l0": 36, "l1": 36, "sig": "fun Color.Companion.parse(text: String): Color"},
+    {"sym": "Companion.parse+3422", "kind": "member", "tag": "method", "l0": 38, "l1": 38, "sig": "fun Shade.Companion.parse(text: String): Shade"},
+    {"sym": "T", "kind": "ext", "tag": "methods", "l0": 40, "l1": 43, "sig": "", "flags": ["synthetic"]},
+    {"sym": "T.applyIf", "kind": "member", "tag": "method", "l0": 40, "l1": 43, "sig": "inline fun <T : Any> T.applyIf(condition: Boolean, block: T.() -> Unit): T"}
+  ],
+  "imports": [],
+  "exports": []
+}

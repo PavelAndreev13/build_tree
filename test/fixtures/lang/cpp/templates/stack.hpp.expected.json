@@ -1,0 +1,28 @@
+{
+  "lang": "cpp",
+  "pkg": null,
+  "defs": [
+    {"sym":"Ordered","kind":"type","tag":"concept","l0":12,"l1":15,"sig":"template <typename T> concept Ordered","doc":"Values that can be ordered."},
+    {"sym":"Stack","kind":"type","tag":"class","l0":18,"l1":29,"sig":"template < typename T, typename Storage = std::vector<T> > class Stack : public Countable<Stack<T, Storage>>","doc":"A last-in, first-out container.","bases":["Countable"]},
+    {"sym":"Stack.items_","kind":"member","tag":"field","l0":23,"l1":23,"sig":"Storage items_"},
+    {"sym":"Stack.push","kind":"member","tag":"method","l0":31,"l1":34,"sig":"template <typename T, typename Storage> void Stack<T, Storage>::push(T value)","parts":[[26,26]]},
+    {"sym":"Stack.emplace","kind":"member","tag":"method","l0":36,"l1":40,"sig":"template <typename T, typename Storage> template <typename... Args> void Stack<T, Storage>::emplace(Args&&... args)","parts":[[27,28]]},
+    {"sym":"Hash+25e4","kind":"type","tag":"struct","l0":45,"l1":48,"sig":"template <typename T> struct Hash"},
+    {"sym":"Hash+25e4.%28%29","kind":"member","tag":"operator","l0":47,"l1":47,"sig":"std::size_t operator()(const T& value) const"},
+    {"sym":"Hash+1a22","kind":"type","tag":"struct","l0":51,"l1":54,"sig":"template <> struct Hash<int>","doc":"Integers hash to themselves."},
+    {"sym":"Hash+1a22.%28%29","kind":"member","tag":"operator","l0":53,"l1":53,"sig":"std::size_t operator()(int value) const"},
+    {"sym":"Hash+383d","kind":"type","tag":"struct","l0":56,"l1":59,"sig":"template <typename T> struct Hash<T*>"},
+    {"sym":"Hash+383d.%28%29","kind":"member","tag":"operator","l0":58,"l1":58,"sig":"std::size_t operator()(T* pointer) const"},
+    {"sym":"Grid","kind":"type","tag":"alias","l0":61,"l1":61,"sig":"template <typename T> using Grid"},
+    {"sym":"is_stack+ace7","kind":"member","tag":"const","l0":63,"l1":64,"sig":"template <typename T> inline constexpr bool is_stack"},
+    {"sym":"is_stack+cb7e","kind":"member","tag":"const","l0":65,"l1":66,"sig":"template <typename T> inline constexpr bool is_stack<Stack<T>>"},
+    {"sym":"largest","kind":"member","tag":"function","l0":68,"l1":71,"sig":"template <Ordered T> const T& largest(const T& a, const T& b) requires(sizeof(T) <= 64)"}
+  ],
+  "imports": [
+    {"line":3,"spec":"concepts","names":[],"flags":["star"]},
+    {"line":4,"spec":"cstddef","names":[],"flags":["star"]},
+    {"line":5,"spec":"vector","names":[],"flags":["star"]},
+    {"line":7,"spec":"countable.hpp","names":[],"flags":["star"]}
+  ],
+  "exports": []
+}

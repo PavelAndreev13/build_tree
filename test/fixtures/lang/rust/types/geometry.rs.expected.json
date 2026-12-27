@@ -1,0 +1,37 @@
+{
+  "lang": "rust",
+  "pkg": null,
+  "defs": [
+    { "sym": "Point", "kind": "type", "tag": "struct", "l0": 6, "l1": 14, "sig": "pub struct Point", "doc": "A point on the plane." },
+    { "sym": "Point.x", "kind": "member", "tag": "field", "l0": 10, "l1": 10, "sig": "pub x: f64", "doc": "Distance from the left edge." },
+    { "sym": "Point.y", "kind": "member", "tag": "field", "l0": 11, "l1": 12, "sig": "pub y: f64" },
+    { "sym": "Point.tag", "kind": "member", "tag": "field", "l0": 13, "l1": 13, "sig": "pub(crate) tag: Option<&'static str>" },
+    { "sym": "Size", "kind": "type", "tag": "struct", "l0": 16, "l1": 16, "sig": "pub struct Size" },
+    { "sym": "Size.width", "kind": "member", "tag": "field", "l0": 16, "l1": 16, "sig": "pub width: u32" },
+    { "sym": "Size.height", "kind": "member", "tag": "field", "l0": 16, "l1": 16, "sig": "pub height: u32" },
+    { "sym": "Meters", "kind": "type", "tag": "struct", "l0": 19, "l1": 19, "sig": "pub struct Meters(pub f64)", "doc": "Length in meters." },
+    { "sym": "Marker", "kind": "type", "tag": "struct", "l0": 21, "l1": 21, "sig": "struct Marker" },
+    { "sym": "Handle", "kind": "type", "tag": "struct", "l0": 23, "l1": 29, "sig": "pub struct Handle<T> where T: Copy," },
+    { "sym": "Handle.raw", "kind": "member", "tag": "field", "l0": 27, "l1": 27, "sig": "raw: u64" },
+    { "sym": "Handle.marker", "kind": "member", "tag": "field", "l0": 28, "l1": 28, "sig": "marker: PhantomData<T>" },
+    { "sym": "Shape", "kind": "type", "tag": "enum", "l0": 31, "l1": 42, "sig": "pub enum Shape" },
+    { "sym": "Shape.Empty", "kind": "member", "tag": "case", "l0": 33, "l1": 34, "sig": "Empty" },
+    { "sym": "Shape.Circle", "kind": "member", "tag": "case", "l0": 35, "l1": 35, "sig": "Circle" },
+    { "sym": "Shape.Polygon", "kind": "member", "tag": "case", "l0": 36, "l1": 36, "sig": "Polygon(Vec<Point>)" },
+    { "sym": "Shape.Rect", "kind": "member", "tag": "case", "l0": 38, "l1": 41, "sig": "Rect", "doc": "Axis-aligned." },
+    { "sym": "Color", "kind": "type", "tag": "enum", "l0": 44, "l1": 48, "sig": "enum Color" },
+    { "sym": "Color.Red", "kind": "member", "tag": "case", "l0": 46, "l1": 46, "sig": "Red" },
+    { "sym": "Color.Green", "kind": "member", "tag": "case", "l0": 47, "l1": 47, "sig": "Green" },
+    { "sym": "Bits", "kind": "type", "tag": "union", "l0": 50, "l1": 54, "sig": "pub union Bits" },
+    { "sym": "Bits.int", "kind": "member", "tag": "field", "l0": 52, "l1": 52, "sig": "pub int: u32" },
+    { "sym": "Bits.float", "kind": "member", "tag": "field", "l0": 53, "l1": 53, "sig": "pub float: f32" },
+    { "sym": "Outline", "kind": "type", "tag": "alias", "l0": 56, "l1": 56, "sig": "pub type Outline<'a>" },
+    { "sym": "ORIGIN", "kind": "member", "tag": "const", "l0": 59, "l1": 59, "sig": "pub const ORIGIN: Point", "doc": "Where every drawing starts." },
+    { "sym": "NAMES", "kind": "member", "tag": "var", "l0": 60, "l1": 63, "sig": "pub static NAMES: [&str; 2]" },
+    { "sym": "COUNTER", "kind": "member", "tag": "var", "l0": 64, "l1": 64, "sig": "static mut COUNTER: u64" }
+  ],
+  "imports": [
+    { "line": 3, "spec": "std::marker::PhantomData", "names": ["PhantomData"], "flags": [] }
+  ],
+  "exports": []
+}

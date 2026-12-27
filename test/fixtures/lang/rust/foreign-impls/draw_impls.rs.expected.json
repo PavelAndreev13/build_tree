@@ -1,0 +1,30 @@
+{
+  "lang": "rust",
+  "pkg": null,
+  "defs": [
+    { "sym": "Point", "kind": "ext", "tag": "impl", "l0": 7, "l1": 11, "sig": "impl Point", "doc": "Helpers used only while drawing.", "bases": ["Draw:conforms"], "parts": [[13, 19]] },
+    { "sym": "Point.offset", "kind": "member", "tag": "method", "l0": 8, "l1": 10, "sig": "fn offset(&self, dx: f64) -> Point" },
+    { "sym": "Point.LAYER", "kind": "member", "tag": "const", "l0": 14, "l1": 14, "sig": "const LAYER: u8" },
+    { "sym": "Point.draw", "kind": "member", "tag": "method", "l0": 16, "l1": 18, "sig": "fn draw(&self, canvas: &mut Canvas)" },
+    { "sym": "Meters", "kind": "ext", "tag": "impl", "l0": 21, "l1": 27, "sig": "impl Draw for crate::geometry::Meters", "bases": ["Draw:conforms"] },
+    { "sym": "Meters.LAYER", "kind": "member", "tag": "const", "l0": 22, "l1": 22, "sig": "const LAYER: u8" },
+    { "sym": "Meters.draw", "kind": "member", "tag": "method", "l0": 24, "l1": 26, "sig": "fn draw(&self, canvas: &mut Canvas)" },
+    { "sym": "Box", "kind": "ext", "tag": "impl", "l0": 29, "l1": 35, "sig": "impl<T: Draw + ?Sized> Draw for Box<T>", "bases": ["Draw:conforms"] },
+    { "sym": "Box.LAYER", "kind": "member", "tag": "const", "l0": 30, "l1": 30, "sig": "const LAYER: u8" },
+    { "sym": "Box.draw", "kind": "member", "tag": "method", "l0": 32, "l1": 34, "sig": "fn draw(&self, canvas: &mut Canvas)" },
+    { "sym": "%5Bf64%5D", "kind": "ext", "tag": "impl", "l0": 37, "l1": 43, "sig": "impl Draw for [f64]", "bases": ["Draw:conforms"] },
+    { "sym": "%5Bf64%5D.LAYER", "kind": "member", "tag": "const", "l0": 38, "l1": 38, "sig": "const LAYER: u8" },
+    { "sym": "%5Bf64%5D.draw", "kind": "member", "tag": "method", "l0": 40, "l1": 42, "sig": "fn draw(&self, canvas: &mut Canvas)" },
+    { "sym": "%28f64%2C%20f64%29", "kind": "ext", "tag": "impl", "l0": 45, "l1": 51, "sig": "impl Draw for (f64, f64)", "bases": ["Draw:conforms"] },
+    { "sym": "%28f64%2C%20f64%29.LAYER", "kind": "member", "tag": "const", "l0": 46, "l1": 46, "sig": "const LAYER: u8" },
+    { "sym": "%28f64%2C%20f64%29.draw", "kind": "member", "tag": "method", "l0": 48, "l1": 50, "sig": "fn draw(&self, canvas: &mut Canvas)" },
+    { "sym": "str", "kind": "ext", "tag": "impl", "l0": 53, "l1": 59, "sig": "impl Draw for &str", "bases": ["Draw:conforms"] },
+    { "sym": "str.LAYER", "kind": "member", "tag": "const", "l0": 54, "l1": 54, "sig": "const LAYER: u8" },
+    { "sym": "str.draw", "kind": "member", "tag": "method", "l0": 56, "l1": 58, "sig": "fn draw(&self, canvas: &mut Canvas)" }
+  ],
+  "imports": [
+    { "line": 3, "spec": "crate::geometry::Point", "names": ["Point"], "flags": [] },
+    { "line": 4, "spec": "crate::render::{Canvas, Draw}", "names": ["Canvas", "Draw"], "flags": [] }
+  ],
+  "exports": []
+}

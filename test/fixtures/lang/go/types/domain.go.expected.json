@@ -1,0 +1,27 @@
+{
+  "lang": "go",
+  "pkg": "domain",
+  "defs": [
+    {"sym":"ID","kind":"type","tag":"alias","l0":6,"l1":6,"sig":"type ID = string","doc":"ID is an opaque identifier.","flags":[]},
+    {"sym":"Celsius","kind":"type","tag":"alias","l0":8,"l1":8,"sig":"type Celsius float64","flags":[]},
+    {"sym":"Celsius.Fahrenheit","kind":"member","tag":"method","l0":11,"l1":11,"sig":"func (c Celsius) Fahrenheit() float64","doc":"Fahrenheit converts to the imperial scale.","flags":[]},
+    {"sym":"Queue","kind":"type","tag":"alias","l0":15,"l1":15,"sig":"Queue []Job","flags":[]},
+    {"sym":"Queue.Len","kind":"member","tag":"method","l0":35,"l1":35,"sig":"func (q Queue) Len() int","flags":[]},
+    {"sym":"Job","kind":"type","tag":"struct","l0":18,"l1":21,"sig":"Job struct","doc":"Job is one unit of work.","flags":[]},
+    {"sym":"Job.ID","kind":"member","tag":"field","l0":19,"l1":19,"sig":"ID ID","flags":[]},
+    {"sym":"Job.RunAt","kind":"member","tag":"field","l0":20,"l1":20,"sig":"RunAt time.Time","flags":[]},
+    {"sym":"Handler","kind":"type","tag":"alias","l0":23,"l1":25,"sig":"Handler func(job Job) error","flags":[]},
+    {"sym":"Runner","kind":"type","tag":"interface","l0":28,"l1":30,"sig":"Runner interface","doc":"Runner executes jobs.","flags":[]},
+    {"sym":"Runner.Run","kind":"member","tag":"method","l0":29,"l1":29,"sig":"Run(Job) error","flags":["bodiless"]},
+    {"sym":"Clock","kind":"type","tag":"alias","l0":32,"l1":32,"sig":"Clock = func() time.Time","flags":[]},
+    {"sym":"List","kind":"type","tag":"struct","l0":37,"l1":39,"sig":"type List[T any] struct","flags":[]},
+    {"sym":"List.items","kind":"member","tag":"field","l0":38,"l1":38,"sig":"items []T","flags":[]},
+    {"sym":"List.Push","kind":"member","tag":"method","l0":44,"l1":46,"sig":"func (l *List[T]) Push(v T)","doc":"Push appends one item.","flags":[]},
+    {"sym":"List.Len","kind":"member","tag":"method","l0":48,"l1":48,"sig":"func (l List[_]) Len() int","flags":[]},
+    {"sym":"StringList","kind":"type","tag":"alias","l0":41,"l1":41,"sig":"type StringList = List[string]","flags":[]}
+  ],
+  "imports": [
+    {"line":3,"spec":"time","names":[],"flags":[]}
+  ],
+  "exports": []
+}

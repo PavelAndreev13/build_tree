@@ -1,0 +1,15 @@
+{
+  "lang": "javascript",
+  "pkg": null,
+  "defs": [
+    { "sym": "createClient", "kind": "member", "tag": "function", "l0": 5, "l1": 14, "sig": "export function createClient(baseUrl, { retries = 3, timeout = 5000 } = {})", "doc": "HTTP helpers for the billing service.", "flags": ["exported"] },
+    { "sym": "RETRY_POLICY", "kind": "member", "tag": "const", "l0": 18, "l1": 20, "sig": "export const RETRY_POLICY", "doc": "Default retry policy. Only the first line of this block is the documentation.", "flags": ["exported"] },
+    { "sym": "activeRequests", "kind": "member", "tag": "var", "l0": 24, "l1": 24, "sig": "export let activeRequests", "flags": ["exported"] },
+    { "sym": "sign", "kind": "member", "tag": "function", "l0": 30, "l1": 32, "sig": "export async function sign(payload, key)", "doc": "Signs a request payload.", "flags": ["exported"] },
+    { "sym": "renderInvoice", "kind": "member", "tag": "function", "l0": 34, "l1": 48, "sig": "export function renderInvoice(customer, lineItems, currency = 'EUR', locale = 'en-GB', taxRate = 0.2, discountCode = null, issuedAt = new Date(), dueInDays = 30, footerNote = 'Thank you for your business', includeQrCode = false, paperSize …", "flags": ["exported"] },
+    { "sym": "formatMoney", "kind": "member", "tag": "function", "l0": 51, "l1": 53, "sig": "export function formatMoney(amount, currency = 'EUR')", "doc": "Formats a money amount for invoices and receipts, rounding half to even, using the currency of the account, falling back to the euro when the account has none, and never returning a negative zero to the caller under any circumstances.", "flags": ["exported"] },
+    { "sym": "default", "kind": "member", "tag": "function", "l0": 55, "l1": 57, "sig": "export default function (request, response)", "flags": ["exported"] }
+  ],
+  "imports": [],
+  "exports": []
+}

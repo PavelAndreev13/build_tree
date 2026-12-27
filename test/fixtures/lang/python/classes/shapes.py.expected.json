@@ -1,0 +1,33 @@
+{
+  "lang": "python",
+  "pkg": null,
+  "doc": "Shapes used by the layout engine.",
+  "docLine": 1,
+  "defs": [
+    { "sym": "T", "kind": "member", "tag": "var", "l0": 7, "l1": 7, "sig": "T","flags":[]},
+    { "sym": "Shape", "kind": "type", "tag": "class", "l0": 10, "l1": 45, "sig": "class Shape(abc.ABC)", "doc": "Base class of every drawable shape.", "bases": ["abc.ABC"],"flags":[]},
+    { "sym": "Shape.sides", "kind": "member", "tag": "field", "l0": 13, "l1": 13, "sig": "sides","flags":[]},
+    { "sym": "Shape.name", "kind": "member", "tag": "field", "l0": 14, "l1": 14, "sig": "name: str","flags":[]},
+    { "sym": "Shape.owner", "kind": "member", "tag": "field", "l0": 15, "l1": 15, "sig": "owner: \"Canvas\"","flags":[]},
+    { "sym": "Shape.__init__", "kind": "member", "tag": "method", "l0": 17, "l1": 18, "sig": "def __init__(self, label: str) -> None","flags":[]},
+    { "sym": "Shape.area", "kind": "member", "tag": "method", "l0": 20, "l1": 22, "sig": "def area(self) -> float", "doc": "Return the covered area.","flags":[]},
+    { "sym": "Shape.render", "kind": "member", "tag": "method", "l0": 24, "l1": 25, "sig": "async def render(self, target: \"Canvas\") -> None","flags":[]},
+    { "sym": "Shape.unit", "kind": "member", "tag": "method", "l0": 27, "l1": 29, "sig": "def unit() -> \"Shape\"","flags":[]},
+    { "sym": "Shape.named", "kind": "member", "tag": "method", "l0": 31, "l1": 33, "sig": "def named(cls, label: str) -> \"Shape\"","flags":[]},
+    { "sym": "Shape.Style", "kind": "type", "tag": "class", "l0": 35, "l1": 45, "sig": "class Style", "doc": "Visual options of a shape.","flags":[]},
+    { "sym": "Shape.Style.color", "kind": "member", "tag": "field", "l0": 42, "l1": 42, "sig": "color","flags":[]},
+    { "sym": "Shape.Style.reset", "kind": "member", "tag": "method", "l0": 44, "l1": 45, "sig": "def reset(self)","flags":[]},
+    { "sym": "Point", "kind": "type", "tag": "class", "l0": 49, "l1": 52, "sig": "class Point(Generic[T], metaclass=abc.ABCMeta)", "bases": ["Generic"],"flags":[]},
+    { "sym": "Point.x", "kind": "member", "tag": "field", "l0": 51, "l1": 51, "sig": "x: T","flags":[]},
+    { "sym": "Point.y", "kind": "member", "tag": "field", "l0": 52, "l1": 52, "sig": "y: T","flags":[]},
+    { "sym": "Square", "kind": "type", "tag": "class", "l0": 55, "l1": 61, "sig": "class Square(Shape, Generic[T])", "bases": ["Shape", "Generic"],"flags":[]},
+    { "sym": "Square.__init__", "kind": "member", "tag": "method", "l0": 56, "l1": 58, "sig": "def __init__(self, side: float) -> None","flags":[]},
+    { "sym": "Square.area", "kind": "member", "tag": "method", "l0": 60, "l1": 61, "sig": "def area(self) -> float","flags":[]}
+  ],
+  "imports": [
+    { "line": 3, "spec": "abc", "names": [], "flags": [] },
+    { "line": 4, "spec": "dataclasses", "names": ["dataclass"], "flags": [] },
+    { "line": 5, "spec": "typing", "names": ["Generic", "TypeVar"], "flags": [] }
+  ],
+  "exports": []
+}

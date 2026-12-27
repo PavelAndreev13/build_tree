@@ -1,0 +1,21 @@
+{
+  "lang": "cpp",
+  "pkg": null,
+  "defs": [
+    {"sym":"CHECK_LIMIT","kind":"member","tag":"macro","l0":9,"l1":9,"sig":"#define CHECK_LIMIT","doc":"Longest message that is printed whole."},
+    {"sym":"CHECK_LIKELY","kind":"member","tag":"macro","l0":12,"l1":12,"sig":"#define CHECK_LIKELY(x)","parts":[[14,14]]},
+    {"sym":"CHECK","kind":"member","tag":"macro","l0":19,"l1":21,"sig":"#define CHECK(condition)","doc":"Aborts with a message"},
+    {"sym":"CHECK_EQ","kind":"member","tag":"macro","l0":23,"l1":24,"sig":"#define CHECK_EQ(a, b)"},
+    {"sym":"CASE","kind":"member","tag":"macro","l0":26,"l1":26,"sig":"#define CASE(name)"},
+    {"sym":"fail","kind":"member","tag":"function","l0":29,"l1":30,"sig":"void fail(const char* file, int line)","doc":"Reports the failed check and stops the program."},
+    {"sym":"report","kind":"member","tag":"function","l0":33,"l1":33,"sig":"void report(const char* format, ...)","doc":"Prints a formatted message."},
+    {"sym":"Frame","kind":"type","tag":"struct","l0":37,"l1":40,"sig":"struct Frame"},
+    {"sym":"Frame.caller","kind":"member","tag":"field","l0":38,"l1":38,"sig":"void* caller"},
+    {"sym":"Frame.depth","kind":"member","tag":"field","l0":39,"l1":39,"sig":"int depth"},
+    {"sym":"clamp","kind":"member","tag":"function","l0":42,"l1":50,"sig":"inline int clamp(int value, int low = 0, int high = CHECK_LIMIT)"}
+  ],
+  "imports": [
+    {"line":4,"spec":"cstdio","names":[],"flags":["star"]}
+  ],
+  "exports": []
+}

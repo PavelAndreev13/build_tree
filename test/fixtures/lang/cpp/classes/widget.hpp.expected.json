@@ -1,0 +1,41 @@
+{
+  "lang": "cpp",
+  "pkg": null,
+  "defs": [
+    {"sym":"Drawable","kind":"type","tag":"struct","l0":16,"l1":19,"sig":"struct Drawable","doc":"Anything that can be drawn."},
+    {"sym":"Drawable.%7EDrawable","kind":"member","tag":"destructor","l0":17,"l1":17,"sig":"virtual ~Drawable() = default"},
+    {"sym":"Drawable.draw","kind":"member","tag":"method","l0":18,"l1":18,"sig":"virtual void draw(Canvas& canvas) const = 0"},
+    {"sym":"Widget","kind":"type","tag":"class","l0":26,"l1":67,"sig":"class Widget final : public Drawable, private virtual detail::Counted<Widget>","doc":"A rectangular area of the screen.","bases":["Drawable","detail::Counted"]},
+    {"sym":"Widget.Ptr","kind":"type","tag":"alias","l0":29,"l1":29,"sig":"using Ptr"},
+    {"sym":"Widget.State","kind":"type","tag":"enum","l0":30,"l1":30,"sig":"enum class State : std::uint8_t"},
+    {"sym":"Widget.State.Hidden","kind":"member","tag":"case","l0":30,"l1":30,"sig":"Hidden"},
+    {"sym":"Widget.State.Visible","kind":"member","tag":"case","l0":30,"l1":30,"sig":"Visible"},
+    {"sym":"Widget.Size","kind":"type","tag":"struct","l0":32,"l1":35,"sig":"struct Size"},
+    {"sym":"Widget.Size.width","kind":"member","tag":"field","l0":33,"l1":33,"sig":"width"},
+    {"sym":"Widget.Size.height","kind":"member","tag":"field","l0":33,"l1":33,"sig":"height"},
+    {"sym":"Widget.Size.empty","kind":"member","tag":"method","l0":34,"l1":34,"sig":"bool empty() const"},
+    {"sym":"Widget.Widget+86ba","kind":"member","tag":"constructor","l0":37,"l1":37,"sig":"explicit Widget(std::string title)"},
+    {"sym":"Widget.Widget+0534","kind":"member","tag":"constructor","l0":38,"l1":38,"sig":"Widget(const Widget&) = delete"},
+    {"sym":"Widget.%3D","kind":"member","tag":"operator","l0":39,"l1":39,"sig":"Widget& operator=(const Widget&) = delete"},
+    {"sym":"Widget.%7EWidget","kind":"member","tag":"destructor","l0":40,"l1":40,"sig":"~Widget() override"},
+    {"sym":"Widget.draw","kind":"member","tag":"method","l0":42,"l1":42,"sig":"void draw(Canvas& canvas) const override"},
+    {"sym":"Widget.count","kind":"member","tag":"method","l0":43,"l1":43,"sig":"static int count()"},
+    {"sym":"Widget.title","kind":"member","tag":"method","l0":46,"l1":46,"sig":"const std::string& title() const","doc":"Title shown in the caption bar."},
+    {"sym":"Widget.bool","kind":"member","tag":"operator","l0":47,"l1":47,"sig":"explicit operator bool() const"},
+    {"sym":"Widget.kMaxDepth","kind":"member","tag":"field","l0":54,"l1":54,"sig":"static constexpr int kMaxDepth"},
+    {"sym":"Widget.impl_","kind":"member","tag":"field","l0":55,"l1":55,"sig":"std::unique_ptr<Impl> impl_"},
+    {"sym":"Widget.title_","kind":"member","tag":"field","l0":58,"l1":58,"sig":"std::string title_"},
+    {"sym":"Widget.size_","kind":"member","tag":"field","l0":59,"l1":59,"sig":"Size size_"},
+    {"sym":"Widget.visible_","kind":"member","tag":"field","l0":60,"l1":60,"sig":"unsigned visible_ : 1"},
+    {"sym":"Widget.tag_","kind":"member","tag":"field","l0":63,"l1":63,"sig":"int tag_"},
+    {"sym":"Widget.user_data_","kind":"member","tag":"field","l0":64,"l1":64,"sig":"void* user_data_"},
+    {"sym":"Widget.origin_","kind":"member","tag":"field","l0":66,"l1":66,"sig":"struct { int x, y; } origin_"}
+  ],
+  "imports": [
+    {"line":3,"spec":"cstdint","names":[],"flags":["star"]},
+    {"line":4,"spec":"memory","names":[],"flags":["star"]},
+    {"line":5,"spec":"string","names":[],"flags":["star"]},
+    {"line":7,"spec":"counted.hpp","names":[],"flags":["star"]}
+  ],
+  "exports": []
+}

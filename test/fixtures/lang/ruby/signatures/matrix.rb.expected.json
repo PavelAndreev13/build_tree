@@ -1,0 +1,27 @@
+{
+  "lang": "ruby",
+  "pkg": null,
+  "defs": [
+    {"sym":"Matrix","kind":"type","tag":"class","l0":1,"l1":68,"sig":"class Matrix"},
+    {"sym":"Matrix.initialize","kind":"member","tag":"constructor","l0":2,"l1":9,"sig":"def initialize( rows, columns: rows.first.size, default: 0 )"},
+    {"sym":"Matrix.%5B%5D","kind":"member","tag":"operator","l0":11,"l1":13,"sig":"def [](row, column)"},
+    {"sym":"Matrix.%5B%5D%3D","kind":"member","tag":"operator","l0":15,"l1":17,"sig":"def []=(row, column, value)"},
+    {"sym":"Matrix.%3D%3D","kind":"member","tag":"operator","l0":19,"l1":21,"sig":"def ==(other)"},
+    {"sym":"Matrix.%3C%3D%3E","kind":"member","tag":"operator","l0":23,"l1":23,"sig":"def <=>(other)"},
+    {"sym":"Matrix.%2B","kind":"member","tag":"operator","l0":25,"l1":27,"sig":"def +(other)"},
+    {"sym":"Matrix.-@","kind":"member","tag":"operator","l0":29,"l1":31,"sig":"def -@"},
+    {"sym":"Matrix.%21","kind":"member","tag":"operator","l0":33,"l1":35,"sig":"def !"},
+    {"sym":"Matrix.%3D%7E","kind":"member","tag":"operator","l0":37,"l1":39,"sig":"def =~(pattern)"},
+    {"sym":"Matrix.scale","kind":"member","tag":"method","l0":41,"l1":44,"sig":"def scale factor, by: 1"},
+    {"sym":"Matrix.label%3D","kind":"member","tag":"method","l0":46,"l1":48,"sig":"def label=(text)"},
+    {"sym":"Matrix.square%3F","kind":"member","tag":"method","l0":50,"l1":50,"sig":"def square?"},
+    {"sym":"Matrix.trace","kind":"member","tag":"method","l0":52,"l1":53,"sig":"def trace()"},
+    {"sym":"Matrix.clear","kind":"member","tag":"method","l0":55,"l1":55,"sig":"def clear"},
+    {"sym":"Matrix.cell_at","kind":"member","tag":"method","l0":57,"l1":57,"sig":"private def cell_at(index)"},
+    {"sym":"Matrix.import","kind":"member","tag":"method","l0":59,"l1":63,"sig":"def self.import(path, separator: ',', quote: '\"', headers: true, encoding: 'UTF-8', skip_blank_lines: true, decimal_mark: '.', thousands_mark: ' ', row_limit: 10_000, column_limit: 256, on_error: :raise, on_progress: nil, logger: nil, free…"},
+    {"sym":"Matrix.size","kind":"member","tag":"method","l0":65,"l1":65,"sig":"alias size count"},
+    {"sym":"Matrix.to_str","kind":"member","tag":"method","l0":66,"l1":66,"sig":"alias_method :to_str, :to_s"}
+  ],
+  "imports": [],
+  "exports": []
+}

@@ -1,0 +1,21 @@
+{
+  "lang": "ruby",
+  "pkg": null,
+  "defs": [
+    {"sym":"Exchange","kind":"type","tag":"module","l0":6,"l1":59,"sig":"module Exchange","doc":"Converts amounts between currencies."},
+    {"sym":"Exchange.RateError","kind":"type","tag":"class","l0":9,"l1":9,"sig":"class RateError < StandardError","doc":"Raised when the rate is unknown.","bases":["StandardError"]},
+    {"sym":"Exchange.Feed","kind":"type","tag":"class","l0":12,"l1":58,"sig":"class Feed"},
+    {"sym":"Exchange.Feed.URL","kind":"member","tag":"const","l0":15,"l1":15,"sig":"URL"},
+    {"sym":"Exchange.Feed.TIMEOUT","kind":"member","tag":"const","l0":16,"l1":16,"sig":"TIMEOUT"},
+    {"sym":"Exchange.Feed.RETRIES","kind":"member","tag":"const","l0":17,"l1":17,"sig":"RETRIES"},
+    {"sym":"Exchange.Feed.load","kind":"member","tag":"method","l0":23,"l1":25,"sig":"def load","doc":"Loads the table of rates."},
+    {"sym":"Exchange.Feed.history","kind":"member","tag":"method","l0":29,"l1":31,"sig":"def history","doc":"Rates by date."},
+    {"sym":"Exchange.Feed.raw","kind":"member","tag":"method","l0":35,"l1":37,"sig":"def raw","doc":"Text of the last answer."},
+    {"sym":"Exchange.Feed.legacy","kind":"member","tag":"method","l0":40,"l1":41,"sig":"def legacy"},
+    {"sym":"Exchange.Feed.to_h","kind":"member","tag":"method","l0":44,"l1":46,"sig":"def to_h","doc":"@return [Hash] rates by currency code"},
+    {"sym":"Exchange.Feed.convert","kind":"member","tag":"method","l0":49,"l1":51,"sig":"def convert(amount)","doc":"Multiplies the amount by the rate 𝑟 of the requested day and rounds the result to the smallest unit of the target currency, so that the sum of the converted parts may differ from the converted sum by…"},
+    {"sym":"Exchange.Feed.cache","kind":"member","tag":"method","l0":56,"l1":57,"sig":"def cache"}
+  ],
+  "imports": [],
+  "exports": []
+}

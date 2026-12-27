@@ -1,0 +1,24 @@
+{
+  "lang": "python",
+  "pkg": null,
+  "defs": [
+    { "sym": "lock", "kind": "member", "tag": "function", "l0": 7, "l1": 8, "sig": "def lock(fd: int) -> None", "parts": [[17, 18]],"flags":[]},
+    { "sym": "read_key", "kind": "member", "tag": "function", "l0": 10, "l1": 12, "sig": "def read_key() -> str", "doc": "Read one key press.", "parts": [[20, 21]],"flags":[]},
+    { "sym": "Clock", "kind": "type", "tag": "class", "l0": 26, "l1": 31, "sig": "class Clock", "parts": [[35, 40]],"flags":[]},
+    { "sym": "Clock.now", "kind": "member", "tag": "method", "l0": 27, "l1": 28, "sig": "def now(self) -> float", "parts": [[36, 37]],"flags":[]},
+    { "sym": "Clock.precise", "kind": "member", "tag": "method", "l0": 30, "l1": 31, "sig": "def precise(self) -> bool","flags":[]},
+    { "sym": "Clock.drift", "kind": "member", "tag": "method", "l0": 39, "l1": 40, "sig": "def drift(self) -> float","flags":[]},
+    { "sym": "Scheduler", "kind": "type", "tag": "class", "l0": 46, "l1": 48, "sig": "class Scheduler(Loop)", "bases": ["Loop", "object"], "parts": [[52, 54]],"flags":[]},
+    { "sym": "Scheduler.spawn", "kind": "member", "tag": "method", "l0": 47, "l1": 48, "sig": "def spawn(self, job)", "parts": [[53, 54]],"flags":[]},
+    { "sym": "Terminal", "kind": "type", "tag": "class", "l0": 57, "l1": 66, "sig": "class Terminal","flags":[]},
+    { "sym": "Terminal.width", "kind": "member", "tag": "method", "l0": 60, "l1": 61, "sig": "def width(self) -> int", "parts": [[65, 66]],"flags":[]}
+  ],
+  "imports": [
+    { "line": 1, "spec": "sys", "names": [], "flags": [] },
+    { "line": 2, "spec": "time", "names": [], "flags": [] },
+    { "line": 5, "spec": "msvcrt", "names": [], "flags": [] },
+    { "line": 15, "spec": "fcntl", "names": [], "flags": [] },
+    { "line": 44, "spec": "uvloop", "names": ["Loop"], "flags": [] }
+  ],
+  "exports": []
+}

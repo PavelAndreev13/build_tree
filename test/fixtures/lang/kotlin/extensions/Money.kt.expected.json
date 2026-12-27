@@ -1,0 +1,31 @@
+{
+  "lang": "kotlin",
+  "pkg": "com.acme.money",
+  "defs": [
+    {"sym": "String", "kind": "ext", "tag": "methods", "l0": 4, "l1": 4, "sig": "", "flags": ["synthetic"]},
+    {"sym": "String.shout", "kind": "member", "tag": "method", "l0": 4, "l1": 4, "sig": "fun String.shout(): String", "doc": "Shouts."},
+    {"sym": "String.orDash", "kind": "member", "tag": "method", "l0": 27, "l1": 27, "sig": "fun String?.orDash(): String"},
+    {"sym": "Money", "kind": "type", "tag": "class", "l0": 9, "l1": 15, "sig": "data class Money(val cents: Long)", "doc": "An amount in minor units."},
+    {"sym": "Money.cents", "kind": "member", "tag": "property", "l0": 9, "l1": 9, "sig": "val cents: Long"},
+    {"sym": "Money.Style", "kind": "type", "tag": "class", "l0": 10, "l1": 10, "sig": "class Style(val symbol: String)"},
+    {"sym": "Money.Style.render", "kind": "member", "tag": "method", "l0": 6, "l1": 6, "sig": "fun Money.Style.render(money: Money): String"},
+    {"sym": "Money.Style.symbol", "kind": "member", "tag": "property", "l0": 10, "l1": 10, "sig": "val symbol: String"},
+    {"sym": "Money.Companion", "kind": "type", "tag": "object", "l0": 12, "l1": 12, "sig": "companion object"},
+    {"sym": "Money.Companion.parse", "kind": "member", "tag": "method", "l0": 22, "l1": 25, "sig": "fun Money.Companion.parse(text: String): Money"},
+    {"sym": "Money.negate", "kind": "member", "tag": "method", "l0": 14, "l1": 14, "sig": "fun negate(): Money"},
+    {"sym": "Money.isZero", "kind": "member", "tag": "property", "l0": 17, "l1": 18, "sig": "val Money.isZero: Boolean"},
+    {"sym": "Money.plus", "kind": "member", "tag": "method", "l0": 20, "l1": 20, "sig": "operator fun Money.plus(other: Money): Money"},
+    {"sym": "List", "kind": "ext", "tag": "methods", "l0": 30, "l1": 32, "sig": "", "flags": ["synthetic"]},
+    {"sym": "List.second", "kind": "member", "tag": "property", "l0": 30, "l1": 32, "sig": "val <T> List<T>.second: T", "doc": "The second element."},
+    {"sym": "StringBuilder", "kind": "ext", "tag": "methods", "l0": 34, "l1": 38, "sig": "", "flags": ["synthetic"]},
+    {"sym": "StringBuilder.tail", "kind": "member", "tag": "property", "l0": 34, "l1": 38, "sig": "var kotlin.text.StringBuilder.tail: Char"},
+    {"sym": "StringBuilder.comma", "kind": "member", "tag": "method", "l0": 40, "l1": 40, "sig": "fun StringBuilder.comma()"},
+    {"sym": "Entry", "kind": "ext", "tag": "methods", "l0": 42, "l1": 42, "sig": "", "flags": ["synthetic"]},
+    {"sym": "Entry.toPairOrNull", "kind": "member", "tag": "method", "l0": 42, "l1": 42, "sig": "fun <K, V : Any> Map.Entry<K, V?>.toPairOrNull(): Pair<K, V>?"},
+    {"sym": "twice", "kind": "member", "tag": "function", "l0": 44, "l1": 47, "sig": "fun (() -> Unit).twice()"},
+    {"sym": "Dimensions", "kind": "type", "tag": "object", "l0": 49, "l1": 51, "sig": "object Dimensions"},
+    {"sym": "Dimensions.dp", "kind": "member", "tag": "method", "l0": 50, "l1": 50, "sig": "fun Int.dp(): Float"}
+  ],
+  "imports": [],
+  "exports": []
+}

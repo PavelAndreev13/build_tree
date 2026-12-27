@@ -1,0 +1,37 @@
+{
+  "lang": "c_sharp",
+  "pkg": "Books.Core",
+  "defs": [
+    { "sym": "EntryWriter", "kind": "type", "tag": "class", "l0": 8, "l1": 16, "sig": "public abstract class EntryWriter" },
+    { "sym": "EntryWriter.Write", "kind": "member", "tag": "method", "l0": 12, "l1": 15, "sig": "public virtual void Write(string value)", "parts": [[10, 10]] },
+    { "sym": "EntryList", "kind": "type", "tag": "class", "l0": 18, "l1": 28, "sig": "public class EntryList : EntryWriter, IEnumerable<int>, IDisposable", "bases": ["EntryWriter", "IEnumerable", "IDisposable"] },
+    { "sym": "EntryList._items", "kind": "member", "tag": "field", "l0": 20, "l1": 20, "sig": "private readonly List<int> _items" },
+    { "sym": "EntryList.Write", "kind": "member", "tag": "method", "l0": 21, "l1": 21, "sig": "public override void Write(char value)" },
+    { "sym": "EntryList.GetEnumerator+dc06", "kind": "member", "tag": "method", "l0": 23, "l1": 23, "sig": "public IEnumerator<int> GetEnumerator()" },
+    { "sym": "EntryList.GetEnumerator+7504", "kind": "member", "tag": "method", "l0": 25, "l1": 25, "sig": "IEnumerator IEnumerable.GetEnumerator()" },
+    { "sym": "EntryList.Dispose", "kind": "member", "tag": "method", "l0": 27, "l1": 27, "sig": "void IDisposable.Dispose()" },
+    { "sym": "Cursor", "kind": "type", "tag": "struct", "l0": 30, "l1": 47, "sig": "public struct Cursor(List<int> items) : IEnumerator<int>", "bases": ["IEnumerator:conforms"] },
+    { "sym": "Cursor._next", "kind": "member", "tag": "field", "l0": 32, "l1": 32, "sig": "private int _next" },
+    { "sym": "Cursor.Current", "kind": "member", "tag": "property", "l0": 35, "l1": 35, "sig": "object IEnumerator.Current", "parts": [[33, 33]] },
+    { "sym": "Cursor.MoveNext", "kind": "member", "tag": "method", "l0": 37, "l1": 42, "sig": "public bool MoveNext()" },
+    { "sym": "Cursor.Reset", "kind": "member", "tag": "method", "l0": 44, "l1": 44, "sig": "public void Reset()" },
+    { "sym": "Cursor.Dispose", "kind": "member", "tag": "method", "l0": 46, "l1": 46, "sig": "public void Dispose()" },
+    { "sym": "Outcome", "kind": "type", "tag": "class", "l0": 51, "l1": 51, "sig": "public class Outcome<T>", "parts": [[49, 49]] },
+    { "sym": "Journal+7da6", "kind": "type", "tag": "class", "l0": 53, "l1": 56, "sig": "public partial class Journal : EntryList", "bases": ["EntryList"] },
+    { "sym": "Journal+7da6.SaveAsync", "kind": "member", "tag": "method", "l0": 55, "l1": 55, "sig": "public partial Task SaveAsync(string path)" },
+    { "sym": "Journal+b7f0", "kind": "type", "tag": "class", "l0": 58, "l1": 61, "sig": "public partial class Journal" },
+    { "sym": "Journal+b7f0.SaveAsync", "kind": "member", "tag": "method", "l0": 60, "l1": 60, "sig": "public async partial Task SaveAsync(string path)" },
+    { "sym": "Settings", "kind": "type", "tag": "class", "l0": 63, "l1": 68, "sig": "public partial class Settings" },
+    { "sym": "Settings.SaveAsync", "kind": "member", "tag": "method", "l0": 67, "l1": 67, "sig": "public async partial Task SaveAsync(string path)", "parts": [[65, 65]] },
+    { "sym": "Codes", "kind": "type", "tag": "class", "l0": 73, "l1": 73, "sig": "internal static class Codes", "parts": [[78, 78]] },
+    { "sym": "Codes.Bad", "kind": "member", "tag": "const", "l0": 73, "l1": 73, "sig": "public const int Bad" },
+    { "sym": "Codes.Full", "kind": "member", "tag": "const", "l0": 78, "l1": 78, "sig": "public const int Full" }
+  ],
+  "imports": [
+    { "line": 1, "spec": "System", "names": [], "flags": ["star"] },
+    { "line": 2, "spec": "System.Collections", "names": [], "flags": ["star"] },
+    { "line": 3, "spec": "System.Collections.Generic", "names": [], "flags": ["star"] },
+    { "line": 4, "spec": "System.Threading.Tasks", "names": [], "flags": ["star"] }
+  ],
+  "exports": []
+}

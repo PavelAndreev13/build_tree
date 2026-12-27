@@ -1,0 +1,32 @@
+{
+  "lang": "php",
+  "pkg": "App\\Mail",
+  "defs": [
+    { "sym": "Mailer", "kind": "type", "tag": "class", "l0": 14, "l1": 74, "sig": "abstract class Mailer extends \\App\\Support\\Service implements Transport, \\Countable", "doc": "Sends mail through a transport.", "bases": ["\\App\\Support\\Service", "Transport:conforms", "\\Countable:conforms", "Loggable", "Retries", "Support\\Throttles"] },
+    { "sym": "Mailer.FROM", "kind": "member", "tag": "const", "l0": 23, "l1": 23, "sig": "public const FROM", "doc": "Default sender." },
+    { "sym": "Mailer.HIGH", "kind": "member", "tag": "const", "l0": 24, "l1": 24, "sig": "HIGH" },
+    { "sym": "Mailer.LOW", "kind": "member", "tag": "const", "l0": 24, "l1": 24, "sig": "LOW" },
+    { "sym": "Mailer.%24count", "kind": "member", "tag": "field", "l0": 26, "l1": 26, "sig": "private int $count" },
+    { "sym": "Mailer.%24drivers", "kind": "member", "tag": "field", "l0": 27, "l1": 27, "sig": "protected static array $drivers" },
+    { "sym": "Mailer.%24name", "kind": "member", "tag": "field", "l0": 28, "l1": 28, "sig": "public readonly string $name" },
+    { "sym": "Mailer.%24legacy", "kind": "member", "tag": "field", "l0": 29, "l1": 29, "sig": "var $legacy" },
+    { "sym": "Mailer.%24host", "kind": "member", "tag": "field", "l0": 30, "l1": 30, "sig": "$host" },
+    { "sym": "Mailer.%24port", "kind": "member", "tag": "field", "l0": 30, "l1": 30, "sig": "$port" },
+    { "sym": "Mailer.__construct", "kind": "member", "tag": "constructor", "l0": 32, "l1": 39, "sig": "public function __construct( private readonly Transport $transport, protected ?LoggerInterface $logger = null, int $limit = 100, )" },
+    { "sym": "Mailer.%24transport", "kind": "member", "tag": "field", "l0": 34, "l1": 34, "sig": "private readonly Transport $transport", "doc": "Where the messages go." },
+    { "sym": "Mailer.%24logger", "kind": "member", "tag": "field", "l0": 35, "l1": 35, "sig": "protected ?LoggerInterface $logger" },
+    { "sym": "Mailer.__destruct", "kind": "member", "tag": "destructor", "l0": 41, "l1": 44, "sig": "public function __destruct()" },
+    { "sym": "Mailer.render", "kind": "member", "tag": "method", "l0": 46, "l1": 46, "sig": "abstract protected function render(string $view, array $data): string", "flags": ["bodiless"] },
+    { "sym": "Mailer.count", "kind": "member", "tag": "method", "l0": 49, "l1": 52, "sig": "public function count(): int", "doc": "Number of queued messages." },
+    { "sym": "Mailer.drivers", "kind": "member", "tag": "method", "l0": 54, "l1": 57, "sig": "final public static function &drivers(): array" },
+    { "sym": "Mailer.__call", "kind": "member", "tag": "method", "l0": 59, "l1": 62, "sig": "public function __call(string $method, array $args): mixed" },
+    { "sym": "Mailer.flush", "kind": "member", "tag": "method", "l0": 64, "l1": 73, "sig": "private function flush(): void" },
+    { "sym": "NullMailer", "kind": "type", "tag": "class", "l0": 76, "l1": 76, "sig": "final class NullMailer extends Mailer", "bases": ["Mailer"] },
+    { "sym": "NullMailer.render", "kind": "member", "tag": "method", "l0": 76, "l1": 76, "sig": "protected function render(string $view, array $data): string" }
+  ],
+  "imports": [
+    { "line": 6, "spec": "App\\Contracts\\Transport", "names": ["Transport"], "flags": [] },
+    { "line": 7, "spec": "Psr\\Log\\LoggerInterface", "names": ["LoggerInterface"], "flags": [] }
+  ],
+  "exports": []
+}

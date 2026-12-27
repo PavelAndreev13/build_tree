@@ -1,0 +1,24 @@
+{
+  "lang": "typescript",
+  "pkg": null,
+  "defs": [
+    { "sym": "add", "kind": "member", "tag": "function", "l0": 8, "l1": 11, "sig": "export function add(a: number, b: number): number", "doc": "Adds two numbers. Negative input is allowed.", "flags": ["exported"] },
+    { "sym": "format", "kind": "member", "tag": "function", "l0": 15, "l1": 17, "sig": "export function format(value: number | Date): string", "parts": [[13, 13], [14, 14]], "flags": ["exported"] },
+    { "sym": "lookup", "kind": "member", "tag": "function", "l0": 19, "l1": 19, "sig": "declare function lookup(key: string): string", "parts": [[20, 20]], "flags": ["bodiless"] },
+    { "sym": "ids", "kind": "member", "tag": "function", "l0": 22, "l1": 24, "sig": "export function* ids(start = 0): Generator<number>", "flags": ["exported"] },
+    { "sym": "connect", "kind": "member", "tag": "function", "l0": 26, "l1": 31, "sig": "export async function connect(host: string, timeout: number = 30): Promise<Socket>", "flags": ["exported"] },
+    { "sym": "double", "kind": "member", "tag": "function", "l0": 33, "l1": 33, "sig": "export const double = (n: number): number", "flags": ["exported"] },
+    { "sym": "log", "kind": "member", "tag": "function", "l0": 36, "l1": 38, "sig": "const log = function (message: string)", "doc": "Writes one line to the console, prefixed with the current time in ISO 8601 form, so that the output of several concurrent workers can be merged, sorted and compared afterwards without a separate log collector or any further tooling.","flags":[]},
+    { "sym": "MIN", "kind": "member", "tag": "const", "l0": 40, "l1": 40, "sig": "export const MIN", "flags": ["exported"] },
+    { "sym": "MAX", "kind": "member", "tag": "const", "l0": 41, "l1": 41, "sig": "export const MAX: number", "flags": ["exported"] },
+    { "sym": "cursor", "kind": "member", "tag": "var", "l0": 43, "l1": 43, "sig": "let cursor: number","flags":[]},
+    { "sym": "legacy", "kind": "member", "tag": "var", "l0": 44, "l1": 44, "sig": "var legacy","flags":[]},
+    { "sym": "separator", "kind": "member", "tag": "var", "l0": 50, "l1": 50, "sig": "var separator", "parts": [[52, 52]],"flags":[]},
+    { "sym": "buildReconciliationReport", "kind": "member", "tag": "function", "l0": 55, "l1": 62, "sig": "export function buildReconciliationReport<TRecord extends Record<string, unknown>>(currentRecords: readonly TRecord[], previousSnapshot: ReadonlyMap<string, TRecord>, includeUnchangedRecords: boolean = false, maximumReportedDifferences: nu…", "flags": ["exported"] },
+    { "sym": "default", "kind": "member", "tag": "function", "l0": 64, "l1": 71, "sig": "export default function ()", "flags": ["exported"] }
+  ],
+  "imports": [
+    { "line": 1, "spec": "./math", "names": ["clamp"], "flags": [] }
+  ],
+  "exports": []
+}

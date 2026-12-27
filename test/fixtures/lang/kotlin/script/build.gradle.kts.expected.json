@@ -1,0 +1,18 @@
+{
+  "lang": "kotlin",
+  "pkg": null,
+  "defs": [
+    {"sym": "ktorVersion", "kind": "member", "tag": "property", "l0": 10, "l1": 10, "sig": "val ktorVersion: String"},
+    {"sym": "isCi", "kind": "member", "tag": "property", "l0": 13, "l1": 13, "sig": "val isCi", "doc": "CI sets this variable."},
+    {"sym": "VersionTask", "kind": "type", "tag": "class", "l0": 24, "l1": 32, "sig": "abstract class VersionTask : DefaultTask()", "doc": "Writes the version into a file.", "bases": ["DefaultTask"]},
+    {"sym": "VersionTask.output", "kind": "member", "tag": "property", "l0": 25, "l1": 26, "sig": "abstract val output: RegularFileProperty", "flags": ["bodiless", "exported"]},
+    {"sym": "VersionTask.write", "kind": "member", "tag": "method", "l0": 28, "l1": 31, "sig": "fun write()"},
+    {"sym": "Project", "kind": "ext", "tag": "methods", "l0": 34, "l1": 37, "sig": "", "flags": ["synthetic"]},
+    {"sym": "Project.gitHash", "kind": "member", "tag": "method", "l0": 34, "l1": 37, "sig": "fun Project.gitHash(): String"},
+    {"sym": "writeVersion", "kind": "member", "tag": "property", "l0": 45, "l1": 48, "sig": "val writeVersion"}
+  ],
+  "imports": [
+    {"line": 1, "spec": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile", "names": ["KotlinCompile"], "flags": []}
+  ],
+  "exports": []
+}

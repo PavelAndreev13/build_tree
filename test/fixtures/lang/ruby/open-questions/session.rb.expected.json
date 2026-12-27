@@ -1,0 +1,27 @@
+{
+  "lang": "ruby",
+  "pkg": null,
+  "defs": [
+    {"sym":"Session+8694","kind":"type","tag":"class","l0":1,"l1":40,"sig":"class Session < Record","bases":["Record"]},
+    {"sym":"Session+8694.store","kind":"member","tag":"property","l0":2,"l1":2,"sig":":store","parts":[[33,33]]},
+    {"sym":"Session+8694.status","kind":"member","tag":"method","l0":6,"l1":8,"sig":"def status","doc":"Status shown to the user.","parts":[[3,3]]},
+    {"sym":"Session+8694.limit","kind":"member","tag":"method","l0":10,"l1":12,"sig":"def self.limit","parts":[[2,2]]},
+    {"sym":"Session+8694.call+eec2","kind":"member","tag":"method","l0":14,"l1":16,"sig":"def self.call(token)"},
+    {"sym":"Session+8694.call+4a71","kind":"member","tag":"method","l0":18,"l1":20,"sig":"def call"},
+    {"sym":"Session+8694.renew","kind":"member","tag":"method","l0":23,"l1":25,"sig":"def renew","doc":"Extends the life of one session.","parts":[[29,31]]},
+    {"sym":"Session+8694.%3D%3D","kind":"member","tag":"operator","l0":36,"l1":38,"sig":"def ==(other)"},
+    {"sym":"Session+8694.eql%3F","kind":"member","tag":"method","l0":39,"l1":39,"sig":"alias eql?"},
+    {"sym":"Session+5cf2","kind":"type","tag":"class","l0":42,"l1":46,"sig":"class Session"},
+    {"sym":"Session+5cf2.expired%3F","kind":"member","tag":"method","l0":43,"l1":45,"sig":"def expired?"},
+    {"sym":"Money+4883","kind":"type","tag":"class","l0":48,"l1":52,"sig":"class Money"},
+    {"sym":"Money+4883.cents","kind":"member","tag":"method","l0":49,"l1":51,"sig":"def cents"},
+    {"sym":"Money+ed9d","kind":"member","tag":"function","l0":55,"l1":57,"sig":"def Money(value)","doc":"Converts a value to money."},
+    {"sym":"Accounts","kind":"type","tag":"module","l0":59,"l1":71,"sig":"module Accounts"},
+    {"sym":"Accounts.User","kind":"type","tag":"class","l0":60,"l1":64,"sig":"class User"},
+    {"sym":"Accounts.User.guest","kind":"member","tag":"method","l0":61,"l1":63,"sig":"def User.guest"},
+    {"sym":"Accounts.User.Profile","kind":"type","tag":"class","l0":66,"l1":70,"sig":"class User::Profile"},
+    {"sym":"Accounts.User.Profile.avatar","kind":"member","tag":"method","l0":67,"l1":69,"sig":"def avatar"}
+  ],
+  "imports": [],
+  "exports": []
+}

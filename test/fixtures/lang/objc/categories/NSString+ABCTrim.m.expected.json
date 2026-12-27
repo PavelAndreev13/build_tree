@@ -1,0 +1,22 @@
+{
+  "lang": "objc",
+  "pkg": null,
+  "defs": [
+    { "sym": "ABCTrimming", "kind": "type", "tag": "protocol", "l0": 4, "l1": 6, "sig": "@protocol ABCTrimming" },
+    { "sym": "ABCTrimming.abc_trimmed", "kind": "member", "tag": "method", "l0": 5, "l1": 5, "sig": "- (NSString *)abc_trimmed" },
+    { "sym": "NSString", "kind": "ext", "tag": "category", "l0": 9, "l1": 12, "sig": "@interface NSString (ABCTrim) <ABCTrimming>", "doc": "Removes spaces.", "bases": ["ABCTrimming:conforms"], "parts": [[15, 17], [19, 27], [29, 35]] },
+    { "sym": "NSString.abc_isBlank", "kind": "member", "tag": "property", "l0": 10, "l1": 10, "sig": "@property (nonatomic, readonly) BOOL abc_isBlank" },
+    { "sym": "NSString.abc_trimmed", "kind": "member", "tag": "method", "l0": 23, "l1": 25, "sig": "- (NSString *)abc_trimmed", "parts": [[11, 11]] },
+    { "sym": "NSString.abc_lines", "kind": "member", "tag": "method", "l0": 31, "l1": 33, "sig": "- (NSArray<NSString *> *)abc_lines", "parts": [[16, 16]] },
+    { "sym": "NSArray", "kind": "ext", "tag": "category", "l0": 37, "l1": 39, "sig": "@interface NSArray<ObjectType> (ABCMap)", "parts": [[41, 52]] },
+    { "sym": "NSArray.abc_map%3A", "kind": "member", "tag": "method", "l0": 44, "l1": 50, "sig": "- (NSArray *)abc_map:(id (^)(id item))transform", "doc": "Applies a block to every item.", "parts": [[38, 38]] },
+    { "sym": "ABCReport", "kind": "ext", "tag": "implementation", "l0": 54, "l1": 60, "sig": "@implementation ABCReport", "parts": [[62, 68]] },
+    { "sym": "ABCReport.summary", "kind": "member", "tag": "method", "l0": 56, "l1": 58, "sig": "- (NSString *)summary" },
+    { "sym": "ABCReport.exportedData", "kind": "member", "tag": "method", "l0": 64, "l1": 66, "sig": "- (NSData *)exportedData" }
+  ],
+  "imports": [
+    { "line": 1, "spec": "NSString+ABCTrim.h", "names": [], "flags": ["star"] },
+    { "line": 2, "spec": "ABCReport.h", "names": [], "flags": ["star"] }
+  ],
+  "exports": []
+}

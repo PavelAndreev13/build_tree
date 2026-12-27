@@ -1,0 +1,19 @@
+{
+  "lang": "php",
+  "pkg": "Acme\\Cache",
+  "defs": [
+    { "sym": "TTL", "kind": "member", "tag": "const", "l0": 7, "l1": 7, "sig": "const TTL", "doc": "Seconds an entry lives." },
+    { "sym": "Store", "kind": "type", "tag": "interface", "l0": 10, "l1": 13, "sig": "interface Store", "doc": "Key-value storage." },
+    { "sym": "Store.get", "kind": "member", "tag": "method", "l0": 12, "l1": 12, "sig": "public function get(string $key): mixed", "flags": ["bodiless"] },
+    { "sym": "forget", "kind": "member", "tag": "function", "l0": 15, "l1": 15, "sig": "function forget(string $key): bool" },
+    { "sym": "ArrayStore", "kind": "type", "tag": "class", "l0": 22, "l1": 25, "sig": "final class ArrayStore implements Store", "bases": ["Store:conforms"] },
+    { "sym": "ArrayStore.get", "kind": "member", "tag": "method", "l0": 24, "l1": 24, "sig": "public function get(string $key): mixed" },
+    { "sym": "cache", "kind": "member", "tag": "function", "l0": 31, "l1": 31, "sig": "function cache(): Fake" }
+  ],
+  "imports": [
+    { "line": 4, "spec": "Acme\\Clock\\SystemClock", "names": ["SystemClock"], "flags": [] },
+    { "line": 20, "spec": "Acme\\Cache\\Store", "names": ["Store"], "flags": [] },
+    { "line": 29, "spec": "Acme\\Cache\\Testing\\ArrayStore", "names": ["ArrayStore as Fake"], "flags": [] }
+  ],
+  "exports": []
+}

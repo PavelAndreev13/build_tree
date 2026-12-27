@@ -1,0 +1,22 @@
+{
+  "lang": "c_sharp",
+  "pkg": "Reports",
+  "defs": [
+    { "sym": "ReportBuilder", "kind": "type", "tag": "class", "l0": 12, "l1": 62, "sig": "public class ReportBuilder", "doc": "Builds a Report from raw rows." },
+    { "sym": "ReportBuilder.MaxTitle", "kind": "member", "tag": "const", "l0": 16, "l1": 16, "sig": "public const int MaxTitle", "doc": "Longest accepted title." },
+    { "sym": "ReportBuilder.Rows", "kind": "member", "tag": "field", "l0": 17, "l1": 17, "sig": "public int Rows" },
+    { "sym": "ReportBuilder._owner", "kind": "member", "tag": "field", "l0": 21, "l1": 21, "sig": "private string _owner", "doc": "Owner of the report." },
+    { "sym": "ReportBuilder.Columns", "kind": "member", "tag": "property", "l0": 24, "l1": 24, "sig": "public string[] Columns { get; set; }", "doc": "Column names." },
+    { "sym": "ReportBuilder.ToString", "kind": "member", "tag": "method", "l0": 27, "l1": 27, "sig": "public override string ToString()" },
+    { "sym": "ReportBuilder.CountRows", "kind": "member", "tag": "method", "l0": 31, "l1": 31, "sig": "public int CountRows()", "doc": "Counts the filled rows." },
+    { "sym": "ReportBuilder.Reset", "kind": "member", "tag": "method", "l0": 35, "l1": 35, "sig": "public void Reset()" },
+    { "sym": "ReportBuilder.Print", "kind": "member", "tag": "method", "l0": 38, "l1": 39, "sig": "public void Print()", "doc": "Prints the report." },
+    { "sym": "ReportBuilder.Render", "kind": "member", "tag": "method", "l0": 43, "l1": 53, "sig": "public string Render<TRow>( TRow row, int width , int height = 10) where TRow : class", "doc": "Page width in points." },
+    { "sym": "ReportBuilder.Export", "kind": "member", "tag": "method", "l0": 58, "l1": 61, "sig": "public long Export(string path, string format, string encoding, int pageWidth, int pageHeight, int marginLeft, int marginRight, int marginTop, int marginBottom, bool includeHeader, bool includeFooter, bool compress, bool overwrite, string …", "doc": "Exports the report to a file in the given format and returns the number of written bytes, which is zero when the report has no rows and the caller did not ask for an empty document; the target file i…" }
+  ],
+  "imports": [
+    { "line": 3, "spec": "System", "names": [], "flags": ["star"] },
+    { "line": 4, "spec": "System.Diagnostics.CodeAnalysis", "names": [], "flags": ["star"] }
+  ],
+  "exports": []
+}

@@ -1,0 +1,29 @@
+{
+  "lang": "java",
+  "pkg": "com.acme.net",
+  "defs": [
+    {"sym":"ConnectionPool","kind":"type","tag":"class","l0":12,"l1":76,"sig":"public class ConnectionPool implements AutoCloseable","doc":"Keeps open connections","bases":["AutoCloseable:conforms"],"flags":["exported"]},
+    {"sym":"ConnectionPool.LIMITS","kind":"member","tag":"field","l0":13,"l1":13,"sig":"private static final Map<String, Integer> LIMITS","flags":[]},
+    {"sym":"ConnectionPool.active","kind":"member","tag":"field","l0":21,"l1":21,"sig":"active","flags":[]},
+    {"sym":"ConnectionPool.idle","kind":"member","tag":"field","l0":21,"l1":21,"sig":"idle","flags":[]},
+    {"sym":"ConnectionPool.waiting","kind":"member","tag":"field","l0":21,"l1":21,"sig":"waiting[]","flags":[]},
+    {"sym":"ConnectionPool.%24lock","kind":"member","tag":"field","l0":22,"l1":22,"sig":"private final Object $lock","flags":[]},
+    {"sym":"ConnectionPool.closed","kind":"member","tag":"field","l0":23,"l1":23,"sig":"protected volatile boolean closed","flags":["exported"]},
+    {"sym":"ConnectionPool.naming","kind":"member","tag":"field","l0":26,"l1":32,"sig":"protected final Supplier<String> naming","doc":"Creates a name for the next connection.","flags":["exported"]},
+    {"sym":"ConnectionPool.ConnectionPool","kind":"member","tag":"constructor","l0":45,"l1":47,"sig":"public ConnectionPool(int size) throws IOException","doc":"Opens the pool. {@code size} may be zero.","flags":["exported"]},
+    {"sym":"ConnectionPool.total","kind":"member","tag":"method","l0":51,"l1":53,"sig":"synchronized int total()","doc":"Counts open connections.","flags":["exported"]},
+    {"sym":"ConnectionPool.reopen","kind":"member","tag":"method","l0":56,"l1":56,"sig":"public native void reopen()","flags":["bodiless","exported"]},
+    {"sym":"ConnectionPool.close","kind":"member","tag":"method","l0":60,"l1":70,"sig":"public void close()","flags":["exported"]},
+    {"sym":"ConnectionPool.Queue","kind":"type","tag":"class","l0":73,"l1":75,"sig":"static class Queue","flags":["exported"]},
+    {"sym":"ConnectionPool.Queue.jobs","kind":"member","tag":"field","l0":74,"l1":74,"sig":"private final Deque<Runnable> jobs","flags":[]}
+  ],
+  "imports": [
+    {"line":3,"spec":"java.io.IOException","names":["IOException"],"flags":[]},
+    {"line":4,"spec":"java.util.ArrayDeque","names":["ArrayDeque"],"flags":[]},
+    {"line":5,"spec":"java.util.Deque","names":["Deque"],"flags":[]},
+    {"line":6,"spec":"java.util.Map","names":["Map"],"flags":[]},
+    {"line":7,"spec":"java.util.TreeMap","names":["TreeMap"],"flags":[]},
+    {"line":8,"spec":"java.util.function.Supplier","names":["Supplier"],"flags":[]}
+  ],
+  "exports": []
+}

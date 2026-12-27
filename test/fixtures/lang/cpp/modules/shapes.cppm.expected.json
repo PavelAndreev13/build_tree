@@ -1,0 +1,24 @@
+{
+  "lang": "cpp",
+  "pkg": "geo.shapes",
+  "defs": [
+    {"sym":"Polygon","kind":"type","tag":"class","l0":18,"l1":25,"sig":"export class Polygon","doc":"A closed polygon."},
+    {"sym":"Polygon.Polygon","kind":"member","tag":"constructor","l0":20,"l1":20,"sig":"explicit Polygon(std::vector<Point> points)"},
+    {"sym":"Polygon.area","kind":"member","tag":"method","l0":21,"l1":21,"sig":"double area() const"},
+    {"sym":"Polygon.points_","kind":"member","tag":"field","l0":24,"l1":24,"sig":"std::vector<Point> points_"},
+    {"sym":"kMaxVertices","kind":"member","tag":"const","l0":29,"l1":29,"sig":"inline constexpr std::size_t kMaxVertices","doc":"Number of vertices a polygon may have."},
+    {"sym":"perimeter","kind":"member","tag":"function","l0":31,"l1":31,"sig":"double perimeter(const Polygon& polygon)"},
+    {"sym":"cross","kind":"member","tag":"function","l0":35,"l1":35,"sig":"double cross(Point a, Point b)","doc":"Module linkage: visible inside geo.shapes only."}
+  ],
+  "imports": [
+    {"line":3,"spec":"cstddef","names":[],"flags":["star"]},
+    {"line":7,"spec":"std","names":[],"flags":["star"]},
+    {"line":8,"spec":"vector","names":[],"flags":["star"]},
+    {"line":9,"spec":"legacy/units.h","names":[],"flags":["star"]},
+    {"line":10,"spec":"geo.math","names":[],"flags":["star"]},
+    {"line":11,"spec":":detail","names":[],"flags":["star"]},
+    {"line":12,"spec":"geo.core","names":[],"flags":["reexport","star"]},
+    {"line":13,"spec":":point","names":[],"flags":["reexport","star"]}
+  ],
+  "exports": []
+}

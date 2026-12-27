@@ -1,0 +1,28 @@
+{
+  "lang": "javascript",
+  "pkg": null,
+  "defs": [
+    { "sym": "ConnectionPool", "kind": "type", "tag": "class", "l0": 7, "l1": 62, "sig": "export default class ConnectionPool extends EventEmitter", "doc": "Connection pool with lazy reconnect. Connections are reused in LIFO order.", "bases": ["EventEmitter"], "flags": ["exported"] },
+    { "sym": "ConnectionPool.%23instances", "kind": "member", "tag": "field", "l0": 8, "l1": 8, "sig": "static #instances","flags":[]},
+    { "sym": "ConnectionPool.defaults", "kind": "member", "tag": "field", "l0": 9, "l1": 9, "sig": "static defaults","flags":[]},
+    { "sym": "ConnectionPool.%23idle", "kind": "member", "tag": "field", "l0": 10, "l1": 10, "sig": "#idle","flags":[]},
+    { "sym": "ConnectionPool.size", "kind": "member", "tag": "field", "l0": 11, "l1": 11, "sig": "size","flags":[]},
+    { "sym": "ConnectionPool.retryDelay", "kind": "member", "tag": "field", "l0": 12, "l1": 12, "sig": "retryDelay","flags":[]},
+    { "sym": "ConnectionPool.constructor", "kind": "member", "tag": "constructor", "l0": 14, "l1": 22, "sig": "constructor(options = {})","flags":[]},
+    { "sym": "ConnectionPool.acquire", "kind": "member", "tag": "method", "l0": 26, "l1": 29, "sig": "async acquire()", "doc": "Borrow a connection. The caller must release it.","flags":[]},
+    { "sym": "ConnectionPool.release", "kind": "member", "tag": "method", "l0": 31, "l1": 33, "sig": "release(connection)","flags":[]},
+    { "sym": "ConnectionPool.%23open", "kind": "member", "tag": "method", "l0": 35, "l1": 40, "sig": "#open()","flags":[]},
+    { "sym": "ConnectionPool.create", "kind": "member", "tag": "method", "l0": 42, "l1": 44, "sig": "static create(options)","flags":[]},
+    { "sym": "ConnectionPool.drain", "kind": "member", "tag": "method", "l0": 46, "l1": 48, "sig": "async *drain()","flags":[]},
+    { "sym": "ConnectionPool.available", "kind": "member", "tag": "property", "l0": 50, "l1": 52, "sig": "get available()", "flags": ["accessor"] },
+    { "sym": "PoolError", "kind": "type", "tag": "class", "l0": 64, "l1": 64, "sig": "export class PoolError extends Error", "bases": ["Error"], "flags": ["exported"] },
+    { "sym": "LoggedPool", "kind": "type", "tag": "class", "l0": 66, "l1": 71, "sig": "export class LoggedPool extends mixin(ConnectionPool, Logging)", "bases": ["mixin"], "flags": ["exported"] },
+    { "sym": "LoggedPool.log", "kind": "member", "tag": "method", "l0": 67, "l1": 70, "sig": "log = (message)","flags":[]}
+  ],
+  "imports": [
+    { "line": 1, "spec": "node:events", "names": ["EventEmitter"], "flags": [] }
+  ],
+  "exports": [
+    { "name": "default", "local": "ConnectionPool", "line": 7 }
+  ]
+}

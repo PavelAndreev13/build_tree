@@ -1,0 +1,25 @@
+{
+  "lang": "swift",
+  "pkg": null,
+  "defs": [
+    { "sym": "Router", "kind": "type", "tag": "class", "l0": 1, "l1": 39, "sig": "final class Router", "parts": [[41, 49]] },
+    { "sym": "Router.path", "kind": "member", "tag": "property", "l0": 2, "l1": 2, "sig": "private var path: [String]" },
+    { "sym": "Router.init+c38b", "kind": "member", "tag": "constructor", "l0": 4, "l1": 6, "sig": "init()" },
+    { "sym": "Router.init+3fcd", "kind": "member", "tag": "constructor", "l0": 8, "l1": 10, "sig": "init(path: [String])" },
+    { "sym": "Router.move+16de", "kind": "member", "tag": "method", "l0": 12, "l1": 14, "sig": "func move(to screen: String)" },
+    { "sym": "Router.move+593c", "kind": "member", "tag": "method", "l0": 16, "l1": 18, "sig": "func move(by steps: Int)" },
+    { "sym": "Router.open", "kind": "member", "tag": "method", "l0": 20, "l1": 22, "sig": "func open(_ screen: String)" },
+    { "sym": "Router.value+28c5", "kind": "member", "tag": "method", "l0": 24, "l1": 26, "sig": "func value(for key: String) -> String?" },
+    { "sym": "Router.value+d8a5", "kind": "member", "tag": "method", "l0": 28, "l1": 30, "sig": "func value(for key: String) -> Int?" },
+    { "sym": "Router.make+e521", "kind": "member", "tag": "method", "l0": 32, "l1": 32, "sig": "static func make() -> Router" },
+    { "sym": "Router.make+8a5f", "kind": "member", "tag": "method", "l0": 34, "l1": 34, "sig": "func make() -> [String]" },
+    { "sym": "Router.subscript+899b", "kind": "member", "tag": "subscript", "l0": 36, "l1": 36, "sig": "subscript(index: Int) -> String" },
+    { "sym": "Router.subscript+76b0", "kind": "member", "tag": "subscript", "l0": 38, "l1": 38, "sig": "subscript(name name: String) -> Bool" },
+    { "sym": "Router.init+0b9b", "kind": "member", "tag": "constructor", "l0": 42, "l1": 44, "sig": "convenience init(single: String)" },
+    { "sym": "Router.move+49be", "kind": "member", "tag": "method", "l0": 46, "l1": 48, "sig": "func move(along route: [String])" },
+    { "sym": "log+f112", "kind": "member", "tag": "function", "l0": 52, "l1": 54, "sig": "func log(_ message: String)", "doc": "Prints one line." },
+    { "sym": "log+a2e9", "kind": "member", "tag": "function", "l0": 56, "l1": 58, "sig": "func log(_ message: String, level: Int)" }
+  ],
+  "imports": [],
+  "exports": []
+}

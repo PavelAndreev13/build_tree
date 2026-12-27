@@ -1,0 +1,32 @@
+{
+  "lang": "c_sharp",
+  "pkg": "Text.Tools",
+  "defs": [
+    { "sym": "TextExtensions", "kind": "type", "tag": "class", "l0": 6, "l1": 31, "sig": "public static class TextExtensions" },
+    { "sym": "TextExtensions.WordCount", "kind": "member", "tag": "method", "l0": 8, "l1": 8, "sig": "public static int WordCount(this string text)" },
+    { "sym": "TextExtensions.IsBlank", "kind": "member", "tag": "method", "l0": 10, "l1": 10, "sig": "public static bool IsBlank<T>(this IReadOnlyList<T> items)" },
+    { "sym": "TextExtensions.string", "kind": "ext", "tag": "extension", "l0": 12, "l1": 20, "sig": "extension(string text)", "parts": [[22, 25]] },
+    { "sym": "TextExtensions.string.LineCount", "kind": "member", "tag": "property", "l0": 14, "l1": 14, "sig": "public int LineCount" },
+    { "sym": "TextExtensions.string.Shorten", "kind": "member", "tag": "method", "l0": 16, "l1": 19, "sig": "public string Shorten(int length)" },
+    { "sym": "TextExtensions.string.Rule", "kind": "member", "tag": "method", "l0": 24, "l1": 24, "sig": "public static string Rule(char mark)" },
+    { "sym": "TextExtensions.IEnumerable", "kind": "ext", "tag": "extension", "l0": 27, "l1": 30, "sig": "extension<T>(IEnumerable<T> source) where T : notnull" },
+    { "sym": "TextExtensions.IEnumerable.IsEmpty", "kind": "member", "tag": "property", "l0": 29, "l1": 29, "sig": "public bool IsEmpty" },
+    { "sym": "Counter", "kind": "type", "tag": "class", "l0": 33, "l1": 38, "sig": "public class Counter" },
+    { "sym": "Counter.Value", "kind": "member", "tag": "property", "l0": 35, "l1": 35, "sig": "public int Value { get; private set; }" },
+    { "sym": "Counter.%2B%3D", "kind": "member", "tag": "operator", "l0": 37, "l1": 37, "sig": "public void operator +=(int step)" },
+    { "sym": "Cat", "kind": "type", "tag": "record", "l0": 40, "l1": 40, "sig": "public record Cat(string Name)" },
+    { "sym": "Dog", "kind": "type", "tag": "record", "l0": 42, "l1": 42, "sig": "public record Dog(string Name)" },
+    { "sym": "Pet", "kind": "type", "tag": "union", "l0": 44, "l1": 44, "sig": "public union Pet(Cat, Dog)" },
+    { "sym": "Answer", "kind": "type", "tag": "union", "l0": 46, "l1": 49, "sig": "public union Answer<T>(T, string)" },
+    { "sym": "Answer.IsText", "kind": "member", "tag": "property", "l0": 48, "l1": 48, "sig": "public bool IsText" },
+    { "sym": "IMergeable", "kind": "type", "tag": "interface", "l0": 51, "l1": 54, "sig": "public interface IMergeable<TSelf> where TSelf : IMergeable<TSelf>" },
+    { "sym": "IMergeable.%2B", "kind": "member", "tag": "operator", "l0": 53, "l1": 53, "sig": "static abstract TSelf operator +(TSelf left, TSelf right)", "flags": ["bodiless", "exported"] },
+    { "sym": "Packet", "kind": "type", "tag": "struct", "l0": 57, "l1": 60, "sig": "public unsafe struct Packet" },
+    { "sym": "Packet.Payload", "kind": "member", "tag": "field", "l0": 59, "l1": 59, "sig": "public fixed byte Payload[16]" }
+  ],
+  "imports": [
+    { "line": 1, "spec": "System.Collections.Generic", "names": [], "flags": ["star"] },
+    { "line": 2, "spec": "System.Linq", "names": [], "flags": ["star"] }
+  ],
+  "exports": []
+}

@@ -1,0 +1,32 @@
+{
+  "lang": "ruby",
+  "pkg": null,
+  "defs": [
+    {"sym":"Admin","kind":"ext","tag":"methods","l0":2,"l1":8,"sig":"","flags":["synthetic"]},
+    {"sym":"Admin.ReportsController","kind":"type","tag":"class","l0":2,"l1":8,"sig":"class Admin::ReportsController < Admin::BaseController","doc":"Reports of the back office.","bases":["Admin::BaseController"]},
+    {"sym":"Admin.ReportsController.PER_PAGE","kind":"member","tag":"const","l0":3,"l1":3,"sig":"PER_PAGE"},
+    {"sym":"Admin.ReportsController.index","kind":"member","tag":"method","l0":5,"l1":7,"sig":"def index"},
+    {"sym":"Admin.AuditLog","kind":"type","tag":"class","l0":10,"l1":10,"sig":"class Admin::AuditLog"},
+    {"sym":"V2","kind":"ext","tag":"methods","l0":12,"l1":16,"sig":"","flags":["synthetic"]},
+    {"sym":"V2.OrdersController","kind":"type","tag":"class","l0":12,"l1":16,"sig":"class Api::V2::OrdersController < ApplicationController","bases":["ApplicationController"]},
+    {"sym":"V2.OrdersController.show","kind":"member","tag":"method","l0":13,"l1":15,"sig":"def show"},
+    {"sym":"Catalog","kind":"type","tag":"module","l0":18,"l1":24,"sig":"module Catalog"},
+    {"sym":"Catalog.Item","kind":"type","tag":"class","l0":19,"l1":23,"sig":"class Item"},
+    {"sym":"Catalog.Item.title","kind":"member","tag":"method","l0":20,"l1":22,"sig":"def title"},
+    {"sym":"Catalog.Item.Photo","kind":"type","tag":"class","l0":33,"l1":35,"sig":"class Catalog::Item::Photo"},
+    {"sym":"Catalog.Item.Photo.url","kind":"member","tag":"property","l0":34,"l1":34,"sig":"attr_reader :url","flags":["accessor"]},
+    {"sym":"Catalog.Item.slug","kind":"member","tag":"method","l0":51,"l1":53,"sig":"def slug"},
+    {"sym":"Catalog.Search","kind":"type","tag":"module","l0":27,"l1":31,"sig":"module Catalog::Search","doc":"Full-text search over the catalog."},
+    {"sym":"Catalog.Search.run","kind":"member","tag":"method","l0":28,"l1":30,"sig":"def self.run(query)"},
+    {"sym":"Catalog.PAGE_SIZE","kind":"member","tag":"const","l0":37,"l1":37,"sig":"Catalog::PAGE_SIZE"},
+    {"sym":"Catalog.Price","kind":"type","tag":"struct","l0":38,"l1":38,"sig":"Catalog::Price = Struct.new(:amount, :currency)"},
+    {"sym":"Catalog.reset%21","kind":"member","tag":"method","l0":40,"l1":42,"sig":"def Catalog.reset!"},
+    {"sym":"Catalog.warm_up","kind":"member","tag":"method","l0":45,"l1":47,"sig":"def warm_up"},
+    {"sym":"Registry","kind":"ext","tag":"methods","l0":57,"l1":59,"sig":"","flags":["synthetic"]},
+    {"sym":"Registry.lookup","kind":"member","tag":"method","l0":57,"l1":59,"sig":"def Registry.lookup(key)","doc":"Finds a plugin by its key."},
+    {"sym":"Shelf","kind":"type","tag":"class","l0":61,"l1":63,"sig":"class ::Shelf"},
+    {"sym":"Shelf.items","kind":"member","tag":"method","l0":62,"l1":62,"sig":"def items()"}
+  ],
+  "imports": [],
+  "exports": []
+}

@@ -1,0 +1,27 @@
+{
+  "lang": "javascript",
+  "pkg": null,
+  "doc": "Entry point of the plugin host.",
+  "docLine": 1,
+  "defs": [
+    { "sym": "loadLocale", "kind": "member", "tag": "function", "l0": 20, "l1": 24, "sig": "export async function loadLocale(code)", "flags": ["exported"] },
+    { "sym": "loadChart", "kind": "member", "tag": "function", "l0": 26, "l1": 26, "sig": "export const loadChart = ()", "flags": ["exported"] }
+  ],
+  "imports": [
+    { "line": 2, "spec": "node:fs", "names": ["default as fs"], "flags": [] },
+    { "line": 3, "spec": "node:path", "names": ["* as path"], "flags": [] },
+    { "line": 4, "spec": "express", "names": ["default as express", "Router as createRouter", "json"], "flags": [] },
+    { "line": 5, "spec": "./config.mjs", "names": ["readConfig", "writeConfig as saveConfig"], "flags": [] },
+    { "line": 9, "spec": "./polyfills.mjs", "names": [], "flags": [] },
+    { "line": 10, "spec": "./logger.mjs", "names": ["default as logger"], "flags": [] },
+    { "line": 12, "spec": "./codec.mjs", "names": ["parse", "stringify as serialize"], "flags": ["reexport"] },
+    { "line": 13, "spec": "./errors.mjs", "names": [], "flags": ["reexport", "star"] },
+    { "line": 14, "spec": "./validators.mjs", "names": ["* as validators"], "flags": ["reexport"] },
+    { "line": 15, "spec": "./app.mjs", "names": ["default"], "flags": ["reexport"] },
+    { "line": 16, "spec": "./router.mjs", "names": ["default as Router"], "flags": ["reexport"] },
+    { "line": 18, "spec": "./metrics.mjs", "names": [], "flags": ["dynamic"] },
+    { "line": 21, "spec": "./locales/en.mjs", "names": [], "flags": ["dynamic", "lazy"] },
+    { "line": 26, "spec": "./chart.mjs", "names": [], "flags": ["dynamic", "lazy"] }
+  ],
+  "exports": []
+}

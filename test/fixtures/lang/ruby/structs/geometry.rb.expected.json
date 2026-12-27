@@ -1,0 +1,33 @@
+{
+  "lang": "ruby",
+  "pkg": null,
+  "defs": [
+    {"sym":"Geometry","kind":"type","tag":"module","l0":1,"l1":71,"sig":"module Geometry"},
+    {"sym":"Geometry.Point","kind":"type","tag":"struct","l0":3,"l1":14,"sig":"Point = Struct.new(:x, :y)","doc":"A point on the plane.","bases":["Comparable:conforms"]},
+    {"sym":"Geometry.Point.norm","kind":"member","tag":"method","l0":7,"l1":9,"sig":"def norm","doc":"Distance to the origin."},
+    {"sym":"Geometry.Point.origin","kind":"member","tag":"method","l0":11,"l1":13,"sig":"def self.origin"},
+    {"sym":"Geometry.Size","kind":"type","tag":"struct","l0":16,"l1":16,"sig":"Size = Struct.new(:width, :height, keyword_init: true)"},
+    {"sym":"Geometry.Span","kind":"type","tag":"record","l0":17,"l1":17,"sig":"Span = Data.define(:from, :to)"},
+    {"sym":"Geometry.Error","kind":"type","tag":"class","l0":19,"l1":19,"sig":"Error = Class.new(StandardError)","bases":["StandardError"]},
+    {"sym":"Geometry.ParseError","kind":"type","tag":"class","l0":20,"l1":24,"sig":"ParseError = Class.new(Geometry::Error)","bases":["Geometry::Error"]},
+    {"sym":"Geometry.ParseError.line","kind":"member","tag":"method","l0":21,"l1":23,"sig":"def line"},
+    {"sym":"Geometry.Angles","kind":"type","tag":"module","l0":26,"l1":30,"sig":"Angles = Module.new"},
+    {"sym":"Geometry.Angles.degrees","kind":"member","tag":"method","l0":27,"l1":29,"sig":"def degrees(radians)"},
+    {"sym":"Geometry.Unbounded","kind":"type","tag":"class","l0":32,"l1":32,"sig":"class Unbounded < Error","bases":["Error"]},
+    {"sym":"Geometry.Rect","kind":"type","tag":"class","l0":34,"l1":38,"sig":"class Rect < Struct.new(:corner, :size)","bases":["Struct.new"]},
+    {"sym":"Geometry.Rect.area","kind":"member","tag":"method","l0":35,"l1":37,"sig":"def area"},
+    {"sym":"Geometry.CreateShapes","kind":"type","tag":"class","l0":40,"l1":44,"sig":"class CreateShapes < ActiveRecord::Migration[7.1]","bases":["ActiveRecord::Migration"]},
+    {"sym":"Geometry.CreateShapes.change","kind":"member","tag":"method","l0":41,"l1":43,"sig":"def change"},
+    {"sym":"Geometry.PointProxy","kind":"type","tag":"class","l0":46,"l1":47,"sig":"class PointProxy < DelegateClass(Point)","bases":["DelegateClass"]},
+    {"sym":"Geometry.Marker","kind":"type","tag":"module","l0":49,"l1":49,"sig":"module Marker"},
+    {"sym":"Geometry.Units","kind":"type","tag":"module","l0":51,"l1":57,"sig":"module Units"},
+    {"sym":"Geometry.Units.Numeric","kind":"ext","tag":"extension","l0":52,"l1":56,"sig":"refine Numeric"},
+    {"sym":"Geometry.Units.Numeric.meters","kind":"member","tag":"method","l0":53,"l1":55,"sig":"def meters"},
+    {"sym":"Geometry.Functions","kind":"type","tag":"module","l0":59,"l1":66,"sig":"module Functions"},
+    {"sym":"Geometry.Functions.clamp","kind":"member","tag":"method","l0":63,"l1":65,"sig":"def clamp(value, low, high)","doc":"Limits a value to a range."},
+    {"sym":"Geometry.UNIT","kind":"member","tag":"const","l0":68,"l1":68,"sig":"UNIT"},
+    {"sym":"Geometry.ROUND","kind":"member","tag":"const","l0":69,"l1":69,"sig":"ROUND"}
+  ],
+  "imports": [],
+  "exports": []
+}

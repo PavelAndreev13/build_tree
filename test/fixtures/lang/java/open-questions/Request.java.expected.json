@@ -1,0 +1,26 @@
+{
+  "lang": "java",
+  "pkg": "com.acme.http",
+  "defs": [
+    {"sym":"Request","kind":"type","tag":"record","l0":8,"l1":58,"sig":"public record Request(URI target, String method)","doc":"One HTTP request."},
+    {"sym":"Request.method","kind":"member","tag":"property","l0":8,"l1":8,"sig":"String method"},
+    {"sym":"Request.target","kind":"member","tag":"method","l0":10,"l1":12,"sig":"public URI target()","parts":[[8,8]]},
+    {"sym":"Request.Route","kind":"type","tag":"interface","l0":15,"l1":22,"sig":"interface Route","doc":"Where a request goes."},
+    {"sym":"Request.Route.resolve","kind":"member","tag":"method","l0":19,"l1":21,"sig":"default Route resolve(String other)","doc":"Same as resolving a parsed address.","parts":[[16,16]]},
+    {"sym":"Request.Channel","kind":"type","tag":"class","l0":24,"l1":31,"sig":"abstract static class Channel"},
+    {"sym":"Request.Channel.send","kind":"member","tag":"method","l0":28,"l1":30,"sig":"public void send(byte[] buffer)","doc":"Sends a part of the buffer.","parts":[[26,26]]},
+    {"sym":"Request.Builder","kind":"type","tag":"class","l0":33,"l1":57,"sig":"static class Builder"},
+    {"sym":"Request.Builder.timeout+6d6f","kind":"member","tag":"field","l0":36,"l1":36,"sig":"private Duration timeout"},
+    {"sym":"Request.Builder.secure+58af","kind":"member","tag":"field","l0":37,"l1":37,"sig":"private boolean secure"},
+    {"sym":"Request.Builder.host","kind":"member","tag":"method","l0":39,"l1":42,"sig":"Builder host(String host)","doc":"Host name without a port.","parts":[[35,35]]},
+    {"sym":"Request.Builder.timeout+3f19","kind":"member","tag":"method","l0":44,"l1":47,"sig":"Builder timeout(Duration timeout)"},
+    {"sym":"Request.Builder.secure+6fc4","kind":"member","tag":"method","l0":49,"l1":51,"sig":"boolean secure()"},
+    {"sym":"Request.Builder.secure+9476","kind":"member","tag":"method","l0":53,"l1":56,"sig":"Builder secure(boolean secure)"}
+  ],
+  "imports": [
+    {"line":3,"spec":"java.net.URI","names":["URI"],"flags":[]},
+    {"line":4,"spec":"java.time.Duration","names":["Duration"],"flags":[]},
+    {"line":5,"spec":"java.util.Objects","names":["Objects"],"flags":[]}
+  ],
+  "exports": []
+}

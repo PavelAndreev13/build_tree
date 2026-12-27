@@ -1,0 +1,31 @@
+{
+  "lang": "cpp",
+  "pkg": null,
+  "defs": [
+    {"sym":"round_to","kind":"member","tag":"function","l0":11,"l1":14,"sig":"double round_to(double value, int digits)","doc":"Rounds to the given number of decimal digits.","parts":[[8,8]]},
+    {"sym":"area+424c","kind":"member","tag":"function","l0":16,"l1":16,"sig":"int area(int side)"},
+    {"sym":"area+bba6","kind":"member","tag":"function","l0":17,"l1":17,"sig":"int area(int width, int height)"},
+    {"sym":"Length","kind":"type","tag":"struct","l0":19,"l1":23,"sig":"struct Length"},
+    {"sym":"Length.meters","kind":"member","tag":"field","l0":20,"l1":20,"sig":"double meters"},
+    {"sym":"Length.at+008a","kind":"member","tag":"method","l0":21,"l1":21,"sig":"double& at(int)"},
+    {"sym":"Length.at+9d20","kind":"member","tag":"method","l0":22,"l1":22,"sig":"const double& at(int) const"},
+    {"sym":"%2B","kind":"member","tag":"operator","l0":25,"l1":25,"sig":"Length operator+(Length a, Length b)"},
+    {"sym":"-+1385","kind":"member","tag":"operator","l0":26,"l1":26,"sig":"Length operator-(Length a, Length b)"},
+    {"sym":"-+1f12","kind":"member","tag":"operator","l0":27,"l1":27,"sig":"Length operator-(Length a)"},
+    {"sym":"%3D%3D","kind":"member","tag":"operator","l0":28,"l1":28,"sig":"bool operator==(const Length& a, const Length& b)"},
+    {"sym":"%22%22_km","kind":"member","tag":"operator","l0":29,"l1":29,"sig":"Length operator\"\"_km(long double value)"},
+    {"sym":"Handle","kind":"type","tag":"alias","l0":32,"l1":32,"sig":"using Handle","parts":[[40,40]]},
+    {"sym":"Timer","kind":"type","tag":"struct","l0":35,"l1":38,"sig":"struct Timer","doc":"Measures time with the system counter.","parts":[[42,45]]},
+    {"sym":"Timer.start+f6bd","kind":"member","tag":"field","l0":36,"l1":36,"sig":"long long start"},
+    {"sym":"Timer.stop","kind":"member","tag":"method","l0":37,"l1":37,"sig":"void stop()","parts":[[44,44]]},
+    {"sym":"Timer.start+63e6","kind":"member","tag":"field","l0":43,"l1":43,"sig":"timespec start"},
+    {"sym":"ticks","kind":"member","tag":"function","l0":49,"l1":49,"sig":"long ticks()","parts":[[51,51]]},
+    {"sym":"convert_measurements","kind":"member","tag":"function","l0":54,"l1":61,"sig":"std::vector<std::pair<std::string, double>> convert_measurements( const std::vector<std::pair<std::string, double>>& measurements, const std::map<std::string, double>& factors_by_unit_name, const std::string& fallback_unit_name, bool skip_…"}
+  ],
+  "imports": [
+    {"line":1,"spec":"units.hpp","names":[],"flags":["star"]},
+    {"line":3,"spec":"cmath","names":[],"flags":["star"]},
+    {"line":4,"spec":"ctime","names":[],"flags":["star"]}
+  ],
+  "exports": []
+}

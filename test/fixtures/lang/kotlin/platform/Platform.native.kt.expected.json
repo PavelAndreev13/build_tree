@@ -1,0 +1,29 @@
+{
+  "lang": "kotlin",
+  "pkg": "com.acme.platform",
+  "defs": [
+    {"sym": "openStore", "kind": "member", "tag": "function", "l0": 4, "l1": 4, "sig": "internal expect fun openStore(path: String): Store", "doc": "Opens the store of the platform.", "flags": ["bodiless", "exported"]},
+    {"sym": "platformName", "kind": "member", "tag": "property", "l0": 6, "l1": 6, "sig": "expect val platformName: String", "flags": ["bodiless", "exported"]},
+    {"sym": "Abi", "kind": "type", "tag": "enum", "l0": 8, "l1": 8, "sig": "expect enum class Abi"},
+    {"sym": "Abi.ARM64", "kind": "member", "tag": "case", "l0": 8, "l1": 8, "sig": "ARM64"},
+    {"sym": "Abi.X64", "kind": "member", "tag": "case", "l0": 8, "l1": 8, "sig": "X64"},
+    {"sym": "Clock", "kind": "type", "tag": "object", "l0": 10, "l1": 12, "sig": "expect object Clock"},
+    {"sym": "Clock.now", "kind": "member", "tag": "method", "l0": 11, "l1": 11, "sig": "fun now(): Long", "flags": ["bodiless", "exported"]},
+    {"sym": "FileHandle", "kind": "type", "tag": "class", "l0": 14, "l1": 26, "sig": "expect class FileHandle internal constructor(path: String)"},
+    {"sym": "FileHandle.size", "kind": "member", "tag": "property", "l0": 15, "l1": 15, "sig": "val size: Long", "flags": ["bodiless", "exported"]},
+    {"sym": "FileHandle.position", "kind": "member", "tag": "property", "l0": 16, "l1": 16, "sig": "var position: Long", "flags": ["bodiless", "exported"]},
+    {"sym": "FileHandle.constructor", "kind": "member", "tag": "constructor", "l0": 18, "l1": 18, "sig": "constructor(descriptor: Int)", "flags": ["bodiless", "exported"]},
+    {"sym": "FileHandle.read", "kind": "member", "tag": "method", "l0": 20, "l1": 20, "sig": "fun read(count: Int): ByteArray", "flags": ["bodiless", "exported"]},
+    {"sym": "FileHandle.close", "kind": "member", "tag": "method", "l0": 21, "l1": 21, "sig": "fun close()", "flags": ["bodiless", "exported"]},
+    {"sym": "FileHandle.Companion", "kind": "type", "tag": "object", "l0": 23, "l1": 25, "sig": "companion object"},
+    {"sym": "FileHandle.Companion.stdin", "kind": "member", "tag": "property", "l0": 24, "l1": 24, "sig": "val stdin: FileHandle", "flags": ["bodiless", "exported"]},
+    {"sym": "Mutex", "kind": "type", "tag": "class", "l0": 28, "l1": 37, "sig": "actual class Mutex actual constructor(name: String)"},
+    {"sym": "Mutex.handle", "kind": "member", "tag": "property", "l0": 30, "l1": 30, "sig": "private val handle"},
+    {"sym": "Mutex.isLocked", "kind": "member", "tag": "property", "l0": 32, "l1": 32, "sig": "actual val isLocked: Boolean"},
+    {"sym": "Mutex.lock", "kind": "member", "tag": "method", "l0": 34, "l1": 36, "sig": "actual fun lock()"},
+    {"sym": "AtomicRef", "kind": "type", "tag": "alias", "l0": 39, "l1": 39, "sig": "actual typealias AtomicRef<V>"},
+    {"sym": "currentThreadName", "kind": "member", "tag": "function", "l0": 41, "l1": 41, "sig": "actual fun currentThreadName(): String"}
+  ],
+  "imports": [],
+  "exports": []
+}

@@ -1,0 +1,20 @@
+{
+  "lang": "c_sharp",
+  "pkg": "Crm",
+  "defs": [
+    { "sym": "Customer", "kind": "type", "tag": "class", "l0": 5, "l1": 20, "sig": "public partial class Customer", "parts": [[22, 37]] },
+    { "sym": "Customer._name", "kind": "member", "tag": "field", "l0": 7, "l1": 7, "sig": "private string _name" },
+    { "sym": "Customer.Name", "kind": "member", "tag": "property", "l0": 9, "l1": 17, "sig": "public string Name" },
+    { "sym": "Customer._changes", "kind": "member", "tag": "field", "l0": 24, "l1": 24, "sig": "private int _changes" },
+    { "sym": "Customer.OnNameChanged", "kind": "member", "tag": "method", "l0": 26, "l1": 29, "sig": "partial void OnNameChanged(string value)", "doc": "Runs after the name has changed.", "parts": [[19, 19]], "flags": [] },
+    { "sym": "Customer.OnArchived", "kind": "member", "tag": "method", "l0": 31, "l1": 32, "sig": "partial void OnArchived()", "flags": ["bodiless"] },
+    { "sym": "Customer.Changes", "kind": "member", "tag": "property", "l0": 35, "l1": 35, "sig": "internal int Changes" },
+    { "sym": "Clock", "kind": "type", "tag": "class", "l0": 40, "l1": 43, "sig": "internal static class Clock", "parts": [[45, 50]] },
+    { "sym": "Clock.Now", "kind": "member", "tag": "method", "l0": 42, "l1": 42, "sig": "public static DateTimeOffset Now()", "parts": [[47, 47]] },
+    { "sym": "Clock.Ticks", "kind": "member", "tag": "method", "l0": 49, "l1": 49, "sig": "public static long Ticks()" }
+  ],
+  "imports": [
+    { "line": 1, "spec": "System", "names": [], "flags": ["star"] }
+  ],
+  "exports": []
+}

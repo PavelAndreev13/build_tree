@@ -1,0 +1,46 @@
+{
+  "id": "cpp",
+  "name": "C++",
+  "extensions": [
+    ".cc",
+    ".cpp",
+    ".cxx",
+    ".hpp",
+    ".hh",
+    ".hxx"
+  ],
+  "grammar": "cpp.wasm",
+  "comments": [
+    "comment"
+  ],
+  "nameStrip": [
+    "^operator(?=\\W)\\s*"
+  ],
+  "overloads": true,
+  "pairBodiless": true,
+  "docComments": "before",
+  "docIgnore": [
+    "///<",
+    "//!<",
+    "/**<",
+    "/*!<",
+    "NOLINT",
+    "clang-format",
+    "cppcheck-suppress",
+    "coverity[",
+    "IWYU pragma",
+    "-*-",
+    "TODO",
+    "FIXME",
+    "XXX",
+    "HACK"
+  ],
+  "docStrip": [
+    "^[@\\\\](?:brief|short|details|abstract|discussion|description)\\s+",
+    "^[@\\\\](?:file|headerfile|header|class|struct|union|enum|interface|protocol|category|namespace|fn|def|function|method|property|typedef|var|const|constant|defgroup|addtogroup|ingroup|name)(?:\\s+\\S+)?$",
+    "[@\\\\](?:c|a|p|b|e|em|ref|link|endlink)\\s+(?=\\S)"
+  ],
+  "resolver": "cfamily",
+  "scope": "file",
+  "looseNames": true
+}

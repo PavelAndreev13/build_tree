@@ -1,0 +1,15 @@
+{
+  "lang": "c_sharp",
+  "pkg": null,
+  "defs": [
+    { "sym": "Options", "kind": "type", "tag": "record", "l0": 25, "l1": 25, "sig": "internal record Options(string Url)" },
+    { "sym": "Program", "kind": "type", "tag": "class", "l0": 27, "l1": 30, "sig": "public partial class Program" },
+    { "sym": "Program.DefaultUrl", "kind": "member", "tag": "const", "l0": 29, "l1": 29, "sig": "internal const string DefaultUrl" }
+  ],
+  "imports": [
+    { "line": 1, "spec": "System", "names": [], "flags": ["star"] },
+    { "line": 2, "spec": "System.Net.Http", "names": [], "flags": ["star"] },
+    { "line": 3, "spec": "System.Threading.Tasks", "names": [], "flags": ["star"] }
+  ],
+  "exports": []
+}

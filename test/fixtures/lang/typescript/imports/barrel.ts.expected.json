@@ -1,0 +1,34 @@
+{
+  "lang": "typescript",
+  "pkg": null,
+  "defs": [
+    { "sym": "load", "kind": "member", "tag": "function", "l0": 20, "l1": 25, "sig": "export async function load(name: string)", "flags": ["exported"] },
+    { "sym": "Toolbox", "kind": "type", "tag": "class", "l0": 27, "l1": 31, "sig": "class Toolbox","flags":[]},
+    { "sym": "Toolbox.open", "kind": "member", "tag": "method", "l0": 28, "l1": 30, "sig": "open()","flags":[]},
+    { "sym": "version", "kind": "member", "tag": "const", "l0": 33, "l1": 33, "sig": "const version","flags":[]},
+    { "sym": "reset", "kind": "member", "tag": "function", "l0": 34, "l1": 34, "sig": "function reset(): void","flags":[]}
+  ],
+  "imports": [
+    { "line": 1, "spec": "./lib", "names": ["default as def", "alpha as first", "Beta (type)", "gamma"], "flags": [] },
+    { "line": 2, "spec": "node:path", "names": ["* as path"], "flags": [] },
+    { "line": 3, "spec": "./options", "names": ["Options"], "flags": ["typeOnly"] },
+    { "line": 4, "spec": "./config", "names": ["default as Config"], "flags": ["typeOnly"] },
+    { "line": 5, "spec": "./polyfill", "names": [], "flags": [] },
+    { "line": 6, "spec": "legacy-pkg", "alias": "legacy", "names": [], "flags": [] },
+    { "line": 7, "spec": "./numbers", "names": ["one", "two as second"], "flags": [] },
+    { "line": 12, "spec": "./helpers", "names": ["helper as assist", "other"], "flags": ["reexport"] },
+    { "line": 13, "spec": "./shared", "names": [], "flags": ["reexport", "star"] },
+    { "line": 14, "spec": "./icons", "names": ["* as icons"], "flags": ["reexport"] },
+    { "line": 15, "spec": "./theme", "names": ["Theme", "Palette as Colors"], "flags": ["reexport", "typeOnly"] },
+    { "line": 16, "spec": "./button", "names": ["default as Button"], "flags": ["reexport"] },
+    { "line": 18, "spec": "fs", "alias": "fs", "names": [], "flags": ["dynamic"] },
+    { "line": 21, "spec": "./plugins/core", "names": [], "flags": ["dynamic", "lazy"] },
+    { "line": 22, "spec": "yaml", "alias": "yaml", "names": [], "flags": ["dynamic", "lazy"] },
+    { "line": 29, "spec": "./tools", "names": [], "flags": ["dynamic", "lazy"] }
+  ],
+  "exports": [
+    { "name": "version", "local": "version", "line": 36 },
+    { "name": "clear", "local": "reset", "line": 36 },
+    { "name": "Options", "local": "Options", "line": 37 }
+  ]
+}

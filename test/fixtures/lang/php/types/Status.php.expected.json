@@ -1,0 +1,40 @@
+{
+  "lang": "php",
+  "pkg": "App\\Orders",
+  "defs": [
+    { "sym": "Exportable", "kind": "type", "tag": "interface", "l0": 8, "l1": 18, "sig": "interface Exportable extends JsonSerializable, Labelled", "bases": ["JsonSerializable", "Labelled"] },
+    { "sym": "Exportable.VERSION", "kind": "member", "tag": "const", "l0": 10, "l1": 10, "sig": "const VERSION" },
+    { "sym": "Exportable.%24mime", "kind": "member", "tag": "field", "l0": 12, "l1": 12, "sig": "public string $mime" },
+    { "sym": "Exportable.export", "kind": "member", "tag": "method", "l0": 15, "l1": 15, "sig": "public function export($stream): void", "doc": "Writes the value to a stream.", "flags": ["bodiless"] },
+    { "sym": "Exportable.formats", "kind": "member", "tag": "method", "l0": 17, "l1": 17, "sig": "public static function formats(): array", "flags": ["bodiless"] },
+    { "sym": "Describes", "kind": "type", "tag": "trait", "l0": 23, "l1": 36, "sig": "trait Describes", "doc": "Human-readable names.", "bases": ["Translates"] },
+    { "sym": "Describes.PREFIX", "kind": "member", "tag": "const", "l0": 27, "l1": 27, "sig": "private const string PREFIX" },
+    { "sym": "Describes.%24locale", "kind": "member", "tag": "field", "l0": 28, "l1": 28, "sig": "protected static ?string $locale" },
+    { "sym": "Describes.key", "kind": "member", "tag": "method", "l0": 30, "l1": 30, "sig": "abstract public function key(): string", "flags": ["bodiless"] },
+    { "sym": "Describes.label", "kind": "member", "tag": "method", "l0": 32, "l1": 35, "sig": "public function label(): string" },
+    { "sym": "Status", "kind": "type", "tag": "enum", "l0": 39, "l1": 55, "sig": "enum Status: string implements Labelled, \\JsonSerializable", "doc": "Life cycle of an order.", "bases": ["Labelled:conforms", "\\JsonSerializable:conforms", "Captions"] },
+    { "sym": "Status.DEFAULT", "kind": "member", "tag": "const", "l0": 43, "l1": 43, "sig": "public const DEFAULT" },
+    { "sym": "Status.Draft", "kind": "member", "tag": "case", "l0": 45, "l1": 45, "sig": "case Draft" },
+    { "sym": "Status.Paid", "kind": "member", "tag": "case", "l0": 47, "l1": 47, "sig": "case Paid", "doc": "Paid in full." },
+    { "sym": "Status.Sent", "kind": "member", "tag": "case", "l0": 48, "l1": 49, "sig": "case Sent" },
+    { "sym": "Status.fromRow", "kind": "member", "tag": "method", "l0": 51, "l1": 51, "sig": "public static function fromRow(array $row): self" },
+    { "sym": "Status.key", "kind": "member", "tag": "method", "l0": 53, "l1": 53, "sig": "public function key(): string" },
+    { "sym": "Status.jsonSerialize", "kind": "member", "tag": "method", "l0": 54, "l1": 54, "sig": "public function jsonSerialize(): string" },
+    { "sym": "Direction", "kind": "type", "tag": "enum", "l0": 57, "l1": 57, "sig": "enum Direction" },
+    { "sym": "Direction.Asc", "kind": "member", "tag": "case", "l0": 57, "l1": 57, "sig": "case Asc" },
+    { "sym": "Direction.Desc", "kind": "member", "tag": "case", "l0": 57, "l1": 57, "sig": "case Desc" },
+    { "sym": "Total", "kind": "type", "tag": "class", "l0": 59, "l1": 62, "sig": "final readonly class Total extends Amount", "bases": ["Amount"] },
+    { "sym": "Total.%24cents", "kind": "member", "tag": "field", "l0": 61, "l1": 61, "sig": "public int $cents" },
+    { "sym": "Total.%24currency", "kind": "member", "tag": "field", "l0": 61, "l1": 61, "sig": "private string $currency" },
+    { "sym": "Total.__construct", "kind": "member", "tag": "constructor", "l0": 61, "l1": 61, "sig": "public function __construct(public int $cents, private string $currency = 'EUR')" },
+    { "sym": "Temperature", "kind": "type", "tag": "class", "l0": 65, "l1": 80, "sig": "class Temperature", "doc": "Temperature with a derived view." },
+    { "sym": "Temperature.%24kelvin", "kind": "member", "tag": "field", "l0": 68, "l1": 72, "sig": "public float $kelvin", "doc": "Kelvin is the stored unit." },
+    { "sym": "Temperature.%24celsius", "kind": "member", "tag": "field", "l0": 74, "l1": 77, "sig": "public float $celsius" },
+    { "sym": "Temperature.%24unit", "kind": "member", "tag": "field", "l0": 79, "l1": 79, "sig": "public private(set) string $unit" }
+  ],
+  "imports": [
+    { "line": 5, "spec": "App\\Support\\Labelled", "names": ["Labelled"], "flags": [] },
+    { "line": 6, "spec": "JsonSerializable", "names": ["JsonSerializable"], "flags": [] }
+  ],
+  "exports": []
+}

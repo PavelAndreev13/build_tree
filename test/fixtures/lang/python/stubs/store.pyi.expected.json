@@ -1,0 +1,25 @@
+{
+  "lang": "python",
+  "pkg": null,
+  "defs": [
+    { "sym": "_T", "kind": "member", "tag": "var", "l0": 4, "l1": 4, "sig": "_T","flags":[]},
+    { "sym": "__version__", "kind": "member", "tag": "var", "l0": 6, "l1": 6, "sig": "__version__: str","flags":[]},
+    { "sym": "DEFAULT_TTL", "kind": "member", "tag": "var", "l0": 7, "l1": 7, "sig": "DEFAULT_TTL: int","flags":[]},
+    { "sym": "SupportsClose", "kind": "type", "tag": "class", "l0": 9, "l1": 10, "sig": "class SupportsClose(Protocol)", "bases": ["Protocol"],"flags":[]},
+    { "sym": "SupportsClose.close", "kind": "member", "tag": "method", "l0": 10, "l1": 10, "sig": "def close(self) -> None","flags":[]},
+    { "sym": "Store", "kind": "type", "tag": "class", "l0": 12, "l1": 26, "sig": "class Store(dict[str, Any], SupportsClose)", "doc": "Key-value store kept on disk.", "bases": ["dict", "SupportsClose"],"flags":[]},
+    { "sym": "Store.path", "kind": "member", "tag": "field", "l0": 15, "l1": 15, "sig": "path: str","flags":[]},
+    { "sym": "Store.closed", "kind": "member", "tag": "field", "l0": 16, "l1": 16, "sig": "closed: bool","flags":[]},
+    { "sym": "Store.__init__", "kind": "member", "tag": "method", "l0": 17, "l1": 17, "sig": "def __init__(self, path: str) -> None","flags":[]},
+    { "sym": "Store.read", "kind": "member", "tag": "method", "l0": 18, "l1": 19, "sig": "def read(self, key: str) -> bytes", "parts": [[20, 21]], "flags": ["bodiless"] },
+    { "sym": "Store.size", "kind": "member", "tag": "property", "l0": 22, "l1": 23, "sig": "def size(self) -> int", "parts": [[24, 25]], "flags": ["accessor"] },
+    { "sym": "Store.close", "kind": "member", "tag": "method", "l0": 26, "l1": 26, "sig": "def close(self) -> None","flags":[]},
+    { "sym": "open_store", "kind": "member", "tag": "function", "l0": 28, "l1": 29, "sig": "def open_store(path: str) -> Store", "parts": [[30, 31]], "flags": ["bodiless"] },
+    { "sym": "copy_store", "kind": "member", "tag": "function", "l0": 34, "l1": 34, "sig": "def copy_store(source: Store, *, deep: bool = ...) -> Store", "parts": [[36, 36]],"flags":[]}
+  ],
+  "imports": [
+    { "line": 1, "spec": "sys", "names": [], "flags": [] },
+    { "line": 2, "spec": "typing", "names": ["Any", "Protocol", "TypeVar", "overload"], "flags": [] }
+  ],
+  "exports": []
+}

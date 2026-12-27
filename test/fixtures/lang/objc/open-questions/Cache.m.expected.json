@@ -1,0 +1,29 @@
+{
+  "lang": "objc",
+  "pkg": null,
+  "defs": [
+    { "sym": "Slot", "kind": "type", "tag": "struct", "l0": 4, "l1": 6, "sig": "struct Slot", "parts": [[6, 6]] },
+    { "sym": "Slot.offset", "kind": "member", "tag": "field", "l0": 5, "l1": 5, "sig": "NSUInteger offset" },
+    { "sym": "Cache", "kind": "type", "tag": "class", "l0": 9, "l1": 17, "sig": "@interface Cache : NSObject", "doc": "Keeps values in memory.", "bases": ["NSObject"], "parts": [[19, 23], [25, 59]] },
+    { "sym": "Cache.title+62d3", "kind": "member", "tag": "property", "l0": 13, "l1": 13, "sig": "@property (nonatomic, copy, readonly) NSString *title" },
+    { "sym": "Cache.parent+d4b8", "kind": "member", "tag": "method", "l0": 15, "l1": 15, "sig": "+ (nullable Cache *)parent" },
+    { "sym": "Cache.parent+2daa", "kind": "member", "tag": "method", "l0": 16, "l1": 16, "sig": "- (nullable Cache *)parent" },
+    { "sym": "Cache.title+7361", "kind": "member", "tag": "property", "l0": 20, "l1": 20, "sig": "@property (nonatomic, copy, readwrite) NSString *title" },
+    { "sym": "Cache.kDefaultName", "kind": "member", "tag": "const", "l0": 27, "l1": 27, "sig": "static NSString *const kDefaultName" },
+    { "sym": "Cache.SlotEnd", "kind": "member", "tag": "method", "l0": 29, "l1": 31, "sig": "static NSUInteger SlotEnd(Slot slot)" },
+    { "sym": "Cache.shared", "kind": "member", "tag": "method", "l0": 33, "l1": 36, "sig": "+ (Cache *)shared", "parts": [[12, 12]] },
+    { "sym": "Cache.values", "kind": "member", "tag": "method", "l0": 38, "l1": 41, "sig": "- (NSMutableDictionary *)values", "doc": "Created on first use.", "parts": [[22, 22]] },
+    { "sym": "Cache.hits", "kind": "member", "tag": "method", "l0": 43, "l1": 45, "sig": "- (NSUInteger)hits", "parts": [[10, 10]] },
+    { "sym": "Cache.name", "kind": "member", "tag": "method", "l0": 47, "l1": 49, "sig": "+ (NSString *)name", "parts": [[14, 14]] },
+    { "sym": "Cache.parent+9d27", "kind": "member", "tag": "method", "l0": 51, "l1": 53, "sig": "+ (Cache *)parent" },
+    { "sym": "Cache.parent+5f80", "kind": "member", "tag": "method", "l0": 55, "l1": 57, "sig": "- (Cache *)parent" },
+    { "sym": "CacheIndex", "kind": "ext", "tag": "extension", "l0": 61, "l1": 64, "sig": "@interface CacheIndex ()", "parts": [[66, 80]] },
+    { "sym": "CacheIndex.dump", "kind": "member", "tag": "method", "l0": 63, "l1": 63, "sig": "- (void)dump", "parts": [[72, 74], [76, 77]] },
+    { "sym": "CacheIndex.rebuild", "kind": "member", "tag": "method", "l0": 68, "l1": 69, "sig": "- (void)rebuild", "parts": [[62, 62]] }
+  ],
+  "imports": [
+    { "line": 1, "spec": "Foundation/Foundation.h", "names": [], "flags": ["star"], "form": "system" },
+    { "line": 2, "spec": "CacheIndex.h", "names": [], "flags": ["star"] }
+  ],
+  "exports": []
+}

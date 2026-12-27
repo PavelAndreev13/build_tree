@@ -1,0 +1,32 @@
+{
+  "lang": "rust",
+  "pkg": null,
+  "defs": [
+    { "sym": "open", "kind": "member", "tag": "function", "l0": 42, "l1": 46, "sig": "pub fn open(path: &str) -> io::Result<Store>", "doc": "Opens the default store." }
+  ],
+  "imports": [
+    { "line": 4, "spec": "alloc", "names": [], "flags": [] },
+    { "line": 6, "spec": "log", "alias": "logging", "names": [], "flags": [] },
+    { "line": 9, "spec": "macros", "names": [], "flags": [] },
+    { "line": 11, "spec": "store", "names": [], "flags": [] },
+    { "line": 14, "spec": "sys/unix.rs", "alias": "sys", "names": [], "flags": [] },
+    { "line": 17, "spec": "sys/windows.rs", "alias": "sys", "names": [], "flags": [] },
+    { "line": 18, "spec": "r#async", "names": [], "flags": [] },
+    { "line": 20, "spec": "std::collections::HashMap", "names": ["HashMap"], "flags": [] },
+    { "line": 21, "spec": "std::fmt::Write as _", "names": ["Write as _"], "flags": [] },
+    { "line": 22, "spec": "std::io::{self, Read, Write as IoWrite}", "names": ["self", "Read", "Write as IoWrite"], "flags": [] },
+    { "line": 23, "spec": "::serde::Serialize", "names": ["Serialize"], "flags": [] },
+    { "line": 24, "spec": "anyhow", "names": ["anyhow"], "flags": [] },
+    { "line": 25, "spec": "serde_json as json", "names": ["serde_json as json"], "flags": [] },
+    { "line": 26, "spec": "crate::store::{\n    cache::{Cache, Entry as CacheEntry},\n    index::*,\n    Store,\n}", "names": ["Cache", "Entry as CacheEntry", "Store"], "flags": [] },
+    { "line": 31, "spec": "self::sys::Handle", "names": ["Handle"], "flags": [] },
+    { "line": 32, "spec": "{alloc::vec, core::mem as memory}", "names": ["vec", "mem as memory"], "flags": [] },
+    { "line": 33, "spec": "macros::*", "names": [], "flags": ["star"] },
+    { "line": 35, "spec": "store::Config", "names": ["Config"], "flags": ["reexport"] },
+    { "line": 36, "spec": "crate::store::Error as StoreError", "names": ["Error as StoreError"], "flags": ["reexport"] },
+    { "line": 37, "spec": "store::prelude::*", "names": [], "flags": ["reexport", "star"] },
+    { "line": 39, "spec": "generated/tables.rs", "names": [], "flags": ["star"] },
+    { "line": 43, "spec": "std::fs::File", "names": ["File"], "flags": ["lazy"] }
+  ],
+  "exports": []
+}

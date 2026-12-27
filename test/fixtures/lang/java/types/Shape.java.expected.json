@@ -1,0 +1,39 @@
+{
+  "lang": "java",
+  "pkg": "com.acme.geometry",
+  "defs": [
+    {"sym":"Shape","kind":"type","tag":"interface","l0":14,"l1":52,"sig":"public sealed interface Shape<U extends Comparable<U>> extends Serializable, Comparable<Shape<U>> permits Shape.Circle, Shape.Empty, Polygon","doc":"A closed set of plane shapes.","bases":["Serializable","Comparable"],"flags":["exported"]},
+    {"sym":"Shape.MAX_POINTS","kind":"member","tag":"field","l0":17,"l1":17,"sig":"int MAX_POINTS","flags":["exported"]},
+    {"sym":"Shape.area","kind":"member","tag":"method","l0":19,"l1":19,"sig":"double area()","flags":["bodiless","exported"]},
+    {"sym":"Shape.scaledArea","kind":"member","tag":"method","l0":22,"l1":24,"sig":"default double scaledArea(double factor)","doc":"Area after scaling every side.","flags":["exported"]},
+    {"sym":"Shape.nothing","kind":"member","tag":"method","l0":26,"l1":28,"sig":"static <T extends Comparable<T>> Shape<T> nothing()","flags":["exported"]},
+    {"sym":"Shape.rounded","kind":"member","tag":"method","l0":30,"l1":30,"sig":"private double rounded()","flags":[]},
+    {"sym":"Shape.compareTo","kind":"member","tag":"method","l0":32,"l1":35,"sig":"default int compareTo(Shape<U> other)","flags":["exported"]},
+    {"sym":"Shape.Circle","kind":"type","tag":"record","l0":38,"l1":47,"sig":"record Circle<U extends Comparable<U>>(double radius, U unit) implements Shape<U>","doc":"Round shape.","bases":["Shape:conforms"],"flags":["exported"]},
+    {"sym":"Shape.Circle.radius","kind":"member","tag":"property","l0":38,"l1":38,"sig":"double radius"},
+    {"sym":"Shape.Circle.unit","kind":"member","tag":"property","l0":38,"l1":38,"sig":"U unit"},
+    {"sym":"Shape.Circle.TAU","kind":"member","tag":"field","l0":39,"l1":39,"sig":"static final double TAU","flags":["exported"]},
+    {"sym":"Shape.Circle.Circle","kind":"member","tag":"constructor","l0":41,"l1":43,"sig":"public Circle","flags":["exported"]},
+    {"sym":"Shape.Circle.area","kind":"member","tag":"method","l0":45,"l1":46,"sig":"public double area()","flags":["exported"]},
+    {"sym":"Shape.Empty","kind":"type","tag":"class","l0":49,"l1":51,"sig":"final class Empty<U extends Comparable<U>> implements Shape<U>","bases":["Shape:conforms"],"flags":["exported"]},
+    {"sym":"Shape.Empty.area","kind":"member","tag":"method","l0":50,"l1":50,"sig":"public double area()","flags":["exported"]},
+    {"sym":"Origin","kind":"type","tag":"record","l0":54,"l1":54,"sig":"record Origin()","flags":["exported"]},
+    {"sym":"Polygon","kind":"type","tag":"class","l0":56,"l1":79,"sig":"abstract non-sealed class Polygon<U extends Comparable<U>> extends java.util.AbstractList<Polygon.Vertex> implements Shape<U>, Cloneable","bases":["java.util.AbstractList","Shape:conforms","Cloneable:conforms"],"flags":["exported"]},
+    {"sym":"Polygon.Winding","kind":"type","tag":"enum","l0":60,"l1":60,"sig":"enum Winding","flags":["exported"]},
+    {"sym":"Polygon.Winding.CLOCKWISE","kind":"member","tag":"case","l0":60,"l1":60,"sig":"CLOCKWISE"},
+    {"sym":"Polygon.Winding.COUNTER_CLOCKWISE","kind":"member","tag":"case","l0":60,"l1":60,"sig":"COUNTER_CLOCKWISE"},
+    {"sym":"Polygon.Visitor","kind":"type","tag":"interface","l0":62,"l1":64,"sig":"interface Visitor<R> extends AutoCloseable","bases":["AutoCloseable"],"flags":["exported"]},
+    {"sym":"Polygon.Visitor.visit","kind":"member","tag":"method","l0":63,"l1":63,"sig":"R visit(Vertex vertex)","flags":["bodiless","exported"]},
+    {"sym":"Polygon.Vertex","kind":"type","tag":"class","l0":66,"l1":72,"sig":"static class Vertex","flags":["exported"]},
+    {"sym":"Polygon.Vertex.x","kind":"member","tag":"field","l0":67,"l1":67,"sig":"double x","flags":["exported"]},
+    {"sym":"Polygon.Vertex.Handle","kind":"type","tag":"class","l0":69,"l1":71,"sig":"class Handle","flags":["exported"]},
+    {"sym":"Polygon.Vertex.Handle.visible","kind":"member","tag":"field","l0":70,"l1":70,"sig":"boolean visible","flags":["exported"]},
+    {"sym":"Polygon.Side","kind":"type","tag":"class","l0":74,"l1":78,"sig":"private static final class Side extends AbstractMap.SimpleEntry<Integer, Integer>","bases":["AbstractMap.SimpleEntry"],"flags":[]},
+    {"sym":"Polygon.Side.Side","kind":"member","tag":"constructor","l0":75,"l1":77,"sig":"Side(int from, int to)"}
+  ],
+  "imports": [
+    {"line":6,"spec":"java.io.Serializable","names":["Serializable"],"flags":[]},
+    {"line":7,"spec":"java.util.AbstractMap","names":["AbstractMap"],"flags":[]}
+  ],
+  "exports": []
+}

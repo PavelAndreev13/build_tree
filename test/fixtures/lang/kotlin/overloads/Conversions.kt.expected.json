@@ -1,0 +1,31 @@
+{
+  "lang": "kotlin",
+  "pkg": "com.acme.convert",
+  "defs": [
+    {"sym": "Converter", "kind": "type", "tag": "interface", "l0": 3, "l1": 6, "sig": "interface Converter"},
+    {"sym": "Converter.convert+aa2c", "kind": "member", "tag": "method", "l0": 4, "l1": 4, "sig": "fun convert(value: Int): String", "flags": ["bodiless", "exported"]},
+    {"sym": "Converter.convert+a65c", "kind": "member", "tag": "method", "l0": 5, "l1": 5, "sig": "fun convert(value: String): Int", "flags": ["bodiless", "exported"]},
+    {"sym": "TextSource", "kind": "type", "tag": "class", "l0": 8, "l1": 13, "sig": "abstract class TextSource"},
+    {"sym": "TextSource.read+71aa", "kind": "member", "tag": "method", "l0": 10, "l1": 10, "sig": "abstract fun read(): String", "doc": "Reads everything.", "flags": ["bodiless", "exported"]},
+    {"sym": "TextSource.read+ad13", "kind": "member", "tag": "method", "l0": 11, "l1": 11, "sig": "abstract fun read(limit: Int): String", "flags": ["bodiless", "exported"]},
+    {"sym": "TextSource.read+d1e5", "kind": "member", "tag": "method", "l0": 12, "l1": 12, "sig": "open fun read(from: Int, to: Int): String", "flags": ["exported"]},
+    {"sym": "Span", "kind": "type", "tag": "class", "l0": 15, "l1": 29, "sig": "class Span(val from: Int, val to: Int)"},
+    {"sym": "Span.from", "kind": "member", "tag": "property", "l0": 15, "l1": 15, "sig": "val from: Int"},
+    {"sym": "Span.to", "kind": "member", "tag": "property", "l0": 15, "l1": 15, "sig": "val to: Int"},
+    {"sym": "Span.constructor+5860", "kind": "member", "tag": "constructor", "l0": 16, "l1": 16, "sig": "constructor(to: Int)", "flags": ["exported"]},
+    {"sym": "Span.constructor+b8a8", "kind": "member", "tag": "constructor", "l0": 18, "l1": 20, "sig": "constructor(text: String)", "flags": ["exported"]},
+    {"sym": "Span.contains+e96e", "kind": "member", "tag": "method", "l0": 22, "l1": 22, "sig": "operator fun contains(value: Int): Boolean"},
+    {"sym": "Span.contains+9f11", "kind": "member", "tag": "method", "l0": 24, "l1": 26, "sig": "operator fun contains(other: Span): Boolean"},
+    {"sym": "Span.shift+f6e7", "kind": "member", "tag": "method", "l0": 28, "l1": 28, "sig": "fun shift(by: Int): Span"},
+    {"sym": "Span.shift+9e9f", "kind": "member", "tag": "method", "l0": 31, "l1": 31, "sig": "fun Span.shift(by: Long): Span"},
+    {"sym": "Units", "kind": "type", "tag": "object", "l0": 33, "l1": 36, "sig": "object Units"},
+    {"sym": "Units.px+ee6b", "kind": "member", "tag": "property", "l0": 34, "l1": 34, "sig": "val Int.px: Float"},
+    {"sym": "Units.px+d5e1", "kind": "member", "tag": "property", "l0": 35, "l1": 35, "sig": "val Float.px: Float"},
+    {"sym": "List", "kind": "ext", "tag": "methods", "l0": 38, "l1": 38, "sig": "", "flags": ["synthetic"]},
+    {"sym": "List.total+4dd5", "kind": "member", "tag": "method", "l0": 38, "l1": 38, "sig": "fun List<Int>.total(): Int"},
+    {"sym": "List.total+9cc2", "kind": "member", "tag": "method", "l0": 40, "l1": 41, "sig": "fun List<Long>.total(): Long"},
+    {"sym": "List.convertGrouped", "kind": "member", "tag": "method", "l0": 43, "l1": 51, "sig": "fun <Source, Target, Key> List<Source>.convertGrouped( keySelector: (Source) -> Key, transform: suspend (key: Key, value: Source) -> Target, onFailure: (Source, Throwable) -> Unit = { _, _ -> }, limit: Int = 100, ): Map<Key, List<Target>> …"}
+  ],
+  "imports": [],
+  "exports": []
+}

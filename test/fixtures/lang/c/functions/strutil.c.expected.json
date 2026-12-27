@@ -1,0 +1,22 @@
+{
+  "lang": "c",
+  "pkg": null,
+  "defs": [
+    { "sym": "str_length", "kind": "member", "tag": "function", "l0": 9, "l1": 20, "sig": "size_t str_length(const char *s, size_t limit)", "doc": "Length of a string," },
+    { "sym": "is_space", "kind": "member", "tag": "function", "l0": 24, "l1": 24, "sig": "static inline int is_space(int c)", "doc": "Whether c separates words." },
+    { "sym": "checksum", "kind": "member", "tag": "function", "l0": 27, "l1": 34, "sig": "int checksum(data, size) const char *data; int size", "doc": "Sum of all bytes, written before C89." },
+    { "sym": "die", "kind": "member", "tag": "function", "l0": 37, "l1": 44, "sig": "static void die(const char *fmt, ...)", "doc": "Print the message and exit." },
+    { "sym": "str_compare", "kind": "member", "tag": "function", "l0": 48, "l1": 53, "sig": "int str_compare(const char *a, const char *b)", "doc": "Compare two strings." },
+    { "sym": "str_abs", "kind": "member", "tag": "function", "l0": 55, "l1": 55, "sig": "int (str_abs)(int value)" },
+    { "sym": "handler", "kind": "member", "tag": "var", "l0": 57, "l1": 57, "sig": "static void (*handler)(int)" },
+    { "sym": "set_handler", "kind": "member", "tag": "function", "l0": 59, "l1": 64, "sig": "void (*set_handler(int code, void (*next)(int)))(int)" },
+    { "sym": "str_format_table", "kind": "member", "tag": "function", "l0": 66, "l1": 74, "sig": "char *str_format_table(char *out, size_t out_size, const char *const *column_names, const int *column_widths, size_t column_count, const char *const *cell_values, size_t row_count, const char *column_separator, const char *row_separator, i…" }
+  ],
+  "imports": [
+    { "line": 1, "spec": "stdarg.h", "names": [], "flags": ["star"], "form": "system" },
+    { "line": 2, "spec": "stddef.h", "names": [], "flags": ["star"], "form": "system" },
+    { "line": 3, "spec": "stdio.h", "names": [], "flags": ["star"], "form": "system" },
+    { "line": 4, "spec": "stdlib.h", "names": [], "flags": ["star"], "form": "system" }
+  ],
+  "exports": []
+}

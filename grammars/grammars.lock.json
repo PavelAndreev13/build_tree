@@ -1,0 +1,134 @@
+{
+  "runtime": {
+    "package": "web-tree-sitter",
+    "version": "0.27.3"
+  },
+  "grammars": {
+    "typescript": {
+      "package": "tree-sitter-typescript",
+      "version": "0.23.2",
+      "license": "MIT",
+      "file": "typescript.wasm",
+      "sha256": "778025db5a8be0e70f8ccc3671e486dfeddd048c25d9e8a70c26de2e1bf6f97d",
+      "licenseFile": "licenses/typescript.txt"
+    },
+    "tsx": {
+      "package": "tree-sitter-typescript",
+      "version": "0.23.2",
+      "license": "MIT",
+      "file": "tsx.wasm",
+      "sha256": "79e5da75ea62855a0cd67177685f0164eac87d5f630b3cbe1e0a099751ad30f8",
+      "licenseFile": "licenses/tsx.txt"
+    },
+    "javascript": {
+      "package": "tree-sitter-javascript",
+      "version": "0.25.0",
+      "license": "MIT",
+      "file": "javascript.wasm",
+      "sha256": "5fb488d0cabb4775a594bab85682de5ad6ce83c0d6ac997a9f82dd084d571240",
+      "licenseFile": "licenses/javascript.txt"
+    },
+    "python": {
+      "package": "tree-sitter-python",
+      "version": "0.25.0",
+      "license": "MIT",
+      "file": "python.wasm",
+      "sha256": "16108b50df4ee9a30168794252ab55e7c93bfc5765d7fa0aa3e335752c515f47",
+      "licenseFile": "licenses/python.txt"
+    },
+    "go": {
+      "package": "tree-sitter-go",
+      "version": "0.25.0",
+      "license": "MIT",
+      "file": "go.wasm",
+      "sha256": "9504573f352b20be7f2f1911754d710622aedc15afff16d5ed8fb5645681aee7",
+      "licenseFile": "licenses/go.txt"
+    },
+    "java": {
+      "package": "tree-sitter-java",
+      "version": "0.23.5",
+      "license": "MIT",
+      "file": "java.wasm",
+      "sha256": "4fdeac4ca6ca089f06c6f7e562abcac1733cd465728cc7031ebb73c2019122c4",
+      "licenseFile": "licenses/java.txt"
+    },
+    "kotlin": {
+      "package": "@tree-sitter-grammars/tree-sitter-kotlin",
+      "version": "1.1.0",
+      "license": "MIT",
+      "file": "kotlin.wasm",
+      "sha256": "7009d69453bc8735e438b2818a633efb21c88f99782769abba60dffedfab73f7",
+      "licenseFile": "licenses/kotlin.txt"
+    },
+    "rust": {
+      "package": "tree-sitter-rust",
+      "version": "0.24.0",
+      "license": "MIT",
+      "file": "rust.wasm",
+      "sha256": "f65f354215611fd94ad34134b3427eb3d58cbb745df7b6509ba722184db73d57",
+      "licenseFile": "licenses/rust.txt"
+    },
+    "c": {
+      "package": "tree-sitter-c",
+      "version": "0.24.1",
+      "license": "MIT",
+      "file": "c.wasm",
+      "sha256": "c852c2a85ebf2beb636aa3b0ef7f7e70458684d74f6741b20dcb296885bed9f9",
+      "licenseFile": "licenses/c.txt"
+    },
+    "cpp": {
+      "package": "tree-sitter-cpp",
+      "version": "0.23.4",
+      "license": "MIT",
+      "file": "cpp.wasm",
+      "sha256": "174eb0deb75b2ec7881bcacda9f995648d8e683956e5c2267e69ab6dc503fcbf",
+      "licenseFile": "licenses/cpp.txt"
+    },
+    "c_sharp": {
+      "package": "tree-sitter-c-sharp",
+      "version": "0.25.0",
+      "license": "MIT",
+      "file": "c_sharp.wasm",
+      "sha256": "4be20411b807f72245e339ffafb8cfb9ffcc1e870221ed83f15bd1402c93b2b5",
+      "licenseFile": "licenses/c_sharp.txt"
+    },
+    "ruby": {
+      "package": "tree-sitter-ruby",
+      "version": "0.23.1",
+      "license": "MIT",
+      "file": "ruby.wasm",
+      "sha256": "09a96427d7c72f0613ed470cd9812223fc4a91d6a9c025c0235cc6bd59ff96f4",
+      "licenseFile": "licenses/ruby.txt"
+    },
+    "php": {
+      "package": "tree-sitter-php",
+      "version": "0.24.2",
+      "license": "MIT",
+      "file": "php.wasm",
+      "sha256": "d4df6a6ff08c87c3ec4f9cbb785fe09998a0cb570e03f57d7b19b3acfb146aa7",
+      "licenseFile": "licenses/php.txt"
+    },
+    "swift": {
+      "package": "@lumis-sh/wasm-swift",
+      "version": "0.26.7",
+      "license": "MIT",
+      "file": "swift.wasm",
+      "sha256": "7bf785bca0faf5156fd2c8309126f2fe139c65ee6c32de7683f6b5e45c56b7d9",
+      "licenseFile": "licenses/swift.txt",
+      "upstream": {
+        "project": "https://github.com/alex-pinkus/tree-sitter-swift",
+        "license": "MIT",
+        "licenseFile": "licenses/swift-upstream.txt",
+        "licenseSha256": "3533cec129bb4bba015c0d61d86dd7c3b7e82110e4d2ff7837a01eff5bad5ccc"
+      }
+    },
+    "objc": {
+      "package": "tree-sitter-objc",
+      "version": "3.0.2",
+      "license": "MIT",
+      "file": "objc.wasm",
+      "sha256": "155bf61fc94941fa9d07c86cd46895f14dfb2549fb7f646faeb83765af05c970",
+      "licenseFile": "licenses/objc.txt"
+    }
+  }
+}

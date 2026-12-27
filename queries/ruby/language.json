@@ -1,0 +1,43 @@
+{
+  "id": "ruby",
+  "name": "Ruby",
+  "extensions": [
+    ".rb"
+  ],
+  "grammar": "ruby.wasm",
+  "comments": [
+    "comment"
+  ],
+  "nameStrip": [
+    "^:(?!:)"
+  ],
+  "overloads": false,
+  "ownerPath": "nested",
+  "docComments": "before",
+  "docIgnore": [
+    "#!",
+    "#--",
+    "#++",
+    "#:",
+    ":nodoc:",
+    ":startdoc:",
+    ":stopdoc:",
+    "-*-",
+    "frozen_string_literal:",
+    "encoding:",
+    "coding:",
+    "warn_indent:",
+    "shareable_constant_value:",
+    "typed:",
+    "rubocop:",
+    "standard:",
+    "steep:",
+    "@rbs",
+    "TODO",
+    "FIXME",
+    "XXX",
+    "HACK"
+  ],
+  "resolver": "ruby",
+  "scope": "global"
+}

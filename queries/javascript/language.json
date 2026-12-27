@@ -1,0 +1,61 @@
+{
+  "id": "javascript",
+  "name": "JavaScript",
+  "extensions": [
+    ".js",
+    ".mjs",
+    ".cjs",
+    ".jsx"
+  ],
+  "entry": [
+    "index.*"
+  ],
+  "grammar": "javascript.wasm",
+  "comments": [
+    "comment"
+  ],
+  "attributes": [
+    "decorator"
+  ],
+  "sigSkip": [
+    "decorator"
+  ],
+  "overloads": false,
+  "docComments": "before",
+  "docIgnore": [
+    "#!",
+    "#region",
+    "#endregion",
+    "/// <",
+    "eslint",
+    "jslint",
+    "jshint",
+    "tslint:",
+    "@ts-",
+    "@vite-ignore",
+    "@jsx",
+    "prettier-ignore",
+    "biome-ignore",
+    "deno-lint-ignore",
+    "deno-fmt-ignore",
+    "istanbul ignore",
+    "c8 ignore",
+    "v8 ignore",
+    "webpack",
+    "TODO",
+    "FIXME",
+    "XXX",
+    "HACK"
+  ],
+  "docStrip": [
+    "^@(?:fileoverview|file|overview|description|desc|summary|classdesc)\\s+",
+    "^@module(?:\\s+\\S+)?$",
+    "\\{@\\w+\\s+(?:[^\\s|}]+(?:\\s*\\|\\s*|\\s+))?([^}]*[^\\s}])\\s*\\}"
+  ],
+  "preamble": [
+    "hash_bang_line"
+  ],
+  "resolver": "ecmascript",
+  "scope": "file",
+  "exportsOnly": true
+}

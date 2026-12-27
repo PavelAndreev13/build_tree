@@ -1,0 +1,16 @@
+{
+  "lang": "php",
+  "pkg": null,
+  "defs": [
+    { "sym": "price", "kind": "member", "tag": "function", "l0": 15, "l1": 18, "sig": "function price(int $cents): string", "doc": "Formats an amount in cents." },
+    { "sym": "row", "kind": "member", "tag": "function", "l0": 21, "l1": 26, "sig": "function row(Order $order): void" },
+    { "sym": "OrdersPage", "kind": "type", "tag": "class", "l0": 36, "l1": 36, "sig": "final class OrdersPage extends Page", "bases": ["Page"] },
+    { "sym": "OrdersPage.TITLE", "kind": "member", "tag": "const", "l0": 36, "l1": 36, "sig": "const TITLE" }
+  ],
+  "imports": [
+    { "line": 4, "spec": "App\\View\\Page", "names": ["Page"], "flags": [] },
+    { "line": 6, "spec": "layout.php", "names": [], "flags": ["star"], "form": "include" },
+    { "line": 32, "spec": "footer.php", "names": [], "flags": ["star"], "form": "include" }
+  ],
+  "exports": []
+}

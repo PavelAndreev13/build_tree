@@ -1,0 +1,47 @@
+{
+  "id": "java",
+  "name": "Java",
+  "extensions": [
+    ".java"
+  ],
+  "entry": [
+    "package-info.java"
+  ],
+  "grammar": "java.wasm",
+  "comments": [
+    "line_comment",
+    "block_comment"
+  ],
+  "sigSkip": [
+    "annotation",
+    "marker_annotation"
+  ],
+  "overloads": true,
+  "pairBodiless": false,
+  "docComments": "before",
+  "docIgnore": [
+    "region",
+    "endregion",
+    "<editor-fold",
+    "</editor-fold",
+    "noinspection",
+    "@formatter:",
+    "CHECKSTYLE",
+    "spotless:",
+    "NOPMD",
+    "NOSONAR",
+    "TODO",
+    "FIXME",
+    "XXX",
+    "HACK"
+  ],
+  "docStrip": [
+    "\\{@(?:code|literal)\\s+([^}]*)\\}",
+    "\\{@(?:link|linkplain|value)\\s+(?:[^\\s({}]+(?:\\([^)}]*\\))?\\s+)?#?([^}]*[^\\s}])\\s*\\}",
+    "\\{@inheritDoc\\}",
+    "</?(?:a|b|i|em|strong|code|tt|u|sub|sup|var|kbd|samp|small|span|cite|q)\\b[^>]*>"
+  ],
+  "resolver": "jvm",
+  "scope": "package",
+  "ecosystem": "gradle"
+}

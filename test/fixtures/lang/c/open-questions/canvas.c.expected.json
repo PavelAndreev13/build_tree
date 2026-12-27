@@ -1,0 +1,29 @@
+{
+  "lang": "c",
+  "pkg": null,
+  "defs": [
+    { "sym": "shape", "kind": "type", "tag": "struct", "l0": 4, "l1": 7, "sig": "struct shape", "doc": "A figure on the canvas.", "parts": [[7, 7]] },
+    { "sym": "shape.height", "kind": "member", "tag": "field", "l0": 5, "l1": 5, "sig": "height" },
+    { "sym": "shape.width", "kind": "member", "tag": "field", "l0": 5, "l1": 5, "sig": "width" },
+    { "sym": "shape.filled", "kind": "member", "tag": "field", "l0": 6, "l1": 6, "sig": "filled : 1" },
+    { "sym": "shape.visible", "kind": "member", "tag": "field", "l0": 6, "l1": 6, "sig": "visible : 1" },
+    { "sym": "canvas", "kind": "type", "tag": "struct", "l0": 12, "l1": 15, "sig": "struct canvas", "doc": "The drawing surface.", "parts": [[10, 10]] },
+    { "sym": "canvas.shapes", "kind": "member", "tag": "field", "l0": 13, "l1": 13, "sig": "shape *shapes" },
+    { "sym": "canvas.count", "kind": "member", "tag": "field", "l0": 14, "l1": 14, "sig": "int count" },
+    { "sym": "brush+03b5", "kind": "type", "tag": "struct", "l0": 18, "l1": 18, "sig": "struct brush", "doc": "Opaque, declared twice." },
+    { "sym": "brush+af04", "kind": "type", "tag": "alias", "l0": 19, "l1": 19, "sig": "typedef struct brush brush" },
+    { "sym": "canvas_count", "kind": "member", "tag": "macro", "l0": 22, "l1": 22, "sig": "#define canvas_count(c)", "parts": [[21, 21]] },
+    { "sym": "redraws+5891", "kind": "member", "tag": "var", "l0": 24, "l1": 24, "sig": "extern int redraws" },
+    { "sym": "redraws+294e", "kind": "member", "tag": "var", "l0": 25, "l1": 25, "sig": "int redraws" },
+    { "sym": "area", "kind": "member", "tag": "function", "l0": 29, "l1": 33, "sig": "int area(width, height) int width, height", "parts": [[27, 27]] },
+    { "sym": "present", "kind": "member", "tag": "function", "l0": 35, "l1": 35, "sig": "void present(void)", "parts": [[38, 41], [43, 46]] },
+    { "sym": "blit+83b9", "kind": "member", "tag": "function", "l0": 49, "l1": 49, "sig": "int blit(const canvas *, int)" },
+    { "sym": "blit+6849", "kind": "member", "tag": "function", "l0": 52, "l1": 52, "sig": "int blit(const canvas *c, int device)" },
+    { "sym": "blit+22f7", "kind": "member", "tag": "function", "l0": 54, "l1": 54, "sig": "int blit(const canvas *c, int fd)" },
+    { "sym": "column", "kind": "member", "tag": "var", "l0": 58, "l1": 58, "sig": "column", "doc": "Position of the cursor." },
+    { "sym": "row", "kind": "member", "tag": "var", "l0": 58, "l1": 58, "sig": "row", "doc": "Position of the cursor." },
+    { "sym": "move", "kind": "member", "tag": "function", "l0": 60, "l1": 63, "sig": "int move(int dx , int dy )" }
+  ],
+  "imports": [],
+  "exports": []
+}

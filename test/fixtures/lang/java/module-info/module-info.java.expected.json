@@ -1,0 +1,15 @@
+{
+  "lang": "java",
+  "pkg": null,
+  "defs": [
+    {"sym":"com%2Eacme%2Eorders","kind":"type","tag":"module","l0":4,"l1":16,"sig":"open module com.acme.orders","doc":"Orders: public API and storage."}
+  ],
+  "imports": [
+    {"line":1,"spec":"com.acme.orders.spi.PriceSource","names":["PriceSource"],"flags":[]},
+    {"line":6,"spec":"java.sql","names":[],"flags":[],"form":"requires"},
+    {"line":7,"spec":"com.acme.money","names":[],"flags":["reexport"],"form":"requires"},
+    {"line":8,"spec":"lombok","names":[],"flags":[],"form":"requires"},
+    {"line":9,"spec":"org.jspecify","names":[],"flags":["reexport"],"form":"requires"}
+  ],
+  "exports": []
+}

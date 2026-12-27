@@ -1,0 +1,29 @@
+{
+  "lang": "go",
+  "pkg": "config",
+  "defs": [
+    {"sym":"Level","kind":"type","tag":"alias","l0":8,"l1":8,"sig":"type Level int","flags":[]},
+    {"sym":"Debug","kind":"member","tag":"const","l0":13,"l1":13,"sig":"Debug Level","doc":"Debug is the most verbose level.","flags":[]},
+    {"sym":"Info","kind":"member","tag":"const","l0":14,"l1":14,"sig":"Info","flags":[]},
+    {"sym":"Warn","kind":"member","tag":"const","l0":15,"l1":15,"sig":"Warn","flags":[]},
+    {"sym":"Error","kind":"member","tag":"const","l0":16,"l1":16,"sig":"Error","flags":[]},
+    {"sym":"DefaultPort","kind":"member","tag":"const","l0":20,"l1":20,"sig":"const DefaultPort","doc":"DefaultPort is used when PORT is unset.","flags":[]},
+    {"sym":"minWorkers","kind":"member","tag":"const","l0":22,"l1":22,"sig":"const minWorkers, maxWorkers int","flags":[]},
+    {"sym":"maxWorkers","kind":"member","tag":"const","l0":22,"l1":22,"sig":"const minWorkers, maxWorkers int","flags":[]},
+    {"sym":"ErrMissing","kind":"member","tag":"var","l0":24,"l1":24,"sig":"var ErrMissing","flags":[]},
+    {"sym":"host","kind":"member","tag":"var","l0":27,"l1":27,"sig":"host, port string","flags":[]},
+    {"sym":"port","kind":"member","tag":"var","l0":27,"l1":27,"sig":"host, port string","flags":[]},
+    {"sym":"timeouts","kind":"member","tag":"var","l0":30,"l1":33,"sig":"timeouts","doc":"timeouts per operation.","flags":[]},
+    {"sym":"current","kind":"member","tag":"var","l0":35,"l1":38,"sig":"current","flags":[]},
+    {"sym":"normalize","kind":"member","tag":"var","l0":41,"l1":48,"sig":"var normalize","flags":[]},
+    {"sym":"hits","kind":"member","tag":"var","l0":50,"l1":50,"sig":"var hits, misses","flags":[]},
+    {"sym":"misses","kind":"member","tag":"var","l0":50,"l1":50,"sig":"var hits, misses","flags":[]},
+    {"sym":"registry","kind":"member","tag":"var","l0":52,"l1":52,"sig":"var registry map[string]Level","flags":[]},
+    {"sym":"counters","kind":"member","tag":"function","l0":54,"l1":54,"sig":"func counters() (int, int)","flags":[]}
+  ],
+  "imports": [
+    {"line":4,"spec":"errors","names":[],"flags":[]},
+    {"line":5,"spec":"time","names":[],"flags":[]}
+  ],
+  "exports": []
+}

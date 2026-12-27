@@ -1,0 +1,19 @@
+{
+  "lang": "c",
+  "pkg": null,
+  "defs": [
+    { "sym": "CHECK_VERSION", "kind": "member", "tag": "macro", "l0": 5, "l1": 5, "sig": "#define CHECK_VERSION", "doc": "Version of this header." },
+    { "sym": "CHECK_NAME", "kind": "member", "tag": "macro", "l0": 6, "l1": 6, "sig": "#define CHECK_NAME" },
+    { "sym": "check_failed", "kind": "member", "tag": "function", "l0": 10, "l1": 10, "sig": "void check_failed(const char *file, int line, const char *text)", "doc": "Report a failed condition.", "flags": ["bodiless"] },
+    { "sym": "CHECK", "kind": "member", "tag": "macro", "l0": 15, "l1": 19, "sig": "#define CHECK(cond)", "doc": "Stop unless the condition holds." },
+    { "sym": "CHECK_EQ", "kind": "member", "tag": "macro", "l0": 21, "l1": 21, "sig": "#define CHECK_EQ(a, b)" },
+    { "sym": "CHECK_LOG", "kind": "member", "tag": "macro", "l0": 25, "l1": 27, "sig": "#define CHECK_LOG(fmt, ...)", "doc": "Print a message with the name of the library." },
+    { "sym": "CHECK_LONG_VALUE", "kind": "member", "tag": "macro", "l0": 29, "l1": 30, "sig": "#define CHECK_LONG_VALUE" },
+    { "sym": "CHECK_NOTE", "kind": "member", "tag": "macro", "l0": 33, "l1": 33, "sig": "# define CHECK_NOTE(text)" },
+    { "sym": "CHECK_STRICT_MODE", "kind": "member", "tag": "macro", "l0": 35, "l1": 35, "sig": "# define CHECK_STRICT_MODE" },
+    { "sym": "CHECK_DEPTH", "kind": "member", "tag": "macro", "l0": 40, "l1": 40, "sig": "#define CHECK_DEPTH" },
+    { "sym": "CHECK_EXPORT", "kind": "member", "tag": "macro", "l0": 43, "l1": 43, "sig": "#define CHECK_EXPORT(name)" }
+  ],
+  "imports": [],
+  "exports": []
+}

@@ -1,0 +1,47 @@
+{
+  "id": "kotlin",
+  "name": "Kotlin",
+  "extensions": [
+    ".kt",
+    ".kts"
+  ],
+  "grammar": "kotlin.wasm",
+  "comments": [
+    "line_comment",
+    "block_comment"
+  ],
+  "sigSkip": [
+    "annotation"
+  ],
+  "nameStrip": [
+    "`"
+  ],
+  "overloads": true,
+  "pairBodiless": false,
+  "ownerPath": "whole",
+  "docComments": "before",
+  "docIgnore": [
+    "#!",
+    "region",
+    "endregion",
+    "noinspection",
+    "@formatter:",
+    "ktlint-",
+    "detekt:",
+    "spotless:",
+    "language=",
+    "TODO",
+    "FIXME",
+    "XXX",
+    "HACK"
+  ],
+  "docStrip": [
+    "\\{@(?:code|literal)\\s+([^}]*)\\}",
+    "\\{@(?:link|linkplain|value)\\s+(?:[^\\s({}]+(?:\\([^)}]*\\))?\\s+)?#?([^}]*[^\\s}])\\s*\\}",
+    "\\{@inheritDoc\\}",
+    "</?(?:a|b|i|em|strong|code|tt|u|sub|sup|var|kbd|samp|small|span|cite|q)\\b[^>]*>"
+  ],
+  "resolver": "jvm",
+  "scope": "package",
+  "ecosystem": "gradle"
+}

@@ -1,0 +1,26 @@
+{
+  "lang": "swift",
+  "pkg": null,
+  "defs": [
+    { "sym": "%25%25", "kind": "member", "tag": "operator", "l0": 8, "l1": 8, "sig": "postfix operator %%" },
+    { "sym": "%2A%2A", "kind": "member", "tag": "operator", "l0": 11, "l1": 14, "sig": "func ** (base: Double, power: Int) -> Double", "doc": "Raises a number to a power.", "parts": [[6, 6]] },
+    { "sym": "√", "kind": "member", "tag": "operator", "l0": 16, "l1": 16, "sig": "prefix func √ (value: Double) -> Double", "parts": [[7, 7]] },
+    { "sym": "epsilon", "kind": "member", "tag": "const", "l0": 18, "l1": 18, "sig": "let epsilon: Double" },
+    { "sym": "evaluations", "kind": "member", "tag": "var", "l0": 19, "l1": 19, "sig": "private(set) var evaluations" },
+    { "sym": "precision", "kind": "member", "tag": "var", "l0": 20, "l1": 20, "sig": "var precision" },
+    { "sym": "tolerance", "kind": "member", "tag": "var", "l0": 22, "l1": 22, "sig": "var tolerance: Double" },
+    { "sym": "stringify", "kind": "member", "tag": "macro", "l0": 24, "l1": 25, "sig": "public macro stringify<T>(_ value: T) -> (T, String)" },
+    { "sym": "Vector", "kind": "type", "tag": "struct", "l0": 27, "l1": 49, "sig": "struct Vector: Equatable", "bases": ["Equatable:conforms"] },
+    { "sym": "Vector.x", "kind": "member", "tag": "property", "l0": 28, "l1": 28, "sig": "var x: Double" },
+    { "sym": "Vector.y", "kind": "member", "tag": "property", "l0": 29, "l1": 29, "sig": "var y: Double" },
+    { "sym": "Vector.%2B", "kind": "member", "tag": "operator", "l0": 31, "l1": 33, "sig": "static func + (lhs: Vector, rhs: Vector) -> Vector" },
+    { "sym": "Vector.%2A+c27e", "kind": "member", "tag": "operator", "l0": 35, "l1": 37, "sig": "static func * (lhs: Vector, rhs: Double) -> Vector" },
+    { "sym": "Vector.%2A+ea2e", "kind": "member", "tag": "operator", "l0": 39, "l1": 39, "sig": "static func * (lhs: Double, rhs: Vector) -> Vector" },
+    { "sym": "Vector.-", "kind": "member", "tag": "operator", "l0": 41, "l1": 41, "sig": "static prefix func - (value: Vector) -> Vector" },
+    { "sym": "Vector.dump", "kind": "member", "tag": "method", "l0": 45, "l1": 47, "sig": "func dump()", "doc": "Prints the vector." },
+    { "sym": "Lane", "kind": "type", "tag": "alias", "l0": 52, "l1": 52, "sig": "typealias Lane", "parts": [[56, 56]] },
+    { "sym": "laneCount", "kind": "member", "tag": "function", "l0": 54, "l1": 54, "sig": "func laneCount() -> Int", "parts": [[58, 60]] }
+  ],
+  "imports": [],
+  "exports": []
+}

@@ -1,0 +1,19 @@
+{
+  "lang": "php",
+  "pkg": null,
+  "defs": [
+    { "sym": "TIMEOUT", "kind": "member", "tag": "const", "l0": 8, "l1": 8, "sig": "const TIMEOUT", "doc": "Seconds before a call is given up." },
+    { "sym": "BACKOFF", "kind": "member", "tag": "const", "l0": 9, "l1": 9, "sig": "BACKOFF" },
+    { "sym": "RETRIES", "kind": "member", "tag": "const", "l0": 9, "l1": 9, "sig": "RETRIES" },
+    { "sym": "APP_ROOT", "kind": "member", "tag": "const", "l0": 12, "l1": 12, "sig": "define('APP_ROOT'", "doc": "Root of the installation." },
+    { "sym": "APP_DEBUG", "kind": "member", "tag": "const", "l0": 13, "l1": 13, "sig": "define('APP_DEBUG'" },
+    { "sym": "APP_ENV", "kind": "member", "tag": "const", "l0": 16, "l1": 16, "sig": "define('APP_ENV'" },
+    { "sym": "wrap", "kind": "member", "tag": "function", "l0": 25, "l1": 31, "sig": "function wrap(mixed $value): array", "doc": "Turns any value into a list." },
+    { "sym": "registry", "kind": "member", "tag": "function", "l0": 33, "l1": 33, "sig": "function &registry(): array" },
+    { "sym": "array_find", "kind": "member", "tag": "function", "l0": 41, "l1": 49, "sig": "function array_find(array $array, callable $callback): mixed", "doc": "Polyfill for PHP 8.4." },
+    { "sym": "build_url", "kind": "member", "tag": "function", "l0": 53, "l1": 66, "sig": "function build_url( string $scheme, string $host, ?int $port = null, string $path = '/', array $query = [], ?string $fragment = null, ?string $user = null, ?string $password = null, bool $trailingSlash = false, string|Stringable|null $sign…", "doc": "Builds a URL out of its parts." },
+    { "sym": "boot", "kind": "member", "tag": "function", "l0": 68, "l1": 74, "sig": "function boot(): void" }
+  ],
+  "imports": [],
+  "exports": []
+}

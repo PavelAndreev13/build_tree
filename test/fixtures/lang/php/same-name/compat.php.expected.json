@@ -1,0 +1,27 @@
+{
+  "lang": "php",
+  "pkg": "App\\Compat",
+  "defs": [
+    { "sym": "valid", "kind": "member", "tag": "function", "l0": 6, "l1": 6, "sig": "function valid(string $json): bool", "doc": "Tells whether the text is JSON.", "parts": [[9, 13]] },
+    { "sym": "length+244e", "kind": "member", "tag": "function", "l0": 18, "l1": 21, "sig": "function length(string $text, ?string $encoding = null): int", "doc": "Length in characters." },
+    { "sym": "length+118b", "kind": "member", "tag": "function", "l0": 23, "l1": 23, "sig": "function length(string $text): int" },
+    { "sym": "NULL_DEVICE", "kind": "member", "tag": "const", "l0": 27, "l1": 27, "sig": "define('NULL_DEVICE'", "parts": [[29, 29]] },
+    { "sym": "Lock", "kind": "type", "tag": "class", "l0": 34, "l1": 39, "sig": "final class Lock", "doc": "Lock between processes.", "bases": ["SemaphoreCalls", "FileCalls"], "parts": [[41, 50]] },
+    { "sym": "Lock.%24handle", "kind": "member", "tag": "field", "l0": 37, "l1": 37, "sig": "private $handle", "parts": [[44, 44]] },
+    { "sym": "Lock.acquire", "kind": "member", "tag": "method", "l0": 38, "l1": 38, "sig": "public function acquire(): bool", "parts": [[46, 49]] },
+    { "sym": "Lock.%24path", "kind": "member", "tag": "field", "l0": 45, "l1": 45, "sig": "private string $path" },
+    { "sym": "Clock+e90e", "kind": "type", "tag": "class", "l0": 54, "l1": 57, "sig": "class Clock implements \\Psr\\Clock\\ClockInterface", "bases": ["\\Psr\\Clock\\ClockInterface:conforms"] },
+    { "sym": "Clock+e90e.now", "kind": "member", "tag": "method", "l0": 56, "l1": 56, "sig": "public function now(): \\DateTimeImmutable" },
+    { "sym": "Clock+3cd7", "kind": "type", "tag": "class", "l0": 59, "l1": 62, "sig": "class Clock" },
+    { "sym": "Clock+3cd7.now", "kind": "member", "tag": "method", "l0": 61, "l1": 61, "sig": "public function now(): \\DateTimeImmutable" },
+    { "sym": "Level", "kind": "type", "tag": "class", "l0": 66, "l1": 74, "sig": "final class Level", "doc": "Level in the style of enums before PHP 8.1." },
+    { "sym": "Level.HIGH+26f9", "kind": "member", "tag": "const", "l0": 68, "l1": 68, "sig": "private const HIGH" },
+    { "sym": "Level.%24value", "kind": "member", "tag": "field", "l0": 69, "l1": 69, "sig": "private string $value" },
+    { "sym": "Level.HIGH+cc21", "kind": "member", "tag": "method", "l0": 71, "l1": 71, "sig": "public static function HIGH(): self" },
+    { "sym": "Level.value", "kind": "member", "tag": "method", "l0": 73, "l1": 73, "sig": "public function value(): string" },
+    { "sym": "Dump+1d54", "kind": "type", "tag": "class", "l0": 76, "l1": 76, "sig": "class Dump" },
+    { "sym": "Dump+813d", "kind": "member", "tag": "function", "l0": 78, "l1": 78, "sig": "function Dump(mixed $value): Dump" }
+  ],
+  "imports": [],
+  "exports": []
+}

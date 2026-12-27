@@ -1,0 +1,22 @@
+{
+  "lang": "ruby",
+  "pkg": null,
+  "defs": [
+    {"sym":"Cache","kind":"type","tag":"class","l0":1,"l1":46,"sig":"class Cache","doc":"Stores values for a limited time.","bases":["Enumerable:conforms"],"parts":[[63,69]]},
+    {"sym":"Cache.CLOCK","kind":"member","tag":"const","l0":3,"l1":3,"sig":"CLOCK","parts":[[9,9]]},
+    {"sym":"Cache.now","kind":"member","tag":"method","l0":5,"l1":7,"sig":"def now","doc":"Wall clock, the fallback.","parts":[[12,14]]},
+    {"sym":"Cache.ttl","kind":"member","tag":"property","l0":17,"l1":17,"sig":"attr_reader :ttl","parts":[[18,18]],"flags":["accessor"]},
+    {"sym":"Cache.size","kind":"member","tag":"method","l0":24,"l1":26,"sig":"def size","doc":"Number of live entries.","parts":[[21,21]]},
+    {"sym":"Cache.fetch+8ad2","kind":"member","tag":"method","l0":30,"l1":32,"sig":"def fetch(key, **options)"},
+    {"sym":"Cache.fetch+9caa","kind":"member","tag":"method","l0":34,"l1":36,"sig":"def fetch(key, options = {})"},
+    {"sym":"Cache.name","kind":"member","tag":"method","l0":39,"l1":41,"sig":"def name"},
+    {"sym":"Cache.name%3D","kind":"member","tag":"method","l0":43,"l1":45,"sig":"def name=(value)"},
+    {"sym":"Cache.each","kind":"member","tag":"method","l0":66,"l1":68,"sig":"def each(&block)"},
+    {"sym":"CacheRefinements","kind":"type","tag":"module","l0":48,"l1":60,"sig":"module CacheRefinements"},
+    {"sym":"CacheRefinements.Hash","kind":"ext","tag":"extension","l0":49,"l1":53,"sig":"refine Hash","parts":[[55,59]]},
+    {"sym":"CacheRefinements.Hash.expired%3F","kind":"member","tag":"method","l0":50,"l1":52,"sig":"def expired?"},
+    {"sym":"CacheRefinements.Hash.touch","kind":"member","tag":"method","l0":56,"l1":58,"sig":"def touch"}
+  ],
+  "imports": [],
+  "exports": []
+}

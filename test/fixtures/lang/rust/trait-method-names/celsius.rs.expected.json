@@ -1,0 +1,18 @@
+{
+  "lang": "rust",
+  "pkg": null,
+  "defs": [
+    { "sym": "Celsius", "kind": "type", "tag": "struct", "l0": 4, "l1": 5, "sig": "pub struct Celsius(f64)", "bases": ["fmt::Display:conforms", "fmt::Debug:conforms", "From:conforms", "Add:conforms", "Mul:conforms"], "parts": [[7, 12], [14, 18], [20, 24], [26, 30], [32, 38], [40, 46]] },
+    { "sym": "Celsius.fmt", "kind": "member", "tag": "method", "l0": 9, "l1": 11, "sig": "fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result", "doc": "Short form for people.", "parts": [[15, 17]] },
+    { "sym": "Celsius.from+265a", "kind": "member", "tag": "method", "l0": 21, "l1": 23, "sig": "fn from(degrees: f64) -> Self" },
+    { "sym": "Celsius.from+ea46", "kind": "member", "tag": "method", "l0": 27, "l1": 29, "sig": "fn from(degrees: i32) -> Self" },
+    { "sym": "Celsius.Output", "kind": "type", "tag": "alias", "l0": 33, "l1": 33, "sig": "type Output", "parts": [[41, 41]] },
+    { "sym": "Celsius.add", "kind": "member", "tag": "method", "l0": 35, "l1": 37, "sig": "fn add(self, other: Celsius) -> Celsius" },
+    { "sym": "Celsius.mul", "kind": "member", "tag": "method", "l0": 43, "l1": 45, "sig": "fn mul(self, factor: f64) -> Celsius" }
+  ],
+  "imports": [
+    { "line": 1, "spec": "std::fmt", "names": ["fmt"], "flags": [] },
+    { "line": 2, "spec": "std::ops::{Add, Mul}", "names": ["Add", "Mul"], "flags": [] }
+  ],
+  "exports": []
+}

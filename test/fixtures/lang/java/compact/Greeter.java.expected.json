@@ -1,0 +1,18 @@
+{
+  "lang": "java",
+  "pkg": null,
+  "defs": [
+    {"sym":"greeting","kind":"member","tag":"var","l0":5,"l1":5,"sig":"String greeting","doc":"Printed before every name."},
+    {"sym":"LIMIT","kind":"member","tag":"var","l0":7,"l1":7,"sig":"static final int LIMIT"},
+    {"sym":"Person","kind":"type","tag":"record","l0":9,"l1":9,"sig":"record Person(String name)"},
+    {"sym":"Person.name","kind":"member","tag":"property","l0":9,"l1":9,"sig":"String name"},
+    {"sym":"main","kind":"member","tag":"function","l0":12,"l1":19,"sig":"void main(String[] args) throws java.io.IOException","doc":"Prints a greeting for every name in a file."},
+    {"sym":"greet+8f51","kind":"member","tag":"function","l0":21,"l1":23,"sig":"String greet(Person person)"},
+    {"sym":"greet+9f75","kind":"member","tag":"function","l0":25,"l1":27,"sig":"String greet(String name)"}
+  ],
+  "imports": [
+    {"line":1,"spec":"java.nio.file.Files","names":["Files"],"flags":[]},
+    {"line":2,"spec":"java.nio.file.Path","names":["Path"],"flags":[]}
+  ],
+  "exports": []
+}

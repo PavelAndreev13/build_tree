@@ -1,0 +1,15 @@
+{
+  "lang": "python",
+  "pkg": null,
+  "defs": [
+    { "sym": "decode", "kind": "member", "tag": "function", "l0": 12, "l1": 14, "sig": "def decode(data)", "doc": "Decode a payload, passing None through.", "parts": [[4, 5], [8, 9]],"flags":[]},
+    { "sym": "Registry", "kind": "type", "tag": "class", "l0": 17, "l1": 39, "sig": "class Registry","flags":[]},
+    { "sym": "Registry.items", "kind": "member", "tag": "field", "l0": 18, "l1": 18, "sig": "items: dict","flags":[]},
+    { "sym": "Registry.get", "kind": "member", "tag": "method", "l0": 26, "l1": 27, "sig": "def get(self, key, default=None)", "parts": [[20, 21], [22, 24]],"flags":[]},
+    { "sym": "Registry.load", "kind": "member", "tag": "method", "l0": 37, "l1": 39, "sig": "def load(cls, path)", "parts": [[29, 31], [33, 35]],"flags":[]}
+  ],
+  "imports": [
+    { "line": 1, "spec": "typing", "names": ["overload"], "flags": [] }
+  ],
+  "exports": []
+}

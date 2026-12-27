@@ -1,0 +1,27 @@
+{
+  "lang": "c",
+  "pkg": null,
+  "defs": [
+    { "sym": "log_count", "kind": "member", "tag": "var", "l0": 5, "l1": 5, "sig": "int log_count", "parts": [[6, 6]] },
+    { "sym": "PATH_SEPARATOR", "kind": "member", "tag": "macro", "l0": 9, "l1": 9, "sig": "#define PATH_SEPARATOR", "parts": [[17, 17]] },
+    { "sym": "TRACE+4d44", "kind": "member", "tag": "macro", "l0": 10, "l1": 10, "sig": "#define TRACE(fmt)" },
+    { "sym": "lock", "kind": "type", "tag": "struct", "l0": 12, "l1": 15, "sig": "struct lock", "doc": "Mutual exclusion.", "parts": [[19, 23]] },
+    { "sym": "lock.handle+d738", "kind": "member", "tag": "field", "l0": 13, "l1": 13, "sig": "void *handle" },
+    { "sym": "lock.held", "kind": "member", "tag": "field", "l0": 14, "l1": 14, "sig": "int held", "parts": [[21, 21]] },
+    { "sym": "lock.handle+9d1f", "kind": "member", "tag": "field", "l0": 20, "l1": 20, "sig": "int handle" },
+    { "sym": "lock.owner", "kind": "member", "tag": "field", "l0": 22, "l1": 22, "sig": "int owner" },
+    { "sym": "TRACE+6d31", "kind": "member", "tag": "macro", "l0": 18, "l1": 18, "sig": "#define TRACE(fmt, ...)" },
+    { "sym": "now_ms", "kind": "member", "tag": "function", "l0": 28, "l1": 31, "sig": "long now_ms(void)", "parts": [[33, 36]] },
+    { "sym": "close_socket+2c70", "kind": "member", "tag": "function", "l0": 40, "l1": 43, "sig": "int close_socket(void *socket)" },
+    { "sym": "close_socket+2b6d", "kind": "member", "tag": "function", "l0": 46, "l1": 49, "sig": "int close_socket(int fd)", "doc": "POSIX sockets are plain descriptors." },
+    { "sym": "timer+e8eb", "kind": "type", "tag": "struct", "l0": 52, "l1": 54, "sig": "struct timer" },
+    { "sym": "timer+e8eb.due", "kind": "member", "tag": "field", "l0": 53, "l1": 53, "sig": "long due" },
+    { "sym": "timer+bb01", "kind": "member", "tag": "function", "l0": 57, "l1": 60, "sig": "void timer(struct timer *t)", "doc": "Start the timer: the tag and the function have different name spaces." },
+    { "sym": "clamp", "kind": "member", "tag": "function", "l0": 62, "l1": 65, "sig": "static int clamp(int v, int lo, int hi)", "doc": "Keep v between lo and hi.", "parts": [[2, 2]] },
+    { "sym": "open_log", "kind": "member", "tag": "function", "l0": 67, "l1": 70, "sig": "static int open_log(const char *path)", "parts": [[3, 3]] },
+    { "sym": "log_limit", "kind": "member", "tag": "var", "l0": 72, "l1": 72, "sig": "int log_limit", "parts": [[4, 4]] },
+    { "sym": "reset", "kind": "member", "tag": "function", "l0": 73, "l1": 73, "sig": "int reset(void)", "parts": [[74, 74]] }
+  ],
+  "imports": [],
+  "exports": []
+}

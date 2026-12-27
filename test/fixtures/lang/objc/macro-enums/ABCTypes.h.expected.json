@@ -1,0 +1,31 @@
+{
+  "lang": "objc",
+  "pkg": null,
+  "defs": [
+    { "sym": "ABCState", "kind": "type", "tag": "enum", "l0": 13, "l1": 18, "sig": "typedef NS_ENUM(NSInteger, ABCState)", "doc": "State of a session." },
+    { "sym": "ABCState.ABCStateIdle", "kind": "member", "tag": "case", "l0": 15, "l1": 15, "sig": "ABCStateIdle", "doc": "Nothing has started yet." },
+    { "sym": "ABCState.ABCStateRunning", "kind": "member", "tag": "case", "l0": 16, "l1": 16, "sig": "ABCStateRunning" },
+    { "sym": "ABCState.ABCStateFailed", "kind": "member", "tag": "case", "l0": 17, "l1": 17, "sig": "ABCStateFailed" },
+    { "sym": "ABCUploadOptions", "kind": "type", "tag": "enum", "l0": 20, "l1": 24, "sig": "typedef NS_OPTIONS(NSUInteger, ABCUploadOptions)" },
+    { "sym": "ABCUploadOptions.ABCUploadOptionNone", "kind": "member", "tag": "case", "l0": 21, "l1": 21, "sig": "ABCUploadOptionNone" },
+    { "sym": "ABCUploadOptions.ABCUploadOptionCompress", "kind": "member", "tag": "case", "l0": 22, "l1": 22, "sig": "ABCUploadOptionCompress" },
+    { "sym": "ABCUploadOptions.ABCUploadOptionRetry", "kind": "member", "tag": "case", "l0": 23, "l1": 23, "sig": "ABCUploadOptionRetry" },
+    { "sym": "ABCDirection", "kind": "type", "tag": "enum", "l0": 26, "l1": 26, "sig": "typedef NS_CLOSED_ENUM(uint8_t, ABCDirection)" },
+    { "sym": "ABCDirection.ABCDirectionIn", "kind": "member", "tag": "case", "l0": 26, "l1": 26, "sig": "ABCDirectionIn" },
+    { "sym": "ABCDirection.ABCDirectionOut", "kind": "member", "tag": "case", "l0": 26, "l1": 26, "sig": "ABCDirectionOut" },
+    { "sym": "ABCErrorDomain", "kind": "member", "tag": "const", "l0": 28, "l1": 28, "sig": "FOUNDATION_EXPORT NSErrorDomain const ABCErrorDomain" },
+    { "sym": "ABCErrorCode", "kind": "type", "tag": "enum", "l0": 31, "l1": 34, "sig": "typedef NS_ERROR_ENUM(ABCErrorDomain, ABCErrorCode)", "doc": "Codes of ABCErrorDomain." },
+    { "sym": "ABCErrorCode.ABCErrorCodeUnknown", "kind": "member", "tag": "case", "l0": 32, "l1": 32, "sig": "ABCErrorCodeUnknown" },
+    { "sym": "ABCErrorCode.ABCErrorCodeTimeout", "kind": "member", "tag": "case", "l0": 33, "l1": 33, "sig": "ABCErrorCodeTimeout" },
+    { "sym": "ABCMode", "kind": "type", "tag": "enum", "l0": 36, "l1": 39, "sig": "typedef enum : NSUInteger" },
+    { "sym": "ABCMode.ABCModeFast", "kind": "member", "tag": "case", "l0": 37, "l1": 37, "sig": "ABCModeFast" },
+    { "sym": "ABCMode.ABCModeSlow", "kind": "member", "tag": "case", "l0": 38, "l1": 38, "sig": "ABCModeSlow" },
+    { "sym": "ABCKey", "kind": "type", "tag": "alias", "l0": 42, "l1": 42, "sig": "typedef NSString *ABCKey", "doc": "Name of a setting." },
+    { "sym": "ABCKeyUser", "kind": "member", "tag": "const", "l0": 43, "l1": 43, "sig": "FOUNDATION_EXPORT ABCKey const ABCKeyUser" },
+    { "sym": "ABCStateName", "kind": "member", "tag": "function", "l0": 45, "l1": 45, "sig": "NSString *ABCStateName(ABCState state)" }
+  ],
+  "imports": [
+    { "line": 4, "spec": "Foundation/Foundation.h", "names": [], "flags": ["star"], "form": "system" }
+  ],
+  "exports": []
+}

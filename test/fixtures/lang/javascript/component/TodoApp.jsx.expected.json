@@ -1,0 +1,22 @@
+{
+  "lang": "javascript",
+  "pkg": null,
+  "defs": [
+    { "sym": "TodoRow", "kind": "member", "tag": "function", "l0": 5, "l1": 7, "sig": "const TodoRow = ({ todo, onToggle })", "doc": "Row of the todo list.","flags":[]},
+    { "sym": "TodoStore", "kind": "type", "tag": "class", "l0": 10, "l1": 29, "sig": "export class TodoStore", "doc": "Store shared by the list and its toolbar.", "flags": ["exported"] },
+    { "sym": "TodoStore.items", "kind": "member", "tag": "field", "l0": 12, "l1": 12, "sig": "items","flags":[]},
+    { "sym": "TodoStore.add", "kind": "member", "tag": "method", "l0": 14, "l1": 18, "sig": "add(title)","flags":[]},
+    { "sym": "TodoStore.open", "kind": "member", "tag": "property", "l0": 21, "l1": 24, "sig": "get open()", "doc": "Items that are still open.", "flags": ["accessor"] },
+    { "sym": "TodoStore.toggle", "kind": "member", "tag": "method", "l0": 26, "l1": 28, "sig": "toggle(id)","flags":[]},
+    { "sym": "useTodos", "kind": "member", "tag": "function", "l0": 31, "l1": 35, "sig": "export function useTodos(store)", "flags": ["exported"] },
+    { "sym": "default", "kind": "type", "tag": "class", "l0": 37, "l1": 54, "sig": "export default class extends React.Component", "bases": ["React.Component"], "flags": ["exported"] },
+    { "sym": "default.state", "kind": "member", "tag": "field", "l0": 38, "l1": 38, "sig": "state","flags":[]},
+    { "sym": "default.handleSelect", "kind": "member", "tag": "method", "l0": 40, "l1": 42, "sig": "handleSelect(filter)","flags":[]},
+    { "sym": "default.render", "kind": "member", "tag": "method", "l0": 44, "l1": 53, "sig": "render()","flags":[]}
+  ],
+  "imports": [
+    { "line": 1, "spec": "react", "names": ["default as React", "useState", "useEffect as useMountEffect"], "flags": [] },
+    { "line": 2, "spec": "mobx", "names": ["observable", "computed", "action"], "flags": [] }
+  ],
+  "exports": []
+}

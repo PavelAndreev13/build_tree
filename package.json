@@ -20,6 +20,7 @@
     "type": "git",
     "url": "git+https://github.com/PavelAndreev13/build_tree.git"
   },
+  "license": "MIT",
   "author": "Pavel Andreev",
   "type": "module",
   "engines": {

@@ -1,36 +1,36 @@
 # build_tree
 
-*`cd` and `ls` for code architecture: one address for every module, folder, file, type and member. The documentation is in Russian.*
+**English** | [Русский](README.ru.md)
 
-`build_tree` читает проект и строит граф его кода. Узлы графа — модули, папки, файлы, типы и их члены. Стрелки — связи между ними: кто кого импортирует, кто от кого наследует, кто от кого зависит по манифесту. У каждого узла один адрес. У каждой стрелки записано, из какой строки кода она известна и насколько ей можно верить.
+`build_tree` reads a project and builds a graph of its code. The nodes of the graph are modules, folders, files, types and their members. The edges are the links between them: what imports what, what inherits from what, and what depends on what according to a manifest. Every node has one address. Every edge records the line of code it comes from and how far you can trust it.
 
-По такому графу можно ходить как по папкам: открывать по одному уровню и не читать ради этого весь код. Для этого делаются команды в терминале, [сервер для AI-агентов](#подключение-к-ai-агенту-mcp) и [карта в браузере](#карта).
+You can move through a graph like this the way you move through folders: open one level at a time, without reading all the code. Terminal commands and [a server for AI agents](#connecting-to-an-ai-agent-mcp) are being built for this; [a map in the browser](#map) is planned.
 
-![Карта: слева дерево проекта, справа доска с папками и стрелками между ними, внизу описание открытой папки](docs/images/map-folder.webp)
+![The map: the project tree on the left, a board with folders and arrows between them on the right, the description of the open folder at the bottom](docs/images/en/map-folder.webp)
 
-*Так будет выглядеть карта. Это снимок-прототип на настоящем индексе этого проекта; команды `map` ещё нет.*
+*This is how the map will look. The picture is a prototype snapshot made from the real index of this project; there is no `map` command yet.*
 
-Инструмент ничего не отправляет в сеть и не выполняет код проекта. Пишет он только в папку `.build_tree/` внутри проекта.
+The tool sends nothing over the network and does not run the project's code. It writes only to the `.build_tree/` folder inside the project.
 
-## Что работает сегодня
+## What works today
 
-| возможность | состояние |
+| feature | status |
 |---|---|
-| Дерево папок и файлов для любого проекта | работает |
-| Объявления, базовые типы и импорты: TypeScript, TSX, JavaScript, Python, Go | работает |
-| Поиск цели импорта для этих языков | работает, есть [ограничения](#ограничения) |
-| Модули и зависимости из манифестов npm и pnpm, Python, Go, Cargo, Gradle, SwiftPM | работает |
-| Описания файлов, папок и модулей словами автора кода | работает |
-| Обновление индекса: разбираются только изменившиеся файлы | работает |
-| Команды `find`, `open`, `edges` и сервер MCP | в работе, следующие на очереди |
-| Java, Kotlin, Rust, C, C++, C#, Ruby, PHP, Swift, Objective-C | видны файлы; объявления и импорты в работе |
-| Живая карта в браузере | в планах |
+| Tree of folders and files for any project | works |
+| Declarations, base types and imports: TypeScript, TSX, JavaScript, Python, Go | works |
+| Resolving the import target for these languages | works, with [limitations](#limitations) |
+| Modules and dependencies from the manifests of npm and pnpm, Python, Go, Cargo, Gradle and SwiftPM | works |
+| Descriptions of files, folders and modules, in the code author's own words | works |
+| Index update: only the changed files are processed | works |
+| The `find`, `open` and `edges` commands and the MCP server | in progress, next in line |
+| Java, Kotlin, Rust, C, C++, C#, Ruby, PHP, Swift, Objective-C | the files are visible; declarations and imports are in progress |
+| Live map in the browser | planned |
 
-Порядок работ описан в [дорожной карте](docs/ROADMAP.md).
+The order of the work is described in the [roadmap](docs/ROADMAP.md) (in Russian).
 
-## Установка
+## Installation
 
-Нужны git и Node.js 24 или новее. Проверено на macOS с Node 24.13 и 26.13.
+You need Git and Node.js 24 or newer. Tested on macOS with Node.js 24.13 and 26.13.
 
 ```bash
 git clone https://github.com/PavelAndreev13/build_tree.git ~/build_tree
@@ -40,38 +40,38 @@ npm run grammars
 npm run grammars -- --check
 ```
 
-- `npm ci` ставит зависимости, около 470 МБ. Почти всё это — исходники грамматик и средства разработки. Установочные скрипты пакетов отключены в `.npmrc`.
-- `npm run grammars` копирует 15 грамматик из `node_modules` в `grammars/`. Сеть не нужна.
-- Последняя команда сверяет копии с `grammars/grammars.lock.json`. Если всё на месте, она печатает `grammars ok: 15`.
+- `npm ci` installs the dependencies, about 470 MB. Almost all of that is grammar sources and development tools. Package install scripts are turned off in `.npmrc`.
+- `npm run grammars` copies 15 grammars from `node_modules` to `grammars/`. It does not need network access.
+- The last command checks the copies against `grammars/grammars.lock.json`. If everything is in place, it prints `grammars ok: 15`.
 
-Собирать ничего не нужно: Node выполняет TypeScript сам.
+There is nothing to build: Node.js runs TypeScript directly.
 
-Для работы почти все эти пакеты больше не нужны. Чтобы освободить место, уберите их:
+Almost all of the installed packages are no longer needed to run the tool. To free up the space, remove them:
 
 ```bash
 npm prune --omit=dev
 ```
 
-Останется около 5 МБ в `node_modules` и 30 МБ в `grammars/`. Для `npm test` и `npm run grammars` пакеты понадобятся снова, их вернёт `npm ci`.
+About 5 MB is left in `node_modules` and 30 MB in `grammars/`. `npm test` and `npm run grammars` need the packages again; `npm ci` brings them back.
 
-Обновить инструмент: `git pull`, `npm ci`, `npm run grammars`. Удалить: папку `~/build_tree` и папки `.build_tree/` в своих проектах.
+To update the tool, run `git pull`, `npm ci` and `npm run grammars`. To remove it, delete the `~/build_tree` folder and the `.build_tree/` folders in your projects.
 
-## Первый запуск
+## First run
 
-Чтобы не писать полный путь, задайте псевдоним. Ниже все команды записаны через него.
+To avoid typing the full path, define an alias. All the commands below use it.
 
 ```bash
 alias build_tree='node ~/build_tree/src/cli/main.ts'
 ```
 
-Перейдите в корень своего проекта и постройте индекс:
+Go to the root of your project and build the index:
 
 ```bash
 cd ~/my-project
 build_tree index
 ```
 
-Вот отчёт для учебного проекта `demo`: восемь файлов, TypeScript и Python.
+Here is the report for the sample project `demo`: eight files, TypeScript and Python.
 
 ```text
 Indexed …/demo
@@ -86,24 +86,24 @@ Errors:   0 files with parse errors
 Time:     320 ms (discover 84, read and extract 228, link 5, write 3)
 ```
 
-| строка | что значит |
+| line | what it means |
 |---|---|
-| `Files` | сколько файлов в индексе и откуда взят список: из git или обходом папки |
-| `parsed` | файлы, внутри которых прочитаны объявления и импорты, по языкам |
-| `tree only` | файлы, от которых в графе только имя и число строк |
-| `extracted`, `reused`, `removed` | разобраны сейчас; не изменились и взяты из прошлого индекса; пропали с прошлого раза |
-| `skipped` | двоичные и больше 1 МиБ; если таких нет, нет и строки |
-| `Nodes`, `Edges` | узлы и стрелки по видам |
-| `Imports` | сколько импортов ведёт внутрь проекта, сколько во внешние пакеты, у скольких цель не нашлась |
-| `Errors` | файлы с ошибками разбора и файлы, которые не удалось прочитать. Индекс всё равно построен |
+| `Files` | how many files are in the index and where the list comes from: from Git or from walking the folder |
+| `parsed` | files whose declarations and imports are read, by language |
+| `tree only` | files for which the graph holds only the name and the line count |
+| `extracted`, `reused`, `removed` | files processed in this run; unchanged files taken from the previous index; files gone since the previous run |
+| `skipped` | binary files and files larger than 1 MiB; the line is omitted when there are none |
+| `Nodes`, `Edges` | nodes and edges by kind |
+| `Imports` | how many imports lead into the project, how many lead to external packages, and how many have a target that is not found |
+| `Errors` | files with parse errors and files that could not be read. The index is built anyway |
 
-Индекс берёт ту папку, из которой запущен. Запуск из подпапки построит отдельный индекс только для неё.
+The index is built for the folder you run the command from. A run from a subfolder builds a separate index for that subfolder only.
 
-Индексировать можно сразу после клонирования: сборка проекта и его зависимости не нужны. Чтобы удалить индекс, удалите папку `.build_tree/`; в `git status` её не видно.
+You can index a project right after cloning it: you do not need to build it or install its dependencies. To delete the index, delete the `.build_tree/` folder; `git status` does not show this folder.
 
-### Посмотреть стрелки
+### See the edges
 
-Пока команд навигации нет, граф можно вывести целиком и отобрать нужное:
+Until the navigation commands exist, you can print the whole graph and pick out what you need:
 
 ```bash
 build_tree debug dump | node -e '
@@ -112,188 +112,188 @@ for (const e of edges) console.log(e.src, "->", e.dst ?? `? ${e.detail}`, e.kind
 ' | grep -- '-> src/core/session.ts::Session '
 ```
 
-Ответ на вопрос «кто пользуется классом `Session`»:
+The output answers the question "what uses the `Session` class?":
 
 ```text
 src/api/server.ts -> src/core/session.ts::Session imports resolved src/api/server.ts:2
 src/core/index.ts -> src/core/session.ts::Session imports resolved src/core/index.ts:1
 ```
 
-В каждой строке: откуда, куда, вид стрелки, происхождение, место в коде. В `server.ts` написано `import { Session } from '../core'`, но стрелка ведёт не к папке, а к самому классу: реэкспорт прослежен до файла, где класс объявлен.
+Each line shows where the edge starts, where it ends, the kind of edge, the provenance and the place in the code. `server.ts` says `import { Session } from '../core'`, but the edge leads to the class itself, not to the folder: the re-export is traced to the file where the class is declared.
 
-## Команды
+## Commands
 
-| команда | что делает |
+| command | what it does |
 |---|---|
-| `build_tree index [папка] [--full] [--json]` | строит или обновляет индекс. `--full` читает все файлы заново, `--json` печатает отчёт в JSON |
-| `build_tree debug facts <файл>` | печатает в JSON, что извлечено из одного файла. Индекс не нужен |
-| `build_tree debug dump [папка]` | печатает весь граф в JSON |
-| `build_tree --help` | справка |
+| `build_tree index [folder] [--full] [--json]` | builds or updates the index. `--full` reads all the files again; `--json` prints the report as JSON |
+| `build_tree debug facts <file>` | prints as JSON what is extracted from one file. No index is needed |
+| `build_tree debug dump [folder]` | prints the whole graph as JSON |
+| `build_tree --help` | help |
 
-Коды выхода: `0` — успех, `1` — ошибка или неверные аргументы, `3` — индекс сейчас пишет другой процесс. Ошибка — одна строка в stderr:
+Exit codes: `0` means success, `1` means an error or invalid arguments, and `3` means that another process is writing the index right now. An error is printed as one line on stderr:
 
-| сообщение | что делать |
+| message | what to do |
 |---|---|
-| `not a directory: …` | передать существующую папку |
-| `no index in …` | сначала запустить `build_tree index` |
-| `another process is writing the index` | подождать конца другого запуска |
-| `no grammar for …` | выполнить `npm run grammars` в папке инструмента |
-| `cannot load the parser: …` | выполнить `npm ci` и `npm run grammars` в папке инструмента |
-| `the index was written by another version …`, `the index in … is damaged …` | запустить `build_tree index`: он построит индекс заново |
+| `not a directory: …` | pass an existing folder |
+| `no index in …` | run `build_tree index` first |
+| `another process is writing the index` | wait for the other run to end |
+| `no grammar for …` | run `npm run grammars` in the tool's folder |
+| `cannot load the parser: …` | run `npm ci` and `npm run grammars` in the tool's folder |
+| `the index was written by another version …`, `the index in … is damaged …` | run `build_tree index`: it builds the index again |
 
-## Подключение к AI-агенту (MCP)
+## Connecting to an AI agent (MCP)
 
-[MCP](https://modelcontextprotocol.io) — протокол, по которому AI-агент в редакторе или в терминале вызывает внешние инструменты.
+[MCP](https://modelcontextprotocol.io) is a protocol that an AI agent in an editor or in a terminal uses to call external tools.
 
-> **Состояние.** Команды `mcp` в этой версии ещё нет, она делается сейчас. Настройка ниже заработает вместе с ней; раздел обновится, когда сервер появится в репозитории.
+> **Status.** There is no `mcp` command in this version yet; it is being built now. The setup below will work once the command exists; this section will be updated when the server appears in the repository.
 
-**1. Установите инструмент** по разделу [«Установка»](#установка) и постройте индекс проекта: `build_tree index`.
+**1. Install the tool** as described under [Installation](#installation), then build the index of your project with `build_tree index`.
 
-**2. Добавьте сервер в настройки агента.** Большинство клиентов MCP читают такую запись:
+**2. Add the server to the agent's settings.** Most MCP clients read an entry like this:
 
 ```json
 {
   "mcpServers": {
     "build_tree": {
       "command": "node",
-      "args": ["/полный/путь/к/build_tree/src/cli/main.ts", "mcp", "/полный/путь/к/проекту"]
+      "args": ["/full/path/to/build_tree/src/cli/main.ts", "mcp", "/full/path/to/project"]
     }
   }
 }
 ```
 
-Файл настроек у каждого клиента свой: часто это `.mcp.json` в корне проекта или `mcp.json` в папке настроек редактора. Пути нужны полные: `~` клиент не раскрывает.
+Each client has its own settings file, often `.mcp.json` in the project root or `mcp.json` in the editor's settings folder. The paths must be full: the client does not expand `~`.
 
-**3. Перезапустите агента** и проверьте, что в списке инструментов появились три новых:
+**3. Restart the agent** and check that the list of tools has three new ones:
 
-| инструмент | на какой вопрос отвечает |
+| tool | what question it answers |
 |---|---|
-| `code_find` | где объявлено это имя |
-| `code_open` | что внутри папки, файла или типа и как эти части связаны |
-| `code_edges` | какие строки кода стоят за стрелкой |
+| `code_find` | where a name is declared |
+| `code_open` | what is inside a folder, file or type and how these parts are linked |
+| `code_edges` | which lines of code are behind an edge |
 
-Все три только читают код и отвечают текстом. Сервер работает на вашей машине, общается с агентом через стандартный ввод и вывод и в сеть не выходит.
+All three only read code and return text. The server runs on your machine, talks to the agent over standard input and output, and does not access the network.
 
-Пока сервера нет, агент с доступом к терминалу может вызывать `build_tree index` и `build_tree debug dump` сам, как в примере [выше](#посмотреть-стрелки).
+Until the server exists, an agent with access to a terminal can run `build_tree index` and `build_tree debug dump` directly, as in the example [above](#see-the-edges).
 
-## Адреса
+## Addresses
 
-| адрес | узел |
+| address | node |
 |---|---|
-| `.` | корень проекта |
-| `src/core` | папка |
-| `src/core/session.ts` | файл |
-| `src/core/session.ts::Session` | тип |
-| `src/core/session.ts::Session.save` | член типа |
-| `src/api/server.ts::start` | функция верхнего уровня |
-| `@demo`, `@zod` | модуль проекта, внешний пакет |
+| `.` | project root |
+| `src/core` | folder |
+| `src/core/session.ts` | file |
+| `src/core/session.ts::Session` | type |
+| `src/core/session.ts::Session.save` | member of a type |
+| `src/api/server.ts::start` | top-level function |
+| `@demo`, `@zod` | module of the project, external package |
 
-Адрес состоит из пути и имён. Номеров строк в нём нет, поэтому правка выше по файлу адрес не меняет. Один и тот же адрес годится для терминала, ссылки и JSON. Полные правила — в [docs/address-grammar.md](docs/address-grammar.md).
+An address is made up of a path and names. It has no line numbers, so an edit higher up in the file does not change the address. The same address works in a terminal, in a URL and in JSON. The full rules are in [docs/address-grammar.md](docs/address-grammar.md) (in Russian).
 
-## Узлы и стрелки
+## Nodes and edges
 
-Узлы: проект (`repo`), модуль (`module`), папка (`dir`), файл (`file`), тип (`type`), член типа или объявление верхнего уровня (`member`), члены, объявленные отдельно от своего типа (`ext`), внешний пакет (`external`).
+Nodes: project (`repo`), module (`module`), folder (`dir`), file (`file`), type (`type`), member of a type or top-level declaration (`member`), members declared outside their type (`ext`), external package (`external`).
 
-| стрелка | что значит |
+| edge | what it means |
 |---|---|
-| `imports` | файл импортирует объявление, файл, папку или пакет |
-| `inherits`, `conforms` | тип наследует базовый тип; тип реализует интерфейс |
-| `extends` | отдельно объявленные члены дополняют свой тип |
-| `uses` | объявление упоминает тип; сегодня только в Go и всегда как догадка |
-| `depends` | зависимость записана в манифесте |
+| `imports` | a file imports a declaration, a file, a folder or a package |
+| `inherits`, `conforms` | a type inherits from a base type; a type implements an interface |
+| `extends` | members declared outside their type extend that type |
+| `uses` | a declaration mentions a type; today only in Go and always as a guess |
+| `depends` | the dependency is written in a manifest |
 
-У каждой стрелки есть файл, строка и происхождение:
+Every edge has a file, a line and a provenance:
 
-| происхождение | что значит |
+| provenance | what it means |
 |---|---|
-| `syntax` | прочитано прямо в коде: внешний пакет или цель, которая не нашлась |
-| `resolved` | цель найдена по правилам языка |
-| `heuristic` | догадка: подходило несколько целей или правило неточное |
-| `manifest` | записано в манифесте |
+| `syntax` | read straight from the code: the target is an external package or is not found |
+| `resolved` | the target is found by the rules of the language |
+| `heuristic` | a guess: several targets fit or the rule is not exact |
+| `manifest` | written in a manifest |
 
-Ненайденная цель не теряется: у стрелки нет конца, но записано имя из кода.
+An edge whose target is not found is still kept: it has no target, but it records the name as written in the code.
 
-**Кадр** — это один уровень графа: части узла и стрелки между ними. Стрелки файлов складываются в стрелки папок, и видно, сколько связей за каждой. Кадры покажут команда `open`, сервер MCP и карта.
+A **frame** is one level of the graph: the parts of a node and the edges between them. File edges are combined into folder edges, and you can see how many links are behind each folder edge. The `open` command, the MCP server and the map will show frames.
 
-## Как обходится проект
+## How a project is walked
 
-1. **Список файлов.** В рабочей копии git его даёт сам git: отслеживаемые файлы и новые, которые не закрыты `.gitignore`. Без git инструмент обходит папку сам и понимает только простые правила корневого `.gitignore`.
-2. **Что пропускается всегда:** `.git`, `node_modules`, `Pods`, `DerivedData`, `.build`, `dist`, `.build_tree` и символические ссылки. В рабочей копии git — ещё вложенные репозитории и подмодули: их индексируют отдельно. Файл больше 1 МиБ получает узел, но не читается.
-3. **Язык** определяется по расширению; для `.h` — по содержимому.
-4. **Из файла** берутся объявления с номерами строк, сигнатурой и комментарием документации, базовые типы, импорты и экспорты. Объявления внутри тела функции узлами не становятся. Файл с синтаксической ошибкой читается настолько, насколько разобрался. Точные правила — в [docs/query-conventions.md](docs/query-conventions.md).
-5. **Модули** берутся из манифестов: `package.json`, `pnpm-workspace.yaml`, `pyproject.toml`, `setup.cfg`, `setup.py`, `go.mod`, `Cargo.toml`, `settings.gradle`, `Package.swift`. Манифест читается как текст и не выполняется. Если манифестов нет, модулями считаются папки верхнего уровня, в которых есть код.
-6. **Связи** строятся в конце, когда прочитаны все файлы.
+1. **The file list.** In a Git working tree, Git supplies the list: tracked files plus untracked files that `.gitignore` does not exclude. Without Git, the tool walks the folder itself; it understands only the root `.gitignore`, and only the simple rules in it.
+2. **What is always left out:** `.git`, `node_modules`, `Pods`, `DerivedData`, `.build`, `dist`, `.build_tree` and symbolic links. In a Git working tree, nested repositories and submodules are left out too: index them separately. A file larger than 1 MiB gets a node but is not read.
+3. **The language** is detected by the extension; for `.h`, by the content.
+4. **From a file** the tool takes declarations with their line numbers, signatures and doc comments, as well as base types, imports and exports. Declarations inside a function body do not become nodes. A file with a syntax error is still read: whatever can be parsed is kept. The exact rules are in [docs/query-conventions.md](docs/query-conventions.md) (in Russian).
+5. **Modules** are taken from manifests: `package.json`, `pnpm-workspace.yaml`, `pyproject.toml`, `setup.cfg`, `setup.py`, `go.mod`, `Cargo.toml`, `settings.gradle`, `Package.swift`. A manifest is read as text and is not run. If there are no manifests, the top-level folders that contain code count as modules.
+6. **Links** are built at the end, once all the files have been read.
 
-| язык | расширения | что читается |
+| language | extensions | what is read |
 |---|---|---|
-| TypeScript, TSX | `.ts` `.mts` `.cts`, `.tsx` | объявления, импорты, цели импорта |
-| JavaScript | `.js` `.mjs` `.cjs` `.jsx` | то же, вместе с `require` и `module.exports` |
-| Python | `.py` `.pyi` | объявления, импорты, цели импорта |
-| Go | `.go` | то же и упоминания типов |
-| Java, Kotlin, Rust, C, C++, C#, Ruby, PHP, Swift, Objective-C | обычные для языка | пока только имя файла и число строк |
+| TypeScript, TSX | `.ts` `.mts` `.cts`, `.tsx` | declarations, imports, import targets |
+| JavaScript | `.js` `.mjs` `.cjs` `.jsx` | the same, along with `require` and `module.exports` |
+| Python | `.py` `.pyi` | declarations, imports, import targets |
+| Go | `.go` | the same, plus mentions of types |
+| Java, Kotlin, Rust, C, C++, C#, Ruby, PHP, Swift, Objective-C | the usual extensions for each language | for now only the file name and the line count |
 
-## Как замечаются изменения
+## How changes are detected
 
-Индекс меняется только тогда, когда вы запускаете `build_tree index`. Фонового процесса нет.
+The index changes only when you run `build_tree index`. There is no background process.
 
-- Файл, у которого не изменились размер и время, не читается. Если изменились, решает хеш содержимого.
-- Стрелки пересчитываются для всего проекта при каждом запуске. Поэтому новый файл сразу становится целью импорта, который его ждал.
-- Переименование — это удаление старого узла и добавление нового: адрес строится из пути.
-- Результат равен полной пересборке. Правка, которая не изменила ни размер, ни время файла, не видна: поможет `build_tree index --full`.
-- Пишет индекс один процесс. Прерванный запуск оставляет прежний индекс целым.
+- A file whose size and time have not changed is not read. If either has changed, the hash of the content decides whether the file is processed again.
+- Edges are recomputed for the whole project on every run. So a new file at once becomes the target of an import that was waiting for it.
+- A rename removes the old node and adds a new one, because the address is built from the path.
+- The result is the same as after a full rebuild. But an edit that changed neither the size nor the time of a file is not detected; in that case, run `build_tree index --full`.
+- Only one process writes the index at a time. An interrupted run leaves the previous index intact.
 
-В `demo` добавлен файл `src/api/routes.ts`, которого не хватало `server.ts`. Разобран один файл, и цель нашлась:
+The file `src/api/routes.ts`, which an import in `server.ts` was waiting for, has been added to `demo`. On the next run, one file is processed and the target is found:
 
 ```text
           1 extracted, 8 reused, 0 removed
 Imports:  6 in the project, 2 external, 0 not found
 ```
 
-Сколько это занимает: hono, 561 файл — первый запуск около 1,1 с, повторный без изменений 0,09 с; httpx, 125 файлов — 0,3 и 0,05 с. Измерено 27 декабря 2026 года на одной машине, без запуска самого Node.
+How long it takes on two open-source projects: for hono (561 files), the first run takes about 1.1 s and a repeat run with no changes takes 0.09 s; for httpx (125 files), 0.3 and 0.05 s. Measured on December 27, 2026, on one machine, not counting the startup time of Node.js.
 
-## Карта
+## Map
 
-Команды `map` ещё нет. Картинка в начале страницы и две ниже сняты с прототипа, по которому карта будет строиться.
+There is no `map` command yet. The picture at the top of the page and the two below are taken from the prototype that the map will be modeled on.
 
-- **Слева дерево** проекта, **справа доска** с содержимым открытой папки. Стрелка значит «использует», число на ней — сколько таких связей.
-- **Клик** по карточке открывает её, клик по стрелке показывает строки кода.
-- **Внизу описание**: слова автора кода, чем узел пользуется и кому нужен.
-- **Оформление и язык** берутся из системы, их можно сменить.
+- **On the left is the tree** of the project, **on the right the board** with the contents of the open folder. An arrow means that one card uses the other; the number on it is how many such links there are.
+- **Clicking** a card opens it; clicking an arrow shows the lines of code behind it.
+- **At the bottom is the description**: the code author's own words, what the node uses and what uses it.
+- **Appearance and language** follow the system settings; you can change both.
 
-![Макет: по дереву к папке cart идёт зелёный свет, на её карточке метка «идёт работа»](docs/images/map-live.webp)
+![Mock-up: a green light runs along the tree to the cart folder, and its card has the label "changing"](docs/images/en/map-live.webp)
 
-*Макет на выдуманном проекте. Пока в папке меняются файлы, к ней по дереву бежит зелёный свет. Кто именно их меняет — агент, редактор или git, — карта не знает.*
+*A mock-up with a made-up project. While files in a folder are changing, a green light runs along the tree to that folder. The map does not know what is changing them: an agent, an editor or Git.*
 
-![Тёмное оформление: объявления файла indexer.ts и их члены](docs/images/map-file-dark.webp)
+![Dark appearance: the declarations in the file indexer.ts and their members](docs/images/en/map-file-dark.webp)
 
-*Тёмное оформление, открыт файл.*
+*Dark appearance, with a file open.*
 
-## Шкала экономии токенов
+## The token savings scale
 
-В описании проекта, папки и файла карта покажет шкалу: на сколько процентов кадр короче того, что пришлось бы прочитать другим способом. Числа ниже посчитал прототип 27 декабря 2026 года на коде этого проекта, 431 файл:
+In the description of a project, a folder or a file, the map will show a scale: the percentage by which the frame is shorter than what you would otherwise have to read. The prototype computed the numbers below on December 27, 2026, from the code of this project (431 files):
 
-| что открыто | кадр | короче поиска по коду | короче чтения файлов целиком |
+| what is open | frame | shorter than code search | shorter than reading the files in full |
 |---|---|---|---|
-| весь проект | ≈ 112 токенов | на 99,3 % | на 99,9 % |
-| папка `src/core` | ≈ 257 токенов | на 95 % | на 99,7 % |
-| файл `src/core/indexer.ts` | ≈ 1,2 тыс. токенов | на 5 % | на 79 % |
-| файл `src/core/address.ts` | ≈ 456 токенов | длиннее на 17 % | на 85 % |
+| the whole project | ≈ 112 tokens | by 99.3% | by 99.9% |
+| the folder `src/core` | ≈ 257 tokens | by 95% | by 99.7% |
+| the file `src/core/indexer.ts` | ≈ 1.2k tokens | by 5% | by 79% |
+| the file `src/core/address.ts` | ≈ 456 tokens | longer by 17% | by 85% |
 
-Поиск по коду — это строки, которые дал бы поиск импортов и объявлений: для папки список файлов и их импорты, для файла его объявления и импорты. Токены оценены как число символов, делённое на три.
+Here, "code search" means the lines that a search for imports and declarations would return: for a folder, the list of files and their imports; for a file, its declarations and imports. Tokens are estimated as the number of characters divided by three.
 
-Это сравнение размеров текста, а не расхода агента. Для папки выигрыш большой: сотни строк с импортами складываются в несколько стрелок. Для одного файла его почти нет, а иногда кадр длиннее. В пробном замере на 14 вопросах, для которых хватает одного шага, агент с такими кадрами не потратил меньше токенов, чем с обычным поиском. Обзорные вопросы в несколько шагов ещё не измерены.
+This compares text sizes, not what an agent spends. Against code search, the gain for a folder is large: hundreds of import lines are combined into a few edges. For a single file there is almost no gain, and sometimes the frame is longer. In a trial measurement with 14 questions that each take one step, an agent given such frames did not spend fewer tokens than with ordinary search. Overview questions that take several steps have not been measured yet.
 
-## Ограничения
+## Limitations
 
-- **Среда.** Linux и Windows не проверены.
-- **Псевдонимы путей** из `tsconfig.json` (`paths`, `baseUrl`) не читаются: такой импорт остаётся ненайденным.
-- **Python.** Файл `.pyi` целью импорта не становится. Импорт подмодуля, которого в проекте нет, ведёт к самому пакету. Поиск цели для Python сейчас переписывается.
-- **Модули.** Вложенный `package.json`, которого нет в `workspaces`, модулем не становится. Не читаются `requirements.txt` и необязательные зависимости из `pyproject.toml`.
-- **Файлы.** Текст в UTF-16 считается двоичным. Имена пропущенных файлов есть только в `--json`.
-- **Xcode.** Таргеты из `.xcodeproj` не читаются; если нет других манифестов, модулями будут папки.
-- **Вызовы функций** в граф не входят.
+- **Environment.** Linux and Windows are not tested.
+- **Path aliases** from `tsconfig.json` (`paths`, `baseUrl`) are not read, so an import that uses one is reported as not found.
+- **Python.** A `.pyi` file does not become an import target. An import of a submodule that is not in the project leads to the package itself. The import resolver for Python is being rewritten now.
+- **Modules.** A nested `package.json` that is not in `workspaces` does not become a module. `requirements.txt` and the optional dependencies from `pyproject.toml` are not read.
+- **Files.** Text in UTF-16 counts as binary. The names of skipped files appear only in the `--json` report.
+- **Xcode.** Xcode targets from `.xcodeproj` are not read; if there are no other manifests, folders become modules.
+- **Function calls** are not part of the graph.
 
-## Разработка
+## Development
 
 ```bash
 npm ci
@@ -302,24 +302,24 @@ npm test
 npm run typecheck
 ```
 
-`npm run grammars` нужен один раз: без грамматик тесты не пройдут.
+`npm run grammars` is needed once: without the grammars the tests do not pass.
 
 ```text
-src/cli/         команды
-src/core/        ядро: список файлов, извлечение, связи, хранилище
-queries/<id>/    язык: language.json и запросы .scm
-grammars/        грамматики .wasm, их лицензии и контрольные суммы
-scripts/         копирование и проверка грамматик
-test/            тесты; эталоны языков в test/fixtures/lang/<id>/
-docs/            дорожная карта, правила, грамматика адреса
+src/cli/         commands
+src/core/        core: file list, extraction, links, store
+queries/<id>/    language: language.json and .scm queries
+grammars/        .wasm grammars, their licenses and checksums
+scripts/         copying and checking the grammars
+test/            tests; reference fixtures of the languages in test/fixtures/lang/<id>/
+docs/            roadmap, rules, address grammar
 ```
 
-Язык — это данные, а не код: папка `queries/<id>/` с настройками и запросами и эталоны в `test/fixtures/lang/<id>/`. Код нужен только для поиска цели импорта, он лежит в `src/core/link/resolvers/`. Правила для запросов и эталонов — в [docs/query-conventions.md](docs/query-conventions.md).
+A language is defined by data, not code: a `queries/<id>/` folder with settings and queries, plus reference fixtures in `test/fixtures/lang/<id>/`. Code is needed only for resolving the import target; it is in `src/core/link/resolvers/`. The rules for queries and reference fixtures are in [docs/query-conventions.md](docs/query-conventions.md) (in Russian).
 
-## Документы и лицензия
+## Documentation and license
 
-- [Дорожная карта](docs/ROADMAP.md)
-- [Грамматика адреса](docs/address-grammar.md)
-- [Что извлекается из кода](docs/query-conventions.md)
+- [Roadmap](docs/ROADMAP.md) (in Russian)
+- [Address grammar](docs/address-grammar.md) (in Russian)
+- [What is extracted from the code](docs/query-conventions.md) (in Russian)
 
-Лицензия — [MIT](LICENSE): код можно использовать, менять и распространять, в том числе в закрытых и платных продуктах. Условие одно: сохранить текст лицензии и строку об авторе. Грамматики — работа других авторов, их лицензии лежат в `grammars/licenses/`.
+The license is [MIT](LICENSE): you can use, change and distribute the code, including in closed-source and paid products. There is one condition: keep the license text and the copyright notice. The grammars are the work of other authors; their licenses are in `grammars/licenses/`.

@@ -26,7 +26,7 @@ The tool sends nothing over the network and does not run the project's code. It 
 | Java, Kotlin, Rust, C, C++, C#, Ruby, PHP, Swift, Objective-C | the files are visible; declarations and imports are in progress |
 | Live map in the browser | planned |
 
-The order of the work is described in the [roadmap](docs/ROADMAP.md) (in Russian).
+The order of the work is described in the [roadmap](docs/ROADMAP.md).
 
 ## Installation
 
@@ -188,7 +188,7 @@ Until the server exists, an agent with access to a terminal can run `build_tree 
 | `src/api/server.ts::start` | top-level function |
 | `@demo`, `@zod` | module of the project, external package |
 
-An address is made up of a path and names. It has no line numbers, so an edit higher up in the file does not change the address. The same address works in a terminal, in a URL and in JSON. The full rules are in [docs/address-grammar.md](docs/address-grammar.md) (in Russian).
+An address is made up of a path and names. It has no line numbers, so an edit higher up in the file does not change the address. The same address works in a terminal, in a URL and in JSON. The full rules are in [docs/address-grammar.md](docs/address-grammar.md).
 
 ## Nodes and edges
 
@@ -220,7 +220,7 @@ A **frame** is one level of the graph: the parts of a node and the edges between
 1. **The file list.** In a Git working tree, Git supplies the list: tracked files plus untracked files that `.gitignore` does not exclude. Without Git, the tool walks the folder itself; it understands only the root `.gitignore`, and only the simple rules in it.
 2. **What is always left out:** `.git`, `node_modules`, `Pods`, `DerivedData`, `.build`, `dist`, `.build_tree` and symbolic links. In a Git working tree, nested repositories and submodules are left out too: index them separately. A file larger than 1 MiB gets a node but is not read.
 3. **The language** is detected by the extension; for `.h`, by the content.
-4. **From a file** the tool takes declarations with their line numbers, signatures and doc comments, as well as base types, imports and exports. Declarations inside a function body do not become nodes. A file with a syntax error is still read: whatever can be parsed is kept. The exact rules are in [docs/query-conventions.md](docs/query-conventions.md) (in Russian).
+4. **From a file** the tool takes declarations with their line numbers, signatures and doc comments, as well as base types, imports and exports. Declarations inside a function body do not become nodes. A file with a syntax error is still read: whatever can be parsed is kept. The exact rules are in [docs/query-conventions.md](docs/query-conventions.md).
 5. **Modules** are taken from manifests: `package.json`, `pnpm-workspace.yaml`, `pyproject.toml`, `setup.cfg`, `setup.py`, `go.mod`, `Cargo.toml`, `settings.gradle`, `Package.swift`. A manifest is read as text and is not run. If there are no manifests, the top-level folders that contain code count as modules.
 6. **Links** are built at the end, once all the files have been read.
 
@@ -314,12 +314,12 @@ test/            tests; reference fixtures of the languages in test/fixtures/lan
 docs/            roadmap, rules, address grammar
 ```
 
-A language is defined by data, not code: a `queries/<id>/` folder with settings and queries, plus reference fixtures in `test/fixtures/lang/<id>/`. Code is needed only for resolving the import target; it is in `src/core/link/resolvers/`. The rules for queries and reference fixtures are in [docs/query-conventions.md](docs/query-conventions.md) (in Russian).
+A language is defined by data, not code: a `queries/<id>/` folder with settings and queries, plus reference fixtures in `test/fixtures/lang/<id>/`. Code is needed only for resolving the import target; it is in `src/core/link/resolvers/`. The rules for queries and reference fixtures are in [docs/query-conventions.md](docs/query-conventions.md).
 
 ## Documentation and license
 
-- [Roadmap](docs/ROADMAP.md) (in Russian)
-- [Address grammar](docs/address-grammar.md) (in Russian)
-- [What is extracted from the code](docs/query-conventions.md) (in Russian)
+- [Roadmap](docs/ROADMAP.md)
+- [Address grammar](docs/address-grammar.md)
+- [What is extracted from the code](docs/query-conventions.md)
 
 The license is [MIT](LICENSE): you can use, change and distribute the code, including in closed-source and paid products. There is one condition: keep the license text and the copyright notice. The grammars are the work of other authors; their licenses are in `grammars/licenses/`.

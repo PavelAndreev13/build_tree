@@ -1,17 +1,17 @@
-# Грамматики
+# Grammars
 
-Инструмент разбирает исходный текст по грамматикам tree-sitter. Здесь лежат эти грамматики, по одному файлу `.wasm` на язык, и тексты их лицензий в папке `licenses/`.
+The tool parses source text with tree-sitter grammars. The grammars are kept here, one `.wasm` file per language, and the texts of their licenses are in the `licenses/` folder.
 
-**Файлов `.wasm` в git нет.** Вместе они занимают около 31 МБ, и каждый берётся готовым из пакета npm. После клонирования выполните в корне проекта:
+**There are no `.wasm` files in Git.** Together they take up about 31 MB, and each one is taken ready-made from an npm package. After cloning, run in the project root:
 
 ```sh
 npm install
 npm run grammars
 ```
 
-Вторая команда копирует сюда грамматики и лицензии из `node_modules`; сеть ей не нужна. Из какого пакета взят каждый файл и какая у него контрольная сумма, записано в `grammars.lock.json`. Если установлены другие версии пакетов, команда ничего не копирует и называет различия. Проверить то, что уже лежит в папке, можно командой `npm run grammars -- --check`.
+The second command copies the grammars and the licenses here from `node_modules`; it needs no network access. `grammars.lock.json` records which package each file is taken from and what its checksum is. If other versions of the packages are installed, the command copies nothing and names the differences. What is already in the folder can be checked with the command `npm run grammars -- --check`.
 
-| Язык | Пакет и версия | Лицензия | Текст лицензии |
+| Language | Package and version | License | License text |
 | --- | --- | --- | --- |
 | TypeScript | tree-sitter-typescript 0.23.2 | MIT | [licenses/typescript.txt](licenses/typescript.txt) |
 | TSX | tree-sitter-typescript 0.23.2 | MIT | [licenses/tsx.txt](licenses/tsx.txt) |
@@ -29,6 +29,6 @@ npm run grammars
 | Swift | @lumis-sh/wasm-swift 0.26.7 | MIT | [licenses/swift.txt](licenses/swift.txt), [licenses/swift-upstream.txt](licenses/swift-upstream.txt) |
 | Objective-C | tree-sitter-objc 3.0.2 | MIT | [licenses/objc.txt](licenses/objc.txt) |
 
-**Почему у Swift два текста.** Пакет `@lumis-sh/wasm-swift` только упаковывает чужой парсер. Файл `swift.txt` — лицензия упаковки, `swift-upstream.txt` — лицензия самого парсера, проекта [alex-pinkus/tree-sitter-swift](https://github.com/alex-pinkus/tree-sitter-swift). В пакете второго текста нет, поэтому он хранится в git: `npm run grammars` проверяет, что файл на месте и не изменился, но сам его не записывает.
+**Why Swift has two texts.** The package `@lumis-sh/wasm-swift` only packages someone else's parser. The file `swift.txt` is the license of the packaging, and `swift-upstream.txt` is the license of the parser itself, the project [alex-pinkus/tree-sitter-swift](https://github.com/alex-pinkus/tree-sitter-swift). The package does not contain the second text, so this text is held in Git: `npm run grammars` checks that the file is in place and has not changed, but does not write it itself.
 
-**Грамматики на основе других.** Грамматики C++ и Objective-C расширяют грамматику C, а TypeScript и TSX — грамматику JavaScript. Лицензии основ — это те же `c.txt` и `javascript.txt`.
+**Grammars based on other grammars.** The grammars of C++ and Objective-C extend the grammar of C, and those of TypeScript and TSX extend the grammar of JavaScript. The licenses of the base grammars are the same `c.txt` and `javascript.txt`.

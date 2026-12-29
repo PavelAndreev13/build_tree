@@ -1,88 +1,88 @@
-# Грамматика адреса
+# Address grammar
 
-У каждого узла — папки, файла, типа, члена, модуля — один адрес. Он одинаково пишется в терминале, во фрагменте URL и в JSON, поэтому его можно скопировать из любого места в любое без кавычек и экранирования.
+Every node (a folder, a file, a type, a member, a module) has one address. It is written the same way in a terminal, in a URL fragment and in JSON, so it can be copied from any place to any other without quotes or escaping.
 
-Код: `src/core/address.ts`. Тесты: `test/core/address.test.ts`.
+Code: `src/core/address.ts`. Tests: `test/core/address.test.ts`.
 
-## Формы
+## Forms
 
-| адрес | узел |
+| address | node |
 |---|---|
-| `.` | корень репозитория |
-| `src/auth` | папка: путь от корня через `/` |
-| `src/auth/session.ts` | файл |
-| `src/auth/session.ts::Session` | тип в файле |
-| `src/auth/session.ts::Session.refresh` | член типа |
-| `src/auth/session.ts::parse+a1b2` | одна из перегрузок `parse` |
-| `@core` | модуль репозитория или внешний пакет с именем `core` |
-| `@@hono/node-server` | модуль с именем `@hono/node-server` |
-| `@core+cargo` | модуль или пакет, у которого в другой экосистеме есть тёзка |
-| `src/big/+rest` | карточка «остальное» в большой папке |
+| `.` | repository root |
+| `src/auth` | folder: the path from the root with `/` as the separator |
+| `src/auth/session.ts` | file |
+| `src/auth/session.ts::Session` | type in a file |
+| `src/auth/session.ts::Session.refresh` | member of a type |
+| `src/auth/session.ts::parse+a1b2` | one of the overloads of `parse` |
+| `@core` | module of the repository or external package with the name `core` |
+| `@@hono/node-server` | module with the name `@hono/node-server` |
+| `@core+cargo` | module or package that has a namesake in another ecosystem |
+| `src/big/+rest` | "rest" card in a large folder |
 
 ```
-адрес    = "." | модуль | путь | путь "::" символ | [ путь "/" ] "+rest"
-модуль   = "@" имя-модуля
-путь     = сегмент { "/" сегмент }
-символ   = имя [ "+" суффикс ] { "." имя [ "+" суффикс ] }
-суффикс  = четыре или больше шестнадцатеричных цифр в нижнем регистре
+address  = "." | module | path | path "::" symbol | [ path "/" ] "+rest"
+module   = "@" module-name
+path     = segment { "/" segment }
+symbol   = name [ "+" suffix ] { "." name [ "+" suffix ] }
+suffix   = four or more lowercase hexadecimal digits
 ```
 
-## Какие знаки пишутся как есть
+## Which characters are written as is
 
-**В пути и в имени модуля:** латинские буквы, цифры, `/ . _ + @ -` и текст не из ASCII (кириллица, иероглифы, эмодзи).
+**In a path and in a module name:** Latin letters, digits, `/ . _ + @ -` and non-ASCII text (Cyrillic, ideographs, emoji).
 
-**В имени символа:** латинские буквы, цифры, `_ @ -` и текст не из ASCII. Знаки `.`, `/` и `+` здесь кодируются, потому что в символьной части они служат разделителями.
+**In a symbol name:** Latin letters, digits, `_ @ -` and non-ASCII text. The characters `.`, `/` and `+` are encoded here, because in the symbol part they serve as separators.
 
-Всё остальное записывается как `%XX` — байты UTF-8, шестнадцатеричные цифры в верхнем регистре. При разборе принимаются цифры в любом регистре.
+Everything else is written as `%XX`: UTF-8 bytes, uppercase hexadecimal digits. During parsing, digits in either letter case are accepted.
 
-| что | как пишется | почему |
+| what | how it is written | why |
 |---|---|---|
-| пробел, `[ ] ( ) $ & # : %` и прочие знаки ASCII | `%20`, `%5B`, … | оболочка, URL или сам адрес придают им смысл |
-| `@` первым знаком пути | `%40` | адрес с `@` в начале — модуль |
-| `-` первым знаком пути | `%2D` | иначе команда примет адрес за флаг |
-| `+` первым знаком сегмента пути | `%2B` | такие сегменты заняты синтетическими узлами (`+rest`) |
-| неразрывный пробел, разделители строк, невидимые знаки направления и формата | `%C2%A0`, `%E2%80%8E`, … | два разных адреса не должны выглядеть одинаково |
-| `#` в имени приватного поля JavaScript | `%23` | в zsh с `EXTENDED_GLOB` решётка ломает команду |
+| space, `[ ] ( ) $ & # : %` and other ASCII characters | `%20`, `%5B`, … | the shell, a URL or the address itself gives them a meaning |
+| `@` as the first character of a path | `%40` | an address with `@` at the start is a module |
+| `-` as the first character of a path | `%2D` | otherwise the command takes the address for a flag |
+| `+` as the first character of a path segment | `%2B` | such segments are reserved for synthetic nodes (`+rest`) |
+| non-breaking space, line separators, invisible direction and format characters | `%C2%A0`, `%E2%80%8E`, … | two different addresses must not look the same |
+| `#` in the name of a JavaScript private field | `%23` | in zsh with `EXTENDED_GLOB` the hash sign breaks the command |
 
-Список кодируемых знаков не из ASCII задан явно, а не категорией Unicode: адрес не должен зависеть от версии Unicode в среде исполнения.
+The list of encoded non-ASCII characters is given explicitly, not by a Unicode category: an address must not depend on the Unicode version of the runtime.
 
-## Свойства
+## Properties
 
-- **Обратимость.** `decodePath(encodePath(p)) === p` для любого нормализованного пути.
-- **Однозначность.** `::` в адресе встречается не больше одного раза: двоеточие в путях и именах всегда закодировано.
-- **Нормальная форма пути.** Путь задаётся от корня, без начального и конечного `/`, без пустых сегментов, без `.` и `..`. Закодированный `/` (`%2F`) внутри сегмента — ошибка.
-- **Строгий разбор.** Знак, который должен быть закодирован, без кодирования не принимается: опечатка даёт ошибку, а не чужой узел. Лишнее кодирование (`%61` вместо `a`) принимается, поэтому сравнивать адреса как строки можно только в том виде, в каком их выдаёт инструмент.
-- **Родитель** вычисляется из самого адреса (`parentAddress`): член → тип → файл → папка → `.`. Модуль и карточка «остальное» лежат в своём контейнере.
+- **Reversibility.** `decodePath(encodePath(p)) === p` for any normalized path.
+- **Unambiguity.** `::` occurs in an address at most once: a colon in paths and names is always encoded.
+- **Normal form of a path.** A path is given from the root, without a leading or trailing `/`, without empty segments, without `.` and `..`. An encoded `/` (`%2F`) inside a segment is an error.
+- **Strict parsing.** A character that must be encoded is not accepted without encoding: a typo gives an error, not a different node. Extra encoding (`%61` instead of `a`) is accepted, so addresses can be compared as strings only in the form in which the tool outputs them.
+- **The parent** is computed from the address itself (`parentAddress`): member → type → file → folder → `.`. A module and a "rest" card are each in their own container.
 
-## Перегрузки
+## Overloads
 
-Суффикс получают только объявления, которые после слияния остались с одним именем у одного родителя. Суффикс — первые цифры SHA-256 от полной сигнатуры; порядковых номеров нет, поэтому адрес не меняется, когда в файл выше добавили ещё одну перегрузку. Правила слияния (геттер с сеттером, сигнатуры перегрузок с определением, блоки расширений) — в `docs/query-conventions.md`, раздел 1.2.
+Only declarations that still share one name under one parent after merging get a suffix. The suffix is the first digits of the SHA-256 of the full signature; there are no sequence numbers, so an address does not change when one more overload is added higher up in the file. The merging rules (a getter with a setter, overload signatures with the definition, extension blocks) are in `docs/query-conventions.md`, section 1.2.
 
-## Модули и пакеты
+## Modules and packages
 
-Имя модуля берётся из манифеста, имя внешнего пакета — из импорта или манифеста. Знак `/` в имени остаётся: `@github.com/go-chi/chi`, `@net/http`. Модуль проекта и внешний пакет по адресу не различаются, это видно по виду узла (`module` или `external`).
+The name of a module is taken from a manifest, and the name of an external package from an import or a manifest. The character `/` stays in the name: `@github.com/go-chi/chi`, `@net/http`. A module of the project and an external package are not distinguished by address; the difference is visible from the node kind (`module` or `external`).
 
-Два модуля не могут делить один адрес. Первый по порядку корневых папок получает имя без изменений, остальные — `имя+экосистема` (`npm`, `python`, `go`, `cargo`, `gradle`, `swiftpm`), а если занято и оно — `имя+экосистема+папка`.
+Two modules cannot share one address. The first in the order of the root folders gets the name unchanged, the others get `name+ecosystem` (`npm`, `python`, `go`, `cargo`, `gradle`, `swiftpm`), and if that is taken too, `name+ecosystem+folder`.
 
-## Когда адрес меняется
+## When an address changes
 
-| изменение | адрес |
+| change | address |
 |---|---|
-| правка тела, строки добавлены выше, файл отформатирован | прежний |
-| файл или папка переименованы либо перенесены | новый у всего, что внутри |
-| переименован тип | новый у типа и у его членов |
-| изменена сигнатура объявления с суффиксом | новый суффикс |
-| у единственного объявления появился тёзка | может появиться суффикс |
-| проект скопирован или открыт на другой машине | прежний: путь отсчитывается от корня проекта |
+| a body is edited, lines are added above, the file is formatted | the previous one |
+| a file or a folder is renamed or moved | a new one for everything inside |
+| a type is renamed | a new one for the type and for its members |
+| the signature of a declaration with a suffix is changed | a new suffix |
+| a sole declaration gets a namesake | a suffix may appear |
+| the project is copied or opened on another machine | the previous one: the path is counted from the project root |
 
-Переименование для индекса — это удаление старого узла и появление нового.
+For the index, a rename is the deletion of the old node and the appearance of a new one.
 
-## Где проверено
+## Where it has been tested
 
-Без кавычек в bash, sh и zsh, в том числе с `EXTENDED_GLOB` и `KSH_GLOB`: 220 адресов со скобками, `$`, пробелами, кириллицей, `C#` и операторами. PowerShell, cmd и fish не проверялись.
+Without quotes in bash, sh and zsh, including with `EXTENDED_GLOB` and `KSH_GLOB`: 220 addresses with brackets, `$`, spaces, Cyrillic, `C#` and operators. PowerShell, cmd and fish have not been tested.
 
-## Что адресом не является
+## What is not an address
 
-- `~` встречается только в выводе и означает «угадано».
-- Стрелка задаётся двумя адресами (`edges <откуда> <куда>`), а не записью `A->B`: оболочка приняла бы `>` за перенаправление.
-- Позиция в файле — номер строки в выводе, а не часть адреса.
+- `~` occurs only in the output and means "guessed".
+- An edge is given by two addresses (`edges <from> <to>`), not by the notation `A->B`: the shell would take `>` for a redirection.
+- A position in a file is a line number in the output, not a part of the address.

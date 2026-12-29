@@ -1,159 +1,159 @@
-# Что извлекается из файла и как это записать запросами
+# What is extracted from a file and how to express it in queries
 
-`build_tree` читает каждый исходный файл отдельно и записывает факты о нём: что в файле объявлено, что он импортирует, что говорит о себе. Этот документ определяет, какими должны быть факты и как запросы языка их добывают.
+`build_tree` reads every source file separately and records facts about it: what is declared in the file, what it imports, what it says about itself. This document defines what the facts must be and how the queries of a language obtain them.
 
-| часть | о чём | кому нужна |
+| part | about | for whom |
 |---|---|---|
-| 1. Спецификация фактов | что обязан дать один исходный файл | всем |
-| 2. Запросы и настройки языка | полный список захватов, директив и настроек; крюки; ошибки при загрузке | автору движка и автору запросов |
-| 3. Эталоны | как записать ожидаемые факты | автору эталонов |
-| 4. Инвентарь | какие конструкции TypeScript, JavaScript, Python и Go становятся узлами | авторам этих языков |
+| 1. Fact specification | what one source file must give | everyone |
+| 2. Queries and language settings | the full list of captures, directives and settings; hooks; errors at load time | the engine author and the query author |
+| 3. Reference fixtures | how to write the expected facts | the author of reference fixtures |
+| 4. Inventory | which constructs of TypeScript, JavaScript, Python and Go become nodes | the authors of these languages |
 
-Инвентари остальных языков появятся вместе с их запросами. Если инвентарь говорит другое, действует этот документ.
+The inventories of the other languages will appear together with their queries. If an inventory says otherwise, this document prevails.
 
-Типы данных описаны в `src/core/types.ts`: `FileFacts`, `DefFact`, `ImportFact`, `ExportFact`, `RefFact`. Извлечение видит только один файл. Связи между файлами строит компоновщик, и он берёт готовые факты, а исходников не читает. Поэтому здесь нет правил о том, куда ведёт импорт или базовый тип. Описания папок и модулей составляет тоже компоновщик; этот документ их не касается.
+The data types are described in `src/core/types.ts`: `FileFacts`, `DefFact`, `ImportFact`, `ExportFact`, `RefFact`. Extraction sees only one file. The links between files are built by the linker, and it takes the finished facts and does not read the source files. Therefore there are no rules here about where an import or a base type leads. The descriptions of folders and modules are composed by the linker too; this document does not deal with them.
 
-**Термины.** В каждом разделе они значат одно и то же:
+**Terms.** In every section they mean the same thing:
 
-| термин | значение |
+| term | meaning |
 |---|---|
-| объявление | место в исходнике, где файл вводит имя |
-| узел | одна запись в `defs`. Узел получается из одного объявления или из нескольких (1.2). Узел синтаксического дерева называется здесь «узел дерева» |
-| сущность | объявления, из которых получается один узел |
-| главное объявление | то объявление сущности, от которого узел берёт вид, метку, имя, строки и сигнатуру |
-| контейнер | узел, внутри которого лежит объявление, или сам файл |
-| положение | начало объявления в тексте. Из двух объявлений с одним началом раньше стоит более длинное; при одинаковом диапазоне — то, чьё имя записано раньше |
-| заголовок и тело | сигнатура берётся из заголовка и кончается перед телом. Тело — блок функции или типа, значение переменной и всё, что названо телом в 1.1 |
-| символ | кодовая точка Юникода. В символах считаются все ограничения длины |
+| declaration | a place in the source text where the file introduces a name |
+| node | one entry in `defs`. A node comes from one declaration or from several (1.2). A node of the syntax tree is named "tree node" here |
+| entity | the declarations from which one node comes |
+| primary declaration | the declaration of the entity from which the node takes its kind, tag, name, lines and signature |
+| container | the node inside which a declaration lies, or the file itself |
+| position | the start of a declaration in the text. Of two declarations with the same start, the longer one stands earlier; with the same range, the one whose name is written earlier |
+| header and body | the signature is taken from the header and ends before the body. The body is the block of a function or a type, the value of a variable and everything that is named as a body in 1.1 |
+| character | a Unicode code point. All length limits are counted in characters |
 
-## 1. Спецификация фактов
+## 1. Fact specification
 
-### 1.1. Объявления (`defs`)
+### 1.1. Declarations (`defs`)
 
-#### Вид и метка
+#### Kind and tag
 
-**Вид (`kind`):**
-- `type` — именованный тип или именованная область с членами: класс, структура, интерфейс, протокол, трейт, перечисление, объединение, запись, псевдоним типа, объект, а также пространство имён, которое само является областью видимости (`namespace` в TypeScript, `mod m { … }` в Rust, `module` в Ruby).
-- `ext` — блок, который добавляет члены типу, объявленному в другом месте: `extension`, `impl`, категория и `@implementation` в Objective-C. Сюда же относится контейнер, который движок создаёт для членов, называющих владельца сами (1.4).
-- `member` — функция, метод, конструктор, свойство, поле, константа, переменная, вариант перечисления, макрос.
+**Kind (`kind`):**
+- `type` is a named type or a named scope with members: a class, struct, interface, protocol, trait, enum, union, record, type alias, object and also a namespace that is itself a scope (`namespace` in TypeScript, `mod m { … }` in Rust, `module` in Ruby).
+- `ext` is a block that adds members to a type declared elsewhere: `extension`, `impl`, a category and `@implementation` in Objective-C. The container that the engine creates for members that name their owner themselves (1.4) belongs here too.
+- `member` is a function, method, constructor, property, field, constant, variable, enum case, macro.
 
-**Метка (`tag`)** уточняет вид. Группа, к которой относится метка, нужна в 1.2.
+**The tag (`tag`)** refines the kind. The group to which a tag belongs is needed in 1.2.
 
-| вид | группа | метки |
+| kind | group | tags |
 |---|---|---|
-| `type` | типы | `class struct interface protocol trait enum union record alias namespace module object annotation actor concept delegate` |
-| `ext` | типы | `extension impl category implementation methods` |
-| `member` | вызываемые | `function method constructor destructor operator subscript macro` |
-| `member` | значения | `property field const var case event` |
+| `type` | types | `class struct interface protocol trait enum union record alias namespace module object annotation actor concept delegate` |
+| `ext` | types | `extension impl category implementation methods` |
+| `member` | callables | `function method constructor destructor operator subscript macro` |
+| `member` | values | `property field const var case event` |
 
-Новую метку можно ввести, если ни одна не подходит. Она пишется строчными латинскими буквами. Новая метка вида `member` считается значением, пока её не внесут в список вызываемых в `src/core/extract/entities.ts`. Метку `methods` ставит только движок.
+A new tag may be introduced if none fits. It is written in lowercase Latin letters. A new tag of kind `member` counts as a value until it is added to the list of callables in `src/core/extract/entities.ts`. The tag `methods` is set only by the engine.
 
-#### Что не становится узлом
+#### What does not become a node
 
-1. **Локальное.** Всё, что объявлено в теле члена: вложенные функции, классы, переменные. Значение — тоже тело, поэтому содержимое лямбды, присвоенной свойству, локально.
-2. **Безымянное.** Функции и классы без имени, литералы объектов, блоки инициализации (`static { … }`, `init { … }`) и всё, что в них объявлено. Исключения — безымянное объявление по умолчанию (ниже, «Имя») и функция или класс, служащие значением имени (ниже, «Значение-функция и значение-класс»).
-3. **Содержимое блока со своей областью видимости**: `if`, `for`, `while`, `switch`, `try`, голого `{ … }`. Такая область есть у блоков TypeScript, JavaScript, Java, Kotlin, Swift и C#. Исключение — `var` в TypeScript и JavaScript: язык поднимает его из блока, и он принадлежит тому контейнеру, в котором стоит блок.
-4. **Параметры**, в том числе параметры обобщения. Исключение — параметр, который язык делает членом типа (ниже).
-5. **Объявления, разбирающие значение на части**: `const { a, b } = f()`, `let (a, b) = pair`, `auto [a, b] = f()`, `HOST, PORT = 'a', 1`.
-6. **Имена, которые вводит импорт**: `import fs from 'fs'`, `import numpy as np`, а в JavaScript и TypeScript и `const fs = require('fs')`. Если переменная получает не сам модуль, а его часть или результат вызова (`require('d').d`, `require('e')()`), она — обычное объявление.
-7. **Члены без имени в тексте**: вычисляемые имена (`[Symbol.iterator]() {}`), сигнатуры вызова и индексации TypeScript, `_` в Go, Rust и Swift, битовое поле `unsigned : 3;`.
-8. **Пространства имён, которые продолжаются в других файлах**: `namespace` в C++, C# и PHP, `declare module '…'` и `declare global` в TypeScript. Их содержимое лежит прямо в файле.
-9. **Предварительные объявления и настройки**: `class X;` и `template <…> class X;` в C++, `struct foo;` в C, C++ и Objective-C, `@class X;`, `@protocol P;`, `infix operator` и `precedencegroup` в Swift. Тип, названный внутри другого объявления (`struct node *next;`), узла тоже не даёт. Псевдоним непрозрачного типа `typedef struct foo foo;` — узел. `class A;` в C# — полное объявление и тоже узел.
-10. **Всё, что порождают макросы, декораторы, вызовы библиотек и присваивания чужим объектам**: `LIST_HEAD(head);`, `TEST(suite, name) { … }`, `has_many :orders`, `Foo.prototype.bar = function () { … }`. Объявлений с этими именами в тексте нет.
-11. **Имена, вложенные глубже 64 уровней.** Это защита от файлов, созданных машиной.
+1. **Anything local.** Everything declared in the body of a member: nested functions, classes, variables. A value is a body too; therefore the content of a lambda assigned to a property is local.
+2. **Anything unnamed.** Functions and classes without a name, object literals, initializer blocks (`static { … }`, `init { … }`) and everything declared in them. The exceptions are an unnamed default declaration (below, "Name") and a function or a class that serves as the value of a name (below, "Function values and class values").
+3. **The content of a block with its own scope**: `if`, `for`, `while`, `switch`, `try`, a bare `{ … }`. The blocks of TypeScript, JavaScript, Java, Kotlin, Swift and C# have such a scope. The exception is `var` in TypeScript and JavaScript: the language hoists it out of the block, and it belongs to the container in which the block stands.
+4. **Parameters**, including generic parameters. The exception is a parameter that the language makes a member of the type (below).
+5. **Declarations that destructure a value**: `const { a, b } = f()`, `let (a, b) = pair`, `auto [a, b] = f()`, `HOST, PORT = 'a', 1`.
+6. **Names that an import introduces**: `import fs from 'fs'`, `import numpy as np`, and in JavaScript and TypeScript also `const fs = require('fs')`. If a variable gets not the module itself but a part of it or the result of a call (`require('d').d`, `require('e')()`), it is an ordinary declaration.
+7. **Members without a name in the text**: computed names (`[Symbol.iterator]() {}`), call and index signatures of TypeScript, `_` in Go, Rust and Swift, the bit field `unsigned : 3;`.
+8. **Namespaces that continue in other files**: `namespace` in C++, C# and PHP, `declare module '…'` and `declare global` in TypeScript. Their content lies directly in the file.
+9. **Forward declarations and settings**: `class X;` and `template <…> class X;` in C++, `struct foo;` in C, C++ and Objective-C, `@class X;`, `@protocol P;`, `infix operator` and `precedencegroup` in Swift. A type named inside another declaration (`struct node *next;`) gives no node either. The alias of an opaque type `typedef struct foo foo;` is a node. `class A;` in C# is a full declaration and a node too.
+10. **Everything produced by macros, decorators, library calls and assignments to foreign objects**: `LIST_HEAD(head);`, `TEST(suite, name) { … }`, `has_many :orders`, `Foo.prototype.bar = function () { … }`. There are no declarations with these names in the text.
+11. **Names nested deeper than 64 levels.** This is protection against files created by a machine.
 
-**Блоки без своей области видимости прозрачны.** Их содержимое принадлежит тому контейнеру, в котором стоит блок: `if`, `for`, `while`, `try`, `with` в Python; `if`, `case`, `begin`, `do … end`, `class << self` в Ruby; любой блок верхнего уровня в PHP; `#if` и другие директивы препроцессора во всех языках; `extern "C" { … }` в C, C++, Objective-C и Rust.
+**Blocks without a scope of their own are transparent.** Their content belongs to the container in which the block stands: `if`, `for`, `while`, `try`, `with` in Python; `if`, `case`, `begin`, `do … end`, `class << self` in Ruby; any top-level block in PHP; `#if` and other preprocessor directives in all languages; `extern "C" { … }` in C, C++, Objective-C and Rust.
 
-**Члены безымянных типов.** У безымянных `struct`, `union` и `enum` в C, C++ и Objective-C содержимое получает контейнер объемлющего объявления: поле безымянного `union { … };` внутри структуры — поле этой структуры, константа безымянного `enum { … };` — член объемлющего типа или файла. Если безымянная структура служит типом поля или переменной (`struct { int x; } pos;`, так же в Go), узел один — `pos`, а её поля узлами не становятся. Именованные поля варианта перечисления в Rust (`Rect { min: Point }`) узлами тоже не становятся.
+**Members of unnamed types.** For unnamed `struct`, `union` and `enum` in C, C++ and Objective-C the content gets the container of the enclosing declaration: a field of an unnamed `union { … };` inside a struct is a field of that struct, a constant of an unnamed `enum { … };` is a member of the enclosing type or of the file. If an unnamed struct serves as the type of a field or a variable (`struct { int x; } pos;`, the same in Go), there is one node, `pos`, and the fields of the struct do not become nodes. The named fields of an enum case in Rust (`Rect { min: Point }`) do not become nodes either.
 
-**Сценарии.** Функции, переменные и типы, записанные прямо в файле, — узлы файла: модуль Python, файл Java без класса, инструкции верхнего уровня в C#, `.kts` в Kotlin, `main.swift`. Присваивания верхнего уровня в PHP и Ruby (`$config = […]`, `servers = []`) — не объявления; константы и глобальные переменные Ruby (`LIMIT = 10`, `$debug = false`) — объявления.
+**Scripts.** Functions, variables and types written directly in the file are nodes of the file: a Python module, a Java file without a class, top-level statements in C#, `.kts` in Kotlin, `main.swift`. Top-level assignments in PHP and Ruby (`$config = […]`, `servers = []`) are not declarations; constants and global variables of Ruby (`LIMIT = 10`, `$debug = false`) are declarations.
 
-#### Параметр, который объявляет член
+#### A parameter that declares a member
 
-Параметр, который язык делает членом типа, — узел этого типа. Его диапазон — сам параметр с атрибутами и модификаторами, без запятой. Значение по умолчанию — тело.
+A parameter that the language makes a member of the type is a node of that type. Its range is the parameter itself with its attributes and modifiers, without the comma. The default value is the body.
 
-| язык | параметр | метка |
+| language | parameter | tag |
 |---|---|---|
-| TypeScript, TSX | параметр конструктора с `public`, `protected`, `private`, `override` или `readonly` | `field` |
-| PHP | параметр `__construct` с модификатором доступа или `readonly` | `field` |
-| Kotlin | `val` и `var` главного конструктора | `property` |
-| Java | компонент записи | `property` |
-| C# | позиционный параметр записи (`record`, `record struct`) | `property` |
+| TypeScript, TSX | constructor parameter with `public`, `protected`, `private`, `override` or `readonly` | `field` |
+| PHP | parameter of `__construct` with an access modifier or `readonly` | `field` |
+| Kotlin | `val` and `var` of the primary constructor | `property` |
+| Java | record component | `property` |
+| C# | positional parameter of a record (`record`, `record struct`) | `property` |
 
-В заголовке самого типа и конструктора эти параметры остаются как написаны.
+In the header of the type itself and of the constructor these parameters stay as written.
 
-#### Значение-функция и значение-класс
+#### Function values and class values
 
-В TypeScript, TSX и JavaScript имя, которому присвоена функция, называет функцию. `const f = () => …` — `member.function`, поле класса `handler = () => …` — `member.method`. Тело такого объявления — тело функции, поэтому сигнатура содержит параметры: `const f = (a: number): string`. Переменная, которой присвоен класс, — `type.class` с членами этого класса.
+In TypeScript, TSX and JavaScript a name to which a function is assigned names the function. `const f = () => …` is `member.function`, the field `handler = () => …` of a class is `member.method`. The body of such a declaration is the body of the function; therefore the signature contains the parameters: `const f = (a: number): string`. A variable to which a class is assigned is `type.class` with the members of that class.
 
-В JavaScript так же читается присваивание в `exports`: `exports.show = async (req, res) => { … }` и `module.exports.show = …` объявляют функцию `show` с сигнатурой `exports.show = async (req, res)`. `module.exports = class Foo { … }` объявляет класс `Foo`, а без имени — `default`.
+In JavaScript an assignment to `exports` is read the same way: `exports.show = async (req, res) => { … }` and `module.exports.show = …` declare the function `show` with the signature `exports.show = async (req, res)`. `module.exports = class Foo { … }` declares the class `Foo`, and without a name, `default`.
 
-В остальных языках лямбда — обычное значение: `val f = { … }` в Kotlin остаётся свойством, `const auto f = [](…) { … };` в C++ — константой.
+In the other languages a lambda is an ordinary value: `val f = { … }` in Kotlin stays a property, `const auto f = [](…) { … };` in C++ stays a constant.
 
-#### Имя (`name`)
+#### Name (`name`)
 
-Имя записывается как в исходнике, со следующими уточнениями.
+The name is recorded as in the source text, with the following refinements.
 
-- **Запись, которая не входит в имя, снимается**: обратные кавычки в Swift и Kotlin, `@` в C#, `r#` в Rust, `$` у свойства PHP (к нему обращаются без знака: `$this->count`), двоеточие символа в Ruby (`attr_reader :id` даёт `id`), кавычки у имени, заданного строкой (`define('X', 1)` даёт `X`). В сигнатуре всё это остаётся.
-- **Знак, который пишут при каждом обращении, — часть имени**: `#priv` в JavaScript и TypeScript, `@registry`, `@@count`, `$debug` в Ruby.
-- **Оператор называется своим знаком**: `+`, `==`, `[]`. Оператор приведения называется типом: `operator bool()` в C++ — `bool`, `implicit operator decimal(…)` в C# — `decimal`.
-- **Имя из нескольких частей** склеивается в порядке текста: селектор Objective-C `setObject:forKey:`, финализатор `~A`.
-- **Безымянное объявление по умолчанию** называется `default`: `export default function () {}`, `export default class {}` и `module.exports = function () {}` в TypeScript и JavaScript, `return new class … { … };` на уровне файла в PHP.
+- **Notation that is not part of the name is stripped**: backticks in Swift and Kotlin, `@` in C#, `r#` in Rust, `$` for a PHP property (it is accessed without the sign: `$this->count`), the colon of a Ruby symbol (`attr_reader :id` gives `id`), the quotes for a name given as a string (`define('X', 1)` gives `X`). In the signature all of this stays.
+- **A sign that is written at every access is part of the name**: `#priv` in JavaScript and TypeScript, `@registry`, `@@count`, `$debug` in Ruby.
+- **An operator is named by its sign**: `+`, `==`, `[]`. A conversion operator is named by the type: `operator bool()` in C++ is `bool`, `implicit operator decimal(…)` in C# is `decimal`.
+- **A name of several parts** is concatenated in text order: the Objective-C selector `setObject:forKey:`, the finalizer `~A`.
+- **An unnamed default declaration** is named `default`: `export default function () {}`, `export default class {}` and `module.exports = function () {}` in TypeScript and JavaScript, `return new class … { … };` at file level in PHP.
 
-#### Вложенность (`parent`)
+#### Nesting (`parent`)
 
-`parent` — индекс контейнера в `defs`, `-1` для файла. Контейнер — ближайшее объемлющее объявление вида `type` или `ext`. Если объявление само называет владельца, контейнер — владелец (1.4).
+`parent` is the index of the container in `defs`, `-1` for the file. The container is the nearest enclosing declaration of kind `type` or `ext`. If a declaration names its owner itself, the container is the owner (1.4).
 
-Член контейнером не бывает. Объявление в теле члена локально, а объявление в его заголовке — сосед этого члена. У `constructor(private db: Db)` в TypeScript поле `db` — член класса, а не конструктора; у поля `struct inner { … } g;` в C структура `inner` лежит рядом с полем `g`, а не в нём.
+A member is never a container. A declaration in the body of a member is local, and a declaration in its header is a sibling of that member. For `constructor(private db: Db)` in TypeScript the field `db` is a member of the class, not of the constructor; for the field `struct inner { … } g;` in C the struct `inner` lies next to the field `g`, not in it.
 
-#### Строки (`l0`, `l1`)
+#### Lines (`l0`, `l1`)
 
-Строки считаются с единицы, обе границы включаются. Диапазон охватывает объявление целиком:
-- с декораторами, аннотациями, атрибутами и модификаторами перед ним (`@decorator`, `#[derive]`, `export`, `public`, `template<…>`), в том числе когда они стоят на своих строках;
-- до последней строки, на которой у объявления есть текст;
-- без комментариев перед объявлением.
+Lines are counted from one, both bounds are included. The range covers the whole declaration:
+- with the decorators, annotations, attributes and modifiers before it (`@decorator`, `#[derive]`, `export`, `public`, `template<…>`), including when they stand on lines of their own;
+- up to the last line on which the declaration has text;
+- without the comments before the declaration.
 
-Комментарий между атрибутами в диапазон входит: диапазон начинается с первого из атрибутов.
+A comment between attributes is part of the range: the range begins with the first of the attributes.
 
-**Инструкция с одним именем и инструкция с несколькими.** Инструкция — запись от первого модификатора до завершающего знака: `export const a = 1;`, `static int x, *y;`, `typedef struct a { … } a_t;`.
-- Если инструкция вводит одно имя и ничего больше, диапазон объявления — вся инструкция.
-- Если она вводит несколько имён или определяет перед именем тип, диапазон каждого имени — его собственный описатель вместе со значением, а диапазон типа — от его первого слова (`struct`) до закрывающей скобки.
-- В группе `type ( … )`, `const ( … )`, `var ( … )` в Go диапазон имени — его собственная спецификация.
+**A statement with one name and a statement with several.** A statement is everything written from the first modifier to the terminating sign: `export const a = 1;`, `static int x, *y;`, `typedef struct a { … } a_t;`.
+- If a statement introduces one name and nothing else, the range of the declaration is the whole statement.
+- If it introduces several names or defines a type before the name, the range of each name is its own declarator together with the value, and the range of the type is from its first word (`struct`) to the closing brace.
+- In a group `type ( … )`, `const ( … )`, `var ( … )` in Go the range of a name is its own specification.
 
-#### Сигнатура (`sig`)
+#### Signature (`sig`)
 
-Сигнатура — заголовок объявления в одну строку. Она кончается перед телом, а если тела нет — в конце объявления.
+The signature is the header of a declaration in one line. It ends before the body, and if there is no body, at the end of the declaration.
 
-| объявление | тело начинается с |
+| declaration | the body begins with |
 |---|---|
-| функция, метод, конструктор | блока; выражения после `=>` или `=`; списка инициализации после `:` (C++, C#); вызова `this(…)` или `super(…)` после `:` (Kotlin) |
-| тип, расширение | открывающей скобки; в Python — двоеточия |
-| `@implementation` в Objective-C | `{`, первого члена или `@end` |
-| `@interface`, `@protocol`, категория в Objective-C | тела нет, но сигнатура кончается перед `{`, первым членом, `@optional`, `@required` или `@end` |
-| переменная, константа, поле, свойство, вариант перечисления, псевдоним, макрос | значения |
-| свойство, индексатор или событие, у которых есть код | этих скобок или выражения после `=>`: `{ get { … } }`, `{ get => …; }`, `=> _count` |
+| function, method, constructor | a block; an expression after `=>` or `=`; an initializer list after `:` (C++, C#); a call `this(…)` or `super(…)` after `:` (Kotlin) |
+| type, extension | the opening brace; in Python, the colon |
+| `@implementation` in Objective-C | `{`, the first member or `@end` |
+| `@interface`, `@protocol`, category in Objective-C | there is no body, but the signature ends before `{`, the first member, `@optional`, `@required` or `@end` |
+| variable, constant, field, property, enum case, alias, macro | the value |
+| property, indexer or event that has code | these braces or an expression after `=>`: `{ get { … } }`, `{ get => …; }`, `=> _count` |
 
-**Значение** — то, что стоит после `=`. В нескольких языках оно пишется без этого знака, и правило то же: аргументы и фигурные скобки константы перечисления (`ERROR(30) { … }` в Java и Kotlin), `{1}` и `(v)` после имени в C++, `by …` и блоки `get`, `set` у свойства Kotlin, второй аргумент `define('X', 1)` в PHP, текст макроса после имени и параметров.
+**The value** is what stands after `=`. In several languages it is written without this sign, and the rule is the same: the arguments and braces of an enum constant (`ERROR(30) { … }` in Java and Kotlin), `{1}` and `(v)` after the name in C++, `by …` and the `get`, `set` blocks for a Kotlin property, the second argument of `define('X', 1)` in PHP, the text of a macro after the name and the parameters.
 
-**Не значение, а часть заголовка:**
-- связанные значения варианта: `Number(u32)` в Rust, `running(progress: Double)` в Swift;
-- тип справа в Go: `type Celsius float64`, `type ID = string`. Обе записи определяют тип, поэтому обе остаются целиком;
-- список аксессоров без кода: `public int X { get; set; }` в C#, `var x: Int { get }` в протоколе Swift, `public string $mime { get; }` в PHP;
-- ширина битового поля, размер массива, `= 0`, `= default` и `= delete` в классе C++, `default 10` у элемента аннотации Java;
-- значения по умолчанию у параметров.
+**Not a value but part of the header:**
+- the associated values of an enum case: `Number(u32)` in Rust, `running(progress: Double)` in Swift;
+- the type on the right in Go: `type Celsius float64`, `type ID = string`. Both notations define a type; therefore both stay whole;
+- an accessor list without code: `public int X { get; set; }` in C#, `var x: Int { get }` in a Swift protocol, `public string $mime { get; }` in PHP;
+- the width of a bit field, the size of an array, `= 0`, `= default` and `= delete` in a C++ class, `default 10` for a Java annotation element;
+- the default values of parameters.
 
-**Как собирается строка.** Шаги выполняются по порядку:
+**How the line is assembled.** The steps are carried out in order:
 
-1. Берётся текст от начала диапазона до тела. У имени из инструкции с несколькими именами — текст инструкции от её начала до описателя первого имени и затем собственный описатель. Тела типов, которые сами стали узлами, при этом пропускаются.
-2. Комментарии, декораторы, атрибуты и аннотации вырезаются вместе с аргументами, где бы в заголовке они ни стояли. Вырезанный кусок считается переводом строки.
-3. Каждая пробельная последовательность с переводом строки становится одним переводом строки, каждая другая — одним пробелом.
-4. Запятая, которую от закрывающей скобки `)`, `]`, `>` или `}` отделяет перевод строки, удаляется.
-5. Удаляется перевод строки после `(`, `[`, `<` и перед `)`, `]`, `>`, `,`, `;`.
-6. Каждый оставшийся перевод строки становится одним пробелом. Пробелы, которые автор написал внутри строки, остаются: `{ a, b }`.
-7. С конца убираются `{`, `:`, `=`, `;`, `,`, `=>` и пробелы, сколько бы их ни было. Конец имени при этом не затрагивается: оператор `=` остаётся целым.
-8. Сигнатура длиннее 240 символов обрезается до 239 и получает `…`. Суффикс из 1.2 считается по необрезанной.
+1. The text from the start of the range to the body is taken. For a name from a statement with several names, it is the text of the statement from its start to the declarator of the first name and then its own declarator. The bodies of types that themselves become nodes are skipped in the process.
+2. Comments, decorators, attributes and annotations are cut out together with their arguments, wherever in the header they stand. A piece that is cut out counts as a newline.
+3. Every whitespace run with a newline becomes one newline, every other one becomes one space.
+4. A comma that a newline separates from a closing bracket `)`, `]`, `>` or `}` is deleted.
+5. A newline after `(`, `[`, `<` and before `)`, `]`, `>`, `,`, `;` is deleted.
+6. Every remaining newline becomes one space. The spaces written by the author inside a line stay: `{ a, b }`.
+7. From the end `{`, `:`, `=`, `;`, `,`, `=>` and spaces are removed, however many there are. The end of the name is not touched in the process: the operator `=` stays whole.
+8. A signature longer than 240 characters is truncated to 239 and gets `…`. The suffix of 1.2 is computed from the untruncated one.
 
-| исходник | сигнатура |
+| source | signature |
 |---|---|
 | `export const x: T = make()` | `export const x: T` |
 | `def fetch(` ⏎ `url: str,` ⏎ `timeout: float = 5.0,` ⏎ `) -> bytes:` | `def fetch(url: str, timeout: float = 5.0) -> bytes` |
@@ -162,98 +162,98 @@
 | `static int x, *y[3], z = 1;` | `static int x`; `static int *y[3]`; `static int z` |
 | `export const MIN = 1, MAX: number = 2` | `export const MIN`; `export const MAX: number` |
 | `attr_reader :id, :name` | `attr_reader :id`; `attr_reader :name` |
-| `case a, b(Int)` в Swift | `case a`; `case b(Int)` |
-| `var x, y: Double` в Swift | `var x`; `var y: Double` |
+| `case a, b(Int)` in Swift | `case a`; `case b(Int)` |
+| `var x, y: Double` in Swift | `var x`; `var y: Double` |
 | `typedef struct a { int n; } a_t;` | `struct a`; `typedef struct a a_t` |
 | `static struct a { int n; } x;` | `struct a`; `static struct a x` |
-| `typedef struct { int n; } a_t;` | один узел `a_t` с сигнатурой `typedef struct` |
+| `typedef struct { int n; } a_t;` | one node `a_t` with the signature `typedef struct` |
 | `enum { A, B } mode;` | `A`; `B`; `enum { A, B } mode` |
 
-Знак ⏎ обозначает перевод строки. Тип, записанный после нескольких имён, как в последнем примере на Swift, получает только то имя, при котором он стоит. Исключение — Go: у `X, Y float64` диапазон и сигнатура обоих имён — вся строка, потому что тип в Go всегда стоит после имён.
+The sign ⏎ denotes a newline. When a type is written after several names, as in the last Swift example, only the name next to which it stands gets it. The exception is Go: for `X, Y float64` the range and the signature of both names are the whole line, because in Go the type always stands after the names.
 
-#### Флаги (`flags`)
+#### Flags (`flags`)
 
-| флаг | значение | кто ставит |
+| flag | meaning | set by |
 |---|---|---|
-| `exported` | по правилам языка имя видно за пределами файла | запрос |
-| `accessor` | объявление — способ доступа к свойству: геттер, сеттер, делитер, `@property` в Objective-C, `attr_reader` и подобные в Ruby | запрос |
-| `bodiless` | это только обещание: определение стоит в другом месте или должно там появиться | запрос |
-| `synthetic` | узла в тексте нет, его создал движок (1.4) | движок |
+| `exported` | by the rules of the language the name is visible outside the file | query |
+| `accessor` | the declaration is a way of accessing a property: a getter, setter, deleter, `@property` in Objective-C, `attr_reader` and the like in Ruby | query |
+| `bodiless` | this is only a promise: the definition stands elsewhere or must appear there | query |
+| `synthetic` | the node is not in the text, it is created by the engine (1.4) | engine |
 
-**`exported`** получают в TypeScript, TSX и JavaScript объявления под `export`, а в JavaScript и функции и классы, присвоенные в `exports`; в Java и Kotlin — все, у кого нет `private`; в Swift — все, у кого нет `private` и `fileprivate`; в C# и Rust — по правилам видимости языка. Точное условие записано в инвентаре языка. В остальных языках флаг не ставится. Отсутствие флага значит «неизвестно», а не «скрыто». Компоновщик читает флаг только в языках с настройкой `exportsOnly` (2.5): там он точен, потому что всё, что файл показывает другим, записано в самом файле.
+**`exported`** is what declarations under `export` get in TypeScript, TSX and JavaScript, and in JavaScript also functions and classes assigned to `exports`; in Java and Kotlin, all that have no `private`; in Swift, all that have no `private` and `fileprivate`; in C# and Rust, by the visibility rules of the language. The exact condition is stated in the inventory of the language. In the other languages the flag is not set. The absence of the flag means "unknown", not "hidden". The linker reads the flag only in languages with the `exportsOnly` setting (2.5): there it is exact, because everything that a file shows to others is written in the file itself.
 
-**`accessor`** нужен там, где одно свойство записывают несколькими объявлениями. Свойство C#, Kotlin, Swift и PHP — одно объявление вместе со своими `get` и `set`, флага у него нет.
+**`accessor`** is needed where one property is written as several declarations. A property of C#, Kotlin, Swift and PHP is one declaration together with its `get` and `set`, and it has no flag.
 
-**`bodiless`** получают:
-- прототип функции и `extern`-переменная без значения;
-- статическое поле в классе C++, записанное без значения и без слова `inline` (`static int total;`): его определение `int Counter::total = 0;` стоит вне класса;
-- сигнатура перегрузки (TypeScript, `@overload` в Python) и `declare function`;
-- абстрактный член и требование интерфейса, протокола или трейта: метод, конструктор, свойство, индексатор, событие, оператор, связанный тип, константа;
-- член, код которого находится вне исходников: `native` в Java, `external` в Kotlin, `extern` в C#, функция без тела в Go, всё в блоке `extern "C" { … }` в Rust;
-- `expect` в Kotlin и объявляющая половина `partial`-члена в C#;
-- элемент аннотации Java, метод `@interface` и `@protocol` в Objective-C, `alias` метода в Ruby;
-- псевдоним, который повторяет имя своей структуры: `typedef struct Node { … } Node;` в C, C++ и Objective-C.
+**`bodiless`** is what the following get:
+- a function prototype and an `extern` variable without a value;
+- a static field in a C++ class written without a value and without the word `inline` (`static int total;`): its definition `int Counter::total = 0;` stands outside the class;
+- an overload signature (TypeScript, `@overload` in Python) and `declare function`;
+- an abstract member and a requirement of an interface, protocol or trait: a method, constructor, property, indexer, event, operator, associated type, constant;
+- a member whose code is outside the source files: `native` in Java, `external` in Kotlin, `extern` in C#, a function without a body in Go, everything in an `extern "C" { … }` block in Rust;
+- `expect` in Kotlin and the declaring half of a `partial` member in C#;
+- a Java annotation element, a method of `@interface` and `@protocol` in Objective-C, an `alias` of a method in Ruby;
+- an alias that repeats the name of its struct: `typedef struct Node { … } Node;` in C, C++ and Objective-C.
 
-Флаг не получают объявления, которым нечего добавить: поле и свойство без значения (`x: int`, `double x;`, `lateinit var x: T`, `@property` в `@interface`), тип без фигурных скобок, `= default` и `= delete` в классе C++. Статическое поле C++ из списка выше — исключение: ему значение даёт определение вне класса. Свойство интерфейса TypeScript его тоже не получает: интерфейс описывает форму данных, и значение с таким полем не требует другого объявления.
+Declarations to which there is nothing to add do not get the flag: a field and a property without a value (`x: int`, `double x;`, `lateinit var x: T`, `@property` in `@interface`), a type without braces, `= default` and `= delete` in a C++ class. The static C++ field from the list above is an exception: the definition outside the class gives it a value. A property of a TypeScript interface does not get it either: an interface describes the shape of the data, and a value with such a field does not require another declaration.
 
-#### Документация (`doc`)
+#### Documentation (`doc`)
 
-**Откуда берётся.** Источников два, и первый важнее:
-1. текст, который запрос назвал документацией объявления: строка документации внутри тела в Python, `//!` и `/*! … */` внутри `mod m { … }` в Rust;
-2. комментарий над объявлением — во всех языках, кроме Python.
+**Where it is taken from.** There are two sources, and the first takes precedence:
+1. the text that the query names as the documentation of the declaration: a docstring inside the body in Python, `//!` and `/*! … */` inside `mod m { … }` in Rust;
+2. the comment above the declaration, in all languages except Python.
 
-**Комментарий над объявлением** — один блочный комментарий или несколько строчных, стоящих на соседних строках. Он документирует объявление, если выполнено всё:
-- он стоит на строке прямо над первой строкой диапазона, то есть над атрибутами и декораторами, или на той же строке перед объявлением. Пустая строка между ними связь разрывает;
-- на его первой строке перед ним нет кода: `let a = 1 // байты` не документирует следующую строку;
-- ни одна его строка не начинается с метки файла (ниже, «Описание файла»).
+**The comment above a declaration** is one block comment or several line comments that stand on adjacent lines. It documents the declaration if all of the following hold:
+- it stands on the line directly above the first line of the range, that is, above the attributes and decorators, or on the same line before the declaration. A blank line between them breaks the link;
+- on its first line there is no code before it: `let a = 1 // bytes` does not document the next line;
+- none of its lines begins with a file tag (below, "File description").
 
-Комментарий, который начинается с одной из пометок `docIgnore` (2.5), не считается: он пропускается, как если бы его не было, и то, что стояло над ним, оказывается ближе к объявлению. В группе строчных комментариев каждая строка проверяется отдельно.
+A comment that begins with one of the `docIgnore` markers (2.5) does not count: it is skipped as if it were not there, and what stands above it ends up closer to the declaration. In a group of line comments every line is checked separately.
 
-Комментарий принадлежит объявлению, с которого начинается строка под ним. Остальные объявления той же строки его не получают. Если это инструкция с несколькими именами, комментарий получает каждое имя, стоящее на одной строке с первым; комментарий, который стоит прямо над самим именем, важнее.
+A comment belongs to the declaration with which the line below it begins. The other declarations of the same line do not get it. If this is a statement with several names, every name that stands on the same line as the first gets the comment; a comment that stands directly above the name itself takes precedence.
 
-**Что из него берётся** — первый абзац одной строкой:
+**What is taken from it** is the first paragraph in one line:
 
-1. Снимаются знаки комментария: открывающий и закрывающий знаки блока, звёздочки по левому краю, у строчного комментария — один знак в начале строки (`//`, `///`, `//!`, `#`, `--`, `;`, `%`). У строки документации снимаются кавычки и приставка до трёх букв (`r"""`).
-2. К каждой строке применяются выражения `docStrip` (2.5): найденное заменяется первой группой выражения или ничем.
-3. Пропускаются строки, которые стоят перед описанием и им не являются: без букв и цифр; заголовок (`# …`, `= …`, `<h1>…`); одиночная метка (`@module`, `\internal`, `<summary>`); одиночное имя файла; одиночная ссылка.
-4. С первой оставшейся строки начинается абзац; `<p>` в её начале снимается. Если эта строка сама относится к структурной части (следующий шаг), описания нет.
-5. Абзац кончается перед строкой, которая не содержит букв и цифр, служит заголовком или начинает структурную часть: метку с текстом (`@param …`, `\return …`, `:param x:`), пункт списка (`- `, `* `, `+ `, `1. `, `1) `), блок кода с тремя обратными кавычками, подпись из одного слова с двоеточием (`Args:`), тег HTML `p`, `ul`, `ol`, `li`, `dl`, `dt`, `dd`, `pre`, `table`, `h1`–`h6`, `blockquote`, `div`, `hr`, `br`.
-6. Строки соединяются пробелом, пробельные последовательности сжимаются, `docStrip` применяется ещё раз ко всему абзацу.
-7. Абзац длиннее 500 символов обрезается по последнему пробелу так, чтобы вместе с `…` получилось не больше 500.
+1. The comment delimiters are stripped: the opening and closing delimiters of a block, the asterisks along the left margin, for a line comment one delimiter at the start of the line (`//`, `///`, `//!`, `#`, `--`, `;`, `%`). For a docstring the quotes and a prefix of up to three letters (`r"""`) are stripped.
+2. The `docStrip` expressions (2.5) are applied to every line: what is found is replaced by the first group of the expression or by nothing.
+3. Lines that stand before the description and are not the description are skipped: without letters or digits; a heading (`# …`, `= …`, `<h1>…`); a lone tag (`@module`, `\internal`, `<summary>`); a lone file name; a lone link.
+4. The paragraph begins with the first remaining line; `<p>` at its start is stripped. If this line itself belongs to a structural part (the next step), there is no description.
+5. The paragraph ends before a line that contains no letters or digits, serves as a heading or begins a structural part: a tag with text (`@param …`, `\return …`, `:param x:`), a list item (`- `, `* `, `+ `, `1. `, `1) `), a code block with three backticks, a label of one word with a colon (`Args:`), an HTML tag `p`, `ul`, `ol`, `li`, `dl`, `dt`, `dd`, `pre`, `table`, `h1`–`h6`, `blockquote`, `div`, `hr`, `br`.
+6. The lines are joined with a space, whitespace runs are collapsed, `docStrip` is applied once more to the whole paragraph.
+7. A paragraph longer than 500 characters is truncated at the last space so that together with `…` it is at most 500.
 
-| комментарий | `doc` |
+| comment | `doc` |
 |---|---|
 | `/** Opens a session.` ⏎ ` * Reuses a live one.` ⏎ ` *` ⏎ ` * Details. */` | `Opens a session. Reuses a live one.` |
-| `/** @see Session */`, `// ---------` | нет |
-| `/// <summary>` ⏎ `/// Reads <see cref="T:App.Report"/>.` ⏎ `/// </summary>` в C# | `Reads App.Report.` |
+| `/** @see Session */`, `// ---------` | none |
+| `/// <summary>` ⏎ `/// Reads <see cref="T:App.Report"/>.` ⏎ `/// </summary>` in C# | `Reads App.Report.` |
 
-#### Описание файла (`doc`, `docLine`)
+#### File description (`doc`, `docLine`)
 
-Файл может сказать о себе сам. Текст берётся из комментария по тем же правилам, что у объявления, с тем же ограничением. `docLine` — строка, на которой начинается абзац. Оба поля есть или обоих нет.
+A file can describe itself. The text is taken from a comment by the same rules as for a declaration, with the same limit. `docLine` is the line on which the paragraph begins. Both fields are present or both are absent.
 
-**Источник**, по порядку:
-1. Текст, который запрос назвал документацией файла: строка документации модуля Python, `//!` и `/*! … */` в начале файла Rust. Строчный комментарий берётся вместе с идущими сразу под ним комментариями с тем же знаком.
-2. Во всех языках, кроме Python, — первый подходящий комментарий выше первого объявления. Комментарии просматриваются сверху вниз; группа соседних строчных комментариев считается одним. Комментарии с пометками `docIgnore` пропускаются.
+**The source**, in order:
+1. The text that the query names as the documentation of the file: the docstring of a Python module, `//!` and `/*! … */` at the start of a Rust file. A line comment is taken together with the comments with the same delimiter that follow directly below it.
+2. In all languages except Python, the first qualifying comment above the first declaration. Comments are scanned from top to bottom; a group of adjacent line comments counts as one. Comments with `docIgnore` markers are skipped.
 
-**Комментарий подходит**, если перед ним на его строке нет кода и выполнено одно из двух:
-- одна из его строк начинается с метки файла: `@module`, `@file`, `@fileoverview`, `@packageDocumentation`, `\file`, большими или малыми буквами;
-- он не документирует объявление, стоит выше всего кода файла, и при этом это первый комментарий файла (пропущенные по `docIgnore` не в счёт), или от кода его отделяет пустая строка, или код под ним — инструкция `package`, или кода в файле нет.
+**A comment qualifies** if there is no code before it on its line and one of the two holds:
+- one of its lines begins with a file tag: `@module`, `@file`, `@fileoverview`, `@packageDocumentation`, `\file`, in uppercase or lowercase letters;
+- it does not document a declaration, stands above all the code of the file, and at the same time it is the first comment of the file (those skipped by `docIgnore` do not count), or a blank line separates it from the code, or the code below it is a `package` statement, or there is no code in the file.
 
-Кодом не считаются комментарии и то, что по устройству языка стоит над первым комментарием: `<?php`, строка `#!` в начале файла (настройка `preamble`).
+Comments do not count as code, and neither does what by the design of the language stands above the first comment: `<?php`, the `#!` line at the start of the file (the `preamble` setting).
 
-**Подходящий комментарий пропускается**, если он говорит не о содержании файла: в нём есть `copyright`, `licence`, `license` или `SPDX-` или одна из его строк начинается словами `Created by`. Тогда просматривается следующий. То же, если описания в комментарии не оказалось.
+**A qualifying comment is skipped** if it is not about the content of the file: it contains `copyright`, `licence`, `license` or `SPDX-` or one of its lines begins with the words `Created by`. Then the next one is scanned. The same applies if there turns out to be no description in the comment.
 
-Файлу без собственного описания компоновщик показывает документацию объявления верхнего уровня, названного как файл: `Shop.swift` и `struct Shop`.
+For a file without a description of its own the linker shows the documentation of the top-level declaration named like the file: `Shop.swift` and `struct Shop`.
 
-### 1.2. Одноимённые объявления
+### 1.2. Declarations with the same name
 
-Одну и ту же вещь файл часто записывает несколько раз: прототип и определение, сигнатуры перегрузки и реализация, ветки `#if`, класс и его расширения. Процедура ниже превращает объявления файла в узлы. Она решает, какие объявления составляют одну сущность, какое из них главное и у кого имя остаётся без суффикса. Шаги выполняются по порядку, и ни один не возвращается к предыдущему, кроме перехода к детям на шаге 11.
+A file often writes the same thing several times: a prototype and a definition, overload signatures and an implementation, the branches of `#if`, a class and its extensions. The procedure below turns the declarations of a file into nodes. It decides which declarations make up one entity, which of them is the primary one and whose name stays without a suffix. The steps are carried out in order, and none returns to a previous one, except the move to the children in step 11.
 
-**Принадлежность.** Член принадлежит либо экземпляру, либо самому типу. Членами самого типа считаются `static` и `class` в Swift, `static` в TypeScript, TSX и JavaScript, методы и свойства класса в Objective-C (`+`, `@property (class)`), `def self.f` и содержимое `class << self` в Ruby. В этих языках тип и его экземпляр могут иметь по члену с одним именем. В остальных языках у типа и экземпляра одно пространство имён, поэтому все члены считаются членами экземпляра. У типов и блоков `ext` принадлежности нет.
+**Side.** A member belongs either to the instance or to the type itself. The following count as members of the type itself: `static` and `class` in Swift, `static` in TypeScript, TSX and JavaScript, class methods and class properties in Objective-C (`+`, `@property (class)`), `def self.f` and the content of `class << self` in Ruby. In these languages a type and its instance may each have a member with the same name. In the other languages the type and the instance have one namespace; therefore all members count as members of the instance. Types and `ext` blocks have no side.
 
-**Настройки языка** (2.5):
+**Language settings** (2.5):
 
-| язык | `overloads` | `pairBodiless` | `apart` |
+| language | `overloads` | `pairBodiless` | `apart` |
 |---|---|---|---|
 | Java, Kotlin, C# | `true` | `false` | |
 | C++, Swift | `true` | `true` | |
@@ -261,196 +261,196 @@
 | Rust | `false` | | `macro` |
 | C, Go, JavaScript, TypeScript, TSX, PHP, Python, Ruby | `false` | | |
 
-`overloads` отвечает на вопрос, могут ли несколько разных вещей одной группы носить одно имя. `pairBodiless` — на вопрос, относится ли объявление без тела к единственному определению с этим именем. `apart` перечисляет метки, у которых в языке своё пространство имён.
+`overloads` answers the question whether several different things of one group may bear one name. `pairBodiless` answers the question whether a declaration without a body belongs to the only definition with this name. `apart` lists the tags that have a namespace of their own in the language.
 
-#### Процедура
+#### Procedure
 
-**Шаг 1. Контейнер.** Каждое объявление получает контейнер по 1.1 и 1.4. Сначала это делается для всего файла и только потом сравниваются имена.
+**Step 1. Container.** Each declaration gets a container according to 1.1 and 1.4. This is done first for the whole file, and only then are the names compared.
 
-**Шаг 2. Метка.** Объявление вида `member` с меткой `function`, контейнер которого имеет вид `type` или `ext`, получает метку `method`. Если метка контейнера — `namespace` или `module`, остаётся `function`. Смотрят на тот блок, в котором объявление стоит или к которому оно прикреплено по 1.4, а не на узел, который получится после объединения. Другие метки не меняются; в `module` языка Ruby метку `method` ставит сам запрос, потому что эти методы получают классы.
+**Step 2. Tag.** A declaration of kind `member` with the tag `function` whose container is of kind `type` or `ext` gets the tag `method`. If the tag of the container is `namespace` or `module`, it stays `function`. What is looked at is the block in which the declaration stands or to which it is attached according to 1.4, not the node that results after the merging. Other tags do not change; in a `module` of Ruby the tag `method` is set by the query itself, because classes get these methods.
 
-**Шаг 3. Набор.** Контейнеры разбираются снаружи внутрь, начиная с файла. Объявления одного контейнера с одинаковым именем образуют набор. Регистр букв учитывается. Набор из одного объявления — готовая сущность с именем без суффикса, для него выполняются сразу шаги 10–12.
+**Step 3. Set.** Containers are processed from the outside in, beginning with the file. The declarations of one container with the same name form a set. Letter case matters. A set of one declaration is a finished entity with a name without a suffix, and steps 10–12 are carried out for it immediately.
 
-**Шаг 4. Деление.** Набор делится на части. В одной части лежат объявления одной группы (типы, вызываемые, значения) и одной принадлежности. Объявления с меткой из `apart` лежат отдельно от остальных объявлений своей группы, и у каждой такой метки своя часть.
+**Step 4. Split.** The set is split into parts. Declarations of one group (types, callables, values) and of one side lie in one part. Declarations with a tag from `apart` lie separately from the other declarations of their group, and each such tag has a part of its own.
 
-**Шаг 5. Объединение внутри части.**
+**Step 5. Merging within a part.**
 
-- При `overloads: false` вся часть — одна сущность.
-- При `overloads: true` выполняются три правила по порядку:
-  - а) все блоки `ext` присоединяются к первому по положению объявлению вида `type`; если такого в части нет, они составляют одну сущность между собой;
-  - б) остальные объявления с одинаковой полной сигнатурой составляют одну сущность;
-  - в) при `pairBodiless: true` отбираются все сущности части, кроме законченных. Законченная сущность — это вызываемое, у которого ни в одном объявлении нет ни тела, ни флага `bodiless`: `= default` и `= delete` в классе C++. Если среди отобранных ровно у одной есть объявление без флага `bodiless`, все отобранные составляют одну сущность. Параметры при этом не сравниваются.
+- With `overloads: false` the whole part is one entity.
+- With `overloads: true` three rules are carried out in order:
+  - a) all `ext` blocks join the declaration of kind `type` that is the first by position; if there is none in the part, they make up one entity among themselves;
+  - b) the other declarations with the same full signature make up one entity;
+  - c) with `pairBodiless: true` all entities of the part are selected, except the complete ones. A complete entity is a callable none of whose declarations has a body or the `bodiless` flag: `= default` and `= delete` in a C++ class. If exactly one of the selected entities has a declaration without the `bodiless` flag, all the selected entities make up one entity. The parameters are not compared in the process.
 
-**Шаг 6. Свойство и метод.** Выполняется только при `overloads: false`. Сущность из значений, в которой хотя бы одно объявление имеет флаг `accessor`, присоединяется к сущности из вызываемых той же принадлежности, если такая сущность в наборе ровно одна.
+**Step 6. Property and method.** It is carried out only with `overloads: false`. An entity of values in which at least one declaration has the `accessor` flag joins the entity of callables of the same side, if there is exactly one such entity in the set.
 
-**Шаг 7. Главное объявление.** Если в сущности есть объявления вида `type`, рассматриваются только они. Контейнеры, созданные движком, рассматриваются, только если ничего другого нет. Главное объявление — первое по положению среди тех, у кого есть тело и нет флага `bodiless`. Если таких нет — первое без флага `bodiless`. Если нет и таких — первое.
+**Step 7. Primary declaration.** If the entity has declarations of kind `type`, only they are considered. Containers created by the engine are considered only if there is nothing else. The primary declaration is the first by position among those that have a body and do not have the `bodiless` flag. If there are none, it is the first without the `bodiless` flag. If there are none of those either, it is the first.
 
-**Шаг 8. Имя без суффикса.** Если в наборе осталась одна сущность, её имя остаётся без суффикса, и шаг 9 пропускается. Иначе сущности упорядочиваются по своим главным объявлениям:
+**Step 8. Name without a suffix.** If one entity is left in the set, its name stays without a suffix, and step 9 is skipped. Otherwise the entities are ordered by their primary declarations:
 
-1. тип или блок `ext`;
-2. вызываемое экземпляра;
-3. значение экземпляра;
-4. вызываемое самого типа;
-5. значение самого типа.
+1. a type or an `ext` block;
+2. a callable of the instance;
+3. a value of the instance;
+4. a callable of the type itself;
+5. a value of the type itself.
 
-Внутри одной строки этого списка сущности, у главного объявления которых метка из `apart`, стоят после остальных. Сущности одной строки, которые одинаково относятся к `apart`, в этом порядке равны. Если первой оказалась одна сущность, её имя остаётся без суффикса, а все остальные получают суффикс. Если первыми оказались несколько равных сущностей, суффикс получают все сущности набора. Функция и макрос `trace` в Rust стоят в одной строке списка, но макрос идёт после функции, поэтому имя сохраняет функция. Два метода `size` в Java равны, поэтому суффикс получают оба, а вместе с ними и поле `size`, если оно есть.
+Within one item of this list, the entities whose primary declaration has a tag from `apart` stand after the others. Entities of one item that relate to `apart` in the same way are equal in this order. If one entity turns out to be first, its name stays without a suffix, and all the others get a suffix. If several equal entities turn out to be first, all entities of the set get a suffix. The function and the macro `trace` in Rust stand in one item of the list, but the macro comes after the function; therefore the function keeps the name. Two methods `size` in Java are equal; therefore both get a suffix, and with them the field `size` too, if there is one.
 
-**Шаг 9. Суффикс.** Суффикс — знак `+` и первые четыре шестнадцатеричные цифры SHA-256 от полной сигнатуры главного объявления (UTF-8, цифры строчные). Сущности перебираются по положению главных объявлений. Если такой текст уже хешировался для этого набора, к нему дописываются перевод строки и вид узла, столько раз, сколько нужно для отличия. Если у двух сущностей цифры совпали, все суффиксы набора удлиняются на одну цифру, пока не станут разными.
+**Step 9. Suffix.** The suffix is the sign `+` and the first four hexadecimal digits of the SHA-256 of the full signature of the primary declaration (UTF-8, lowercase digits). The entities are gone through by the position of their primary declarations. If such a text has already been hashed for this set, a newline and the node kind are appended to it, as many times as needed for it to differ. If the digits of two entities are equal, all suffixes of the set are lengthened by one digit until they become different.
 
-**Шаг 10. Факты узла.**
+**Step 10. Facts of the node.**
 
-| поле | откуда |
+| field | taken from |
 |---|---|
-| `kind`, `tag`, `name`, `l0`, `l1`, `sig` | главное объявление |
-| `parts` | остальные объявления в порядке текста, у каждого `l0`, `l1` и `sig`. Контейнеры, созданные движком, не записываются |
-| `doc` | главное объявление; если у него документации нет — первое в `parts` объявление того же вида, у которого она есть. Комментарий над `extension` описывает блок, а не тип, поэтому вид должен совпасть |
-| `bases` | базовые типы всех объявлений в порядке текста. Имя, повторённое с тем же `rel`, записывается один раз |
-| `exported`, `accessor` | есть, если есть хотя бы у одного объявления |
-| `bodiless` | есть, если есть у всех объявлений |
-| `synthetic` | есть, если узел состоит только из контейнеров, созданных движком |
+| `kind`, `tag`, `name`, `l0`, `l1`, `sig` | the primary declaration |
+| `parts` | the other declarations in text order, each with `l0`, `l1` and `sig`. Containers created by the engine are not recorded |
+| `doc` | the primary declaration; if it has no documentation, the first declaration of the same kind in `parts` that has it. The comment above `extension` describes the block, not the type; therefore the kind must be the same |
+| `bases` | the base types of all declarations in text order. A name repeated with the same `rel` is recorded once |
+| `exported`, `accessor` | present if at least one declaration has it |
+| `bodiless` | present if all declarations have it |
+| `synthetic` | present if the node consists only of containers created by the engine |
 
-**Шаг 11. Дети.** Дети всех объявлений сущности становятся детьми узла. Они вместе проходят шаги с третьего. Поэтому объявление метода в `@interface` и его определение в `@implementation` сравниваются друг с другом.
+**Step 11. Children.** The children of all declarations of the entity become children of the node. Together they go through the steps from the third on. Therefore the declaration of a method in `@interface` and its definition in `@implementation` are compared with each other.
 
-**Шаг 12. Порядок и `sym`.** Узлы записываются в глубину: родитель раньше детей, соседи — по положению главных объявлений. Контейнер, созданный движком, стоит там, где начинается первый его член. `sym` — путь от файла: имена через точку, каждое закодировано `encodeName` из `src/core/address.ts` (`docs/address-grammar.md`), суффикс дописан к своему имени: `Session.refresh+a1b2`.
+**Step 12. Order and `sym`.** Nodes are recorded depth-first: a parent before its children, siblings by the position of their primary declarations. A container created by the engine stands where its first member begins. `sym` is the path from the file: dot-separated names, each encoded by `encodeName` from `src/core/address.ts` (`docs/address-grammar.md`), the suffix appended to its name: `Session.refresh+a1b2`.
 
-#### Примеры
+#### Examples
 
-Числа обозначают строки, в квадратных скобках — `parts`, знак `+…` — суффикс.
+Numbers denote lines, square brackets hold `parts`, the sign `+…` is the suffix.
 
-| исходник | узлы |
+| source | nodes |
 |---|---|
-| C: `int f(int);` на строке 1, определение `f` на 3–5 | `f` 3–5 [1] |
-| C, Python: `f` определена на 2–4 и на 6–8 в двух ветках условия, заголовки разные | `f` 2–4 [6–8] |
-| Java: `int size(int a)` и `int size(String s)` | `size+…`, `size+…` |
-| Java: поле `name` и метод `name()` | метод `name`, поле `name+…` |
-| TypeScript: `type User = …` и `const User = …` | псевдоним `User`, константа `User+…` |
-| TypeScript: две сигнатуры `parse` на строках 1 и 2, реализация на 3–6 | `parse` 3–6 [1, 2] |
-| C++: `void f(int);` и единственное определение `void f(int count) { … }` | `f` — определение, прототип в `parts` |
-| C++: `Socket() { … }` и `Socket(const Socket&) = delete;` | `Socket+…`, `Socket+…`: удалённый конструктор закончен и в объединении не участвует |
-| Swift: `struct Row` на 1–9 и `extension Row: Hashable` на 11–20 | `Row` 1–9 [11–20], база `Hashable:conforms`, дети обоих блоков вместе |
-| Swift: `func make()` и `static func make()` | метод экземпляра `make`, метод типа `make+…` |
-| Swift: `var count: Int` и `func count(where:)` | метод `count`, свойство `count+…` |
-| Objective-C: `@interface A` на 1–9 и `@implementation A` на 11–40 | класс `A` 1–9 [11–40]; методы, объявленные в первом и определённые во втором, — по одному узлу со строками определения |
-| Objective-C: `@interface A ()` на 1–4 и `@implementation A` на 6–20, самого класса в файле нет | `A` 6–20 [1–4]: тело есть только у `@implementation` |
-| Objective-C: `@property title` на строке 4 и `- (NSString *)title { … }` на 20–26 | метод `title` 20–26 [4] |
-| Objective-C: класс и протокол `Cache` | класс `Cache`, протокол `Cache+…` |
-| Ruby: `class Session < Base` на 1–9 и `class Session` на 20–30 | `Session` 1–9 [20–30] |
-| Ruby: `def self.call` и `def call` | метод экземпляра `call`, метод класса `call+…` |
-| Rust: поле `depth` и метод `depth()` | метод `depth`, поле `depth+…` |
-| Rust: `fn trace` и `macro_rules! trace` | функция `trace`, макрос `trace+…` |
-| C#: две половины `partial class A` с одинаковым заголовком | `A`, вторая половина в `parts`. С разными заголовками — два узла с суффиксами |
+| C: `int f(int);` on line 1, the definition of `f` on 3–5 | `f` 3–5 [1] |
+| C, Python: `f` is defined on 2–4 and on 6–8 in two branches of a condition, the headers are different | `f` 2–4 [6–8] |
+| Java: `int size(int a)` and `int size(String s)` | `size+…`, `size+…` |
+| Java: field `name` and method `name()` | method `name`, field `name+…` |
+| TypeScript: `type User = …` and `const User = …` | alias `User`, constant `User+…` |
+| TypeScript: two signatures of `parse` on lines 1 and 2, the implementation on 3–6 | `parse` 3–6 [1, 2] |
+| C++: `void f(int);` and the only definition `void f(int count) { … }` | `f` is the definition, the prototype is in `parts` |
+| C++: `Socket() { … }` and `Socket(const Socket&) = delete;` | `Socket+…`, `Socket+…`: the deleted constructor is complete and takes no part in the merging |
+| Swift: `struct Row` on 1–9 and `extension Row: Hashable` on 11–20 | `Row` 1–9 [11–20], base `Hashable:conforms`, the children of both blocks together |
+| Swift: `func make()` and `static func make()` | instance method `make`, type method `make+…` |
+| Swift: `var count: Int` and `func count(where:)` | method `count`, property `count+…` |
+| Objective-C: `@interface A` on 1–9 and `@implementation A` on 11–40 | class `A` 1–9 [11–40]; the methods declared in the first and defined in the second are one node each, with the lines of the definition |
+| Objective-C: `@interface A ()` on 1–4 and `@implementation A` on 6–20, the class itself is not in the file | `A` 6–20 [1–4]: only `@implementation` has a body |
+| Objective-C: `@property title` on line 4 and `- (NSString *)title { … }` on 20–26 | method `title` 20–26 [4] |
+| Objective-C: class and protocol `Cache` | class `Cache`, protocol `Cache+…` |
+| Ruby: `class Session < Base` on 1–9 and `class Session` on 20–30 | `Session` 1–9 [20–30] |
+| Ruby: `def self.call` and `def call` | instance method `call`, class method `call+…` |
+| Rust: field `depth` and method `depth()` | method `depth`, field `depth+…` |
+| Rust: `fn trace` and `macro_rules! trace` | function `trace`, macro `trace+…` |
+| C#: two halves of `partial class A` with the same header | `A`, the second half in `parts`. With different headers, two nodes with suffixes |
 
-### 1.3. Базовые типы (`bases`)
+### 1.3. Base types (`bases`)
 
-Базовый тип — это имя, от которого объявление наследует или которое оно реализует по записи в своём заголовке: `{name, rel, line}`. `name` записывается как в исходнике, с квалификатором, но без аргументов обобщения, скобок вызова и пробелов: `Base`, `abc.ABC`, `fmt::Display`. `line` — строка, на которой стоит имя. Порядок — порядок текста.
+A base type is a name that the declaration inherits from or that it implements, as written in its header: `{name, rel, line}`. `name` is recorded as in the source text, with the qualifier but without generic arguments, call parentheses and spaces: `Base`, `abc.ABC`, `fmt::Display`. `line` is the line on which the name stands. The order is text order.
 
-`rel` равно `conforms`, если запись отличает реализацию интерфейса от наследования, иначе `inherits`.
+`rel` is `conforms` if the notation distinguishes the implementation of an interface from inheritance, otherwise `inherits`.
 
-| язык | `conforms` | `inherits` |
+| language | `conforms` | `inherits` |
 |---|---|---|
-| TypeScript, Java, PHP | `implements`; `use` трейта в теле типа PHP | `extends` |
-| JavaScript, Python, C++ | | все; у Python только позиционные аргументы (`metaclass=M` пропускается) |
-| Go | | встроенные поля структуры (`B`, `*B`, `pkg.B`) и встроенные интерфейсы |
-| Rust | трейт в `impl Trait for T` | трейты после двоеточия у `trait`; времена жизни и `?Sized` пропускаются |
-| Swift | всё после двоеточия у `struct`, `actor`, `extension` | всё после двоеточия у `class`, `enum`, `protocol`: суперкласс и тип значений по тексту не отличить от протокола |
-| Kotlin | имя без скобок вызова у класса, объекта и перечисления, в том числе с `by` | имя со скобками вызова; все предки интерфейса |
-| C# | все у `struct` и `record struct`; у `class` и `record` — те, чей последний сегмент начинается с `I` и заглавной буквы (`IDisposable`) | остальные у `class` и `record`; все предки интерфейса |
-| Objective-C | протоколы класса, категории и расширения | надкласс; протоколы, которые уточняет протокол |
-| Ruby | аргументы `include`, `extend`, `prepend` | класс после `<` и аргумент `Class.new(Base)` |
+| TypeScript, Java, PHP | `implements`; `use` of a trait in the body of a PHP type | `extends` |
+| JavaScript, Python, C++ | | all; for Python only positional arguments (`metaclass=M` is skipped) |
+| Go | | embedded fields of a struct (`B`, `*B`, `pkg.B`) and embedded interfaces |
+| Rust | the trait in `impl Trait for T` | the traits after the colon for `trait`; lifetimes and `?Sized` are skipped |
+| Swift | everything after the colon for `struct`, `actor`, `extension` | everything after the colon for `class`, `enum`, `protocol`: a superclass and an underlying type cannot be distinguished from a protocol by the text |
+| Kotlin | a name without call parentheses for a class, an object and an enum, including with `by` | a name with call parentheses; all ancestors of an interface |
+| C# | all for `struct` and `record struct`; for `class` and `record`, those whose last segment begins with `I` and an uppercase letter (`IDisposable`) | the others for `class` and `record`; all ancestors of an interface |
+| Objective-C | the protocols of a class, a category and an extension | the superclass; the protocols that a protocol refines |
+| Ruby | the arguments of `include`, `extend`, `prepend` | the class after `<` and the argument of `Class.new(Base)` |
 
-Базовыми типами не считаются тип значений перечисления в C#, PHP и C++ (`enum E : byte`), ограничения обобщений (`where`), атрибуты (`#[derive(Debug)]`) и аннотации.
+The following do not count as base types: the underlying type of an enum in C#, PHP and C++ (`enum E : byte`), generic constraints (`where`), attributes (`#[derive(Debug)]`) and annotations.
 
-### 1.4. Члены, которые сами называют владельца
+### 1.4. Members that name their owner themselves
 
-Объявление может стоять вне своего типа и назвать его само: метод Go с получателем, `void Foo::bar() { … }` в C++, функция-расширение в Kotlin, `class A::B` в Ruby, `namespace A.B` в TypeScript. Назвать владельца может и тип: `struct Session::Impl { … }`. Такое объявление помещается в своего владельца, а не туда, где оно написано.
+A declaration may stand outside its type and name it itself: a Go method with a receiver, `void Foo::bar() { … }` in C++, an extension function in Kotlin, `class A::B` in Ruby, `namespace A.B` in TypeScript. A type may name an owner too: `struct Session::Impl { … }`. Such a declaration is placed in its owner, not where it is written.
 
-**Кто называет владельца:**
+**Who names an owner:**
 
-| язык | запись | путь владельца |
+| language | notation | owner path |
 |---|---|---|
 | Go | `func (s *Server) Start()` | `Server` |
 | C++ | `void ns::Grid::Cell::clear() { … }`, `int Counter::total = 0;`, `struct Session::Impl { … }` | `ns`, `Grid`, `Cell`; `Counter`; `Session` |
-| Kotlin | функция и свойство с типом перед точкой, стоящие прямо в файле: `fun Map.Entry<K, V>.swap()` | `Map`, `Entry` |
-| Ruby | `class Billing::Tax::Rate`, `Billing::LIMIT = 1`, `def Billing.reset`; `def f` прямо внутри `class << Billing` и `Billing.class_eval do` | `Billing`, `Tax`; `Billing` |
+| Kotlin | a function and a property with a type before the dot, standing directly in the file: `fun Map.Entry<K, V>.swap()` | `Map`, `Entry` |
+| Ruby | `class Billing::Tax::Rate`, `Billing::LIMIT = 1`, `def Billing.reset`; `def f` directly inside `class << Billing` and `Billing.class_eval do` | `Billing`, `Tax`; `Billing` |
 | TypeScript, TSX | `namespace A.B.C { … }` | `A`, `B` |
 
-Расширение Kotlin внутри класса владельца не называет: вызвать его можно только в этом классе, значит, это его член. Явная реализация `void IDisposable.Dispose()` в C# тоже: `IDisposable` — интерфейс, а не владелец. `self` в Ruby — не владелец, `def self.f` принадлежит объемлющему типу.
+A Kotlin extension inside a class does not name an owner: it can be called only in this class, which means that it is its member. Neither does the explicit implementation `void IDisposable.Dispose()` in C#: `IDisposable` is an interface, not an owner. `self` in Ruby is not an owner; `def self.f` belongs to the enclosing type.
 
-**Путь** делится на сегменты по `.`, `::` и `->`. Аргументы обобщения, скобки, пробелы и знаки `*`, `&`, `?`, `!` в него не входят: `pkg.Server[T]` — это `pkg`, `Server`. От пути длиннее 64 сегментов берутся последние 64.
+**The path** is split into segments at `.`, `::` and `->`. Generic arguments, brackets, spaces and the signs `*`, `&`, `?`, `!` are not part of it: `pkg.Server[T]` is `pkg`, `Server`. Of a path longer than 64 segments the last 64 are taken.
 
-**Блоки `ext`** называют тип, который расширяют. Если имя состоит из одного сегмента, блок остаётся там, где написан; с типом того же имени в том же контейнере его объединяет 1.2. Имя из нескольких сегментов (`extension App.Outer.Inner` в Swift) — это путь, и блок ищет свой тип так же, как член ищет владельца. В Rust и C# именем блока служит только последний сегмент: `impl Draw for crate::geometry::Meters` — это `Meters`, `extension(Shop.Order order)` — это `Order`. В Rust перед ним стоят модули, а в C# члены блока вызывают через класс, внутри которого блок написан, поэтому переносить блок нельзя.
+**`ext` blocks** name the type that they extend. If the name consists of one segment, the block stays where it is written; 1.2 merges it with the type of the same name in the same container. A name of several segments (`extension App.Outer.Inner` in Swift) is a path, and the block looks up its type in the same way as a member looks up its owner. In Rust and C# only the last segment serves as the name of the block: `impl Draw for crate::geometry::Meters` is `Meters`, `extension(Shop.Order order)` is `Order`. In Rust, modules stand before it, and in C# the members of the block are called through the class inside which the block is written; therefore the block must not be moved.
 
-**Поиск владельца:**
+**Owner lookup:**
 
-1. Побеждает самый длинный хвост пути, который удалось найти. Для `ns::Grid::Cell` сначала ищется `ns.Grid.Cell`, затем `Grid.Cell`, затем `Cell`.
-2. Каждый хвост ищется сначала в ближайшем объемлющем объявлении, затем в следующем наружу и последним — в файле.
-3. Хвост найден, если его первый сегмент называет в этом месте тип или блок `ext`, а каждый следующий — тип или блок `ext` внутри предыдущего. Псевдоним типа годится. Контейнер, созданный движком, владельцем не считается.
-4. Если имя в найденном месте носят несколько объявлений, берётся первый по положению тип, а без типов — первый блок `ext`.
+1. The longest tail of the path that can be found wins. For `ns::Grid::Cell`, `ns.Grid.Cell` is looked up first, then `Grid.Cell`, then `Cell`.
+2. Each tail is looked up first in the nearest enclosing declaration, then in the next one outward and last in the file.
+3. A tail is found if its first segment names a type or an `ext` block in this place, and each next one names a type or an `ext` block inside the previous one. A type alias qualifies. A container created by the engine does not count as an owner.
+4. If several declarations bear the name in the place found, the first type by position is taken, and without types the first `ext` block.
 
-**Порядок размещения.** Объявление с владельцем можно найти только там, куда оно помещено, а не там, где оно написано. Поэтому сначала размещаются типы, затем блоки `ext`, затем члены. Среди типов и среди блоков раньше идут те, у кого путь короче, при равной длине — по положению. Если объявление стоит внутри другого, ещё не размещённого, сначала размещается внешнее.
+**Placement order.** A declaration with an owner can be found only where it is placed, not where it is written. Therefore types are placed first, then `ext` blocks, then members. Among types and among blocks those with a shorter path come earlier; with equal length, by position. If a declaration stands inside another one that is not yet placed, the outer one is placed first.
 
-**Владелец найден.** Объявление становится ребёнком найденного типа. Блок `ext` получает имя найденного типа и становится рядом с ним, в том же контейнере; дальше их объединяет 1.2.
+**The owner is found.** The declaration becomes a child of the type found. An `ext` block gets the name of the type found and comes to stand next to it, in the same container; then 1.2 merges them.
 
-**Владелец не найден.** Блок `ext` остаётся там, где написан, а его имя — весь путь через точку: `Outer.Inner` (в `sym` точка внутри имени закодирована: `Outer%2EInner`). Для любого другого объявления движок создаёт контейнер в том месте, где оно написано: `kind: ext`, `tag: methods`, пустая сигнатура, флаг `synthetic`, строки первого по положению члена. Сколько контейнеров создаётся, задаёт настройка `ownerPath`:
+**The owner is not found.** An `ext` block stays where it is written, and its name is the whole dot-separated path: `Outer.Inner` (in `sym` the dot inside the name is encoded: `Outer%2EInner`). For any other declaration the engine creates a container in the place where it is written: `kind: ext`, `tag: methods`, an empty signature, the `synthetic` flag, the lines of the first member by position. How many containers are created is given by the `ownerPath` setting:
 
-| `ownerPath` | что создаётся для пути `A::B::C` | языки |
+| `ownerPath` | what is created for the path `A::B::C` | languages |
 |---|---|---|
-| `last` (если не задано) | один контейнер с последним сегментом: `C` | C++, Go |
-| `whole` | один контейнер со всем путём: `A.B.C` | Kotlin |
-| `nested` | по контейнеру на сегмент: `A`, в нём `B`, в нём `C`. Сегменты, которые в файле уже есть, используются; первый из них ищется наружу | Ruby, TypeScript, TSX |
+| `last` (if not given) | one container with the last segment: `C` | C++, Go |
+| `whole` | one container with the whole path: `A.B.C` | Kotlin |
+| `nested` | one container per segment: `A`, in it `B`, in it `C`. Segments that are already in the file are used; the first of them is looked up outward | Ruby, TypeScript, TSX |
 
-Члены с одним и тем же неизвестным владельцем, написанные в одном месте, попадают в один контейнер. Созданные контейнеры считаются в глубину вложенности (1.1): при `nested` их создаётся не больше, чем осталось уровней до 64, но хотя бы один, и берутся последние сегменты пути.
+Members with the same unknown owner that are written in one place go into one container. The created containers count toward the nesting depth (1.1): with `nested`, at most as many of them are created as there are levels left up to 64, but at least one, and the last segments of the path are taken.
 
-**Метки.** `function` у члена типа становится `method` по шагу 2 процедуры 1.2. Статическое поле C++, определённое вне класса (`int Counter::total = 0;`), получает от запроса метку `field`.
+**Tags.** For a member of a type, `function` becomes `method` according to step 2 of the procedure in 1.2. A static C++ field defined outside the class (`int Counter::total = 0;`) gets the tag `field` from the query.
 
-| исходник | узлы |
+| source | nodes |
 |---|---|
-| Go: `func (s *Server) Start() {}`, типа `Server` в файле нет | контейнер `Server`, в нём метод `Start` |
-| C++: `struct Grid { struct Cell { void clear(); }; };` и `void ns::Grid::Cell::clear() {}` | `Grid`, `Grid.Cell`, `Grid.Cell.clear`: главное объявление — определение, объявление в структуре — в `parts` |
-| Kotlin: `fun Color.Companion.parse() {}`, типа `Color` в файле нет | контейнер `Color.Companion` (`Color%2ECompanion` в `sym`), в нём метод `parse` |
-| Ruby: `class A::B; end`, ниже `class A::B::C; end` и `def B.f; end` | контейнер `A`, классы `A.B` и `A.B.C`; контейнер `B` в файле, в нём метод `B.f`: в файле `B` нет, он есть только внутри `A` |
-| Swift: `struct Outer { struct Inner {} }` и `extension App.Outer.Inner {}` | `Outer`, `Outer.Inner` — структура, расширение в `parts` |
-| TypeScript: `namespace Shop.Cart {}` и ниже `namespace Shop { namespace Cart {} }` | `Shop`, `Shop.Cart` — первое объявление, второе в `parts` |
+| Go: `func (s *Server) Start() {}`, there is no type `Server` in the file | container `Server`, in it method `Start` |
+| C++: `struct Grid { struct Cell { void clear(); }; };` and `void ns::Grid::Cell::clear() {}` | `Grid`, `Grid.Cell`, `Grid.Cell.clear`: the primary declaration is the definition, the declaration in the struct is in `parts` |
+| Kotlin: `fun Color.Companion.parse() {}`, there is no type `Color` in the file | container `Color.Companion` (`Color%2ECompanion` in `sym`), in it method `parse` |
+| Ruby: `class A::B; end`, below it `class A::B::C; end` and `def B.f; end` | container `A`, classes `A.B` and `A.B.C`; container `B` in the file, in it method `B.f`: there is no `B` in the file, it exists only inside `A` |
+| Swift: `struct Outer { struct Inner {} }` and `extension App.Outer.Inner {}` | `Outer`, `Outer.Inner` is the struct, the extension is in `parts` |
+| TypeScript: `namespace Shop.Cart {}` and below it `namespace Shop { namespace Cart {} }` | `Shop`, `Shop.Cart` is the first declaration, the second is in `parts` |
 
-### 1.5. Импорты (`imports`)
+### 1.5. Imports (`imports`)
 
-Один факт на один импортируемый модуль. Инструкция, называющая несколько модулей, даёт несколько фактов: `import a, b` в Python, `use A\B, C\D;` в PHP. Исключение — инструкция с деревом или группой: `use a::{b, c::d};` в Rust и `use A\{B, C};` в PHP дают один факт на всю инструкцию (таблица «Что записывается» ниже). Импорт в ветке условной компиляции — обычный факт; повторный импорт того же модуля — второй факт.
+One fact per imported module. A statement that names several modules gives several facts: `import a, b` in Python, `use A\B, C\D;` in PHP. The exception is a statement with a tree or a group: `use a::{b, c::d};` in Rust and `use A\{B, C};` in PHP give one fact for the whole statement (the table "What is recorded" below). An import in a branch of conditional compilation is an ordinary fact; a repeated import of the same module is a second fact.
 
-- `line` — строка, где начинается инструкция импорта, вместе с её атрибутами. Если инструкция называет несколько модулей, — строка, где записан этот модуль (спецификация в `import ( … )` языка Go). У вызова (`require`, `import()`) — строка вызова. Исключение — Rust: атрибуты над `use` стоят отдельно и в строку не входят.
-- `spec` — указатель модуля, как написан, без кавычек и угловых скобок, в одну строку. Обратные кавычки, `@` и `r#`, которые позволяют использовать ключевое слово как имя, снимаются и здесь: ``import a.`object`.Key`` даёт `a.object.Key`.
-- `alias` — локальное имя модуля целиком: `import numpy as np`.
-- `names` — импортируемые имена в порядке текста. `name` — имя в цели: `default` для импорта по умолчанию, `*` для модуля как пространства имён. `alias` — локальное имя, если оно отличается. `typeOnly` — имя нужно только типам: `import { type A }`.
-- `flags` и `form` — ниже.
+- `line` is the line where the import statement begins, together with its attributes. If the statement names several modules, it is the line where this module is written (the specification in `import ( … )` of Go). For a call (`require`, `import()`) it is the line of the call. The exception is Rust: the attributes above `use` stand separately and are not part of the line.
+- `spec` is the module specifier, as written, without quotes and angle brackets, in one line. Backticks, `@` and `r#`, which allow a keyword to be used as a name, are stripped here too: ``import a.`object`.Key`` gives `a.object.Key`.
+- `alias` is the local name of the module as a whole: `import numpy as np`.
+- `names` are the imported names in text order. `name` is the name in the target: `default` for a default import, `*` for the module as a namespace. `alias` is the local name, if it differs. `typeOnly`: the name is needed only by types: `import { type A }`.
+- `flags` and `form`: below.
 
-| флаг | когда ставится |
+| flag | when it is set |
 |---|---|
-| `typeOnly` | импорт существует только для проверки типов: `import type` и `export type … from` в TypeScript, `if TYPE_CHECKING:` в Python |
-| `lazy` | модуль загружается, когда выполняется функция: `import` в теле функции Python, `import()` и `require()` в теле функции TypeScript и JavaScript, `require` в методе Ruby и в функции PHP, а также `autoload` в Ruby всегда |
-| `reexport` | импортированное видно тем, кто импортирует этот файл: `export … from`, `pub use` в Rust, `@_exported` в Swift, `requires transitive` в Java |
-| `dynamic` | импорт — вызов функции внутри выражения: `import('./x')` и `require('./x')` в TypeScript и JavaScript |
-| `star` | в область файла попадают все имена цели |
+| `typeOnly` | the import exists only for type checking: `import type` and `export type … from` in TypeScript, `if TYPE_CHECKING:` in Python |
+| `lazy` | the module is loaded when a function runs: `import` in the body of a Python function, `import()` and `require()` in the body of a function in TypeScript and JavaScript, `require` in a Ruby method and in a PHP function and also `autoload` in Ruby always |
+| `reexport` | what is imported is visible to those who import this file: `export … from`, `pub use` in Rust, `@_exported` in Swift, `requires transitive` in Java |
+| `dynamic` | the import is a function call inside an expression: `import('./x')` and `require('./x')` in TypeScript and JavaScript |
+| `star` | all names of the target go into the scope of the file |
 
-`lazy` значит «загрузка отложена», а не «импорт стоит внутри функции». Поэтому `use` в теле функции Rust и `#include` в теле функции C флага не получают, а `import('./x')` на верхнем уровне получает только `dynamic`. Функция, служащая значением имени, — тоже функция: в `const load = () => import('./chart.mjs')` импорт получает `dynamic` и `lazy`.
+`lazy` means "loading is deferred", not "the import stands inside a function". Therefore `use` in the body of a Rust function and `#include` in the body of a C function do not get the flag, and `import('./x')` at the top level gets only `dynamic`. A function that serves as the value of a name is a function too: in `const load = () => import('./chart.mjs')` the import gets `dynamic` and `lazy`.
 
-**Что записывается:**
+**What is recorded:**
 
-| язык | `spec` | `names` | `star` |
+| language | `spec` | `names` | `star` |
 |---|---|---|---|
-| C, C++, Objective-C | путь заголовка; у `@import M.Sub;` — модуль | нет | всегда |
-| C# | пространство имён или тип | нет | у `using` без псевдонима; у `using X = A.B;` вместо него `alias` |
-| Go | путь пакета | нет | у `import . "x"`, `alias` у него `.`; у `import _ "x"` `alias` равен `_` |
-| Java, Kotlin | полное имя вместе с последним сегментом; у `a.b.*` — `a.b` | последний сегмент, в Kotlin и `C as D` | у `.*` |
-| JavaScript, TypeScript, TSX | указатель модуля | по записи | у `export * from` |
-| PHP, `use` | полное имя; у группы `use A\{B, C as D};` — общая часть `A` | последний сегмент с псевдонимом; у группы — всё, что в скобках, как написано | нет |
-| PHP, `require` и `include` | содержимое строки; другое выражение — как написано | нет | всегда |
-| Python | модуль с точками впереди: `.x`, `.` | по записи | у `from x import *` |
-| Ruby | путь | только у `autoload` — константа | всегда, кроме `autoload` |
-| Rust, `use` | всё дерево после `use`: `a::{b, c::d as e}` | все листья дерева: `b`, `d as e` | если всё дерево — один путь, который кончается на `::*` |
-| Swift | модуль | имя у `import struct M.X` | у импорта целого модуля |
+| C, C++, Objective-C | the path of the header file; for `@import M.Sub;` it is the module | none | always |
+| C# | the namespace or the type | none | for `using` without an alias; for `using X = A.B;`, `alias` instead of it |
+| Go | the path of the package | none | for `import . "x"`, its `alias` is `.`; for `import _ "x"` `alias` is `_` |
+| Java, Kotlin | the full name together with the last segment; for `a.b.*` it is `a.b` | the last segment, in Kotlin also `C as D` | for `.*` |
+| JavaScript, TypeScript, TSX | the module specifier | as written | for `export * from` |
+| PHP, `use` | the full name; for the group `use A\{B, C as D};` it is the common part `A` | the last segment with the alias; for a group it is everything in the braces, as written | no |
+| PHP, `require` and `include` | the content of the string; another expression, as written | none | always |
+| Python | the module with the dots in front: `.x`, `.` | as written | for `from x import *` |
+| Ruby | the path | only for `autoload`: the constant | always, except `autoload` |
+| Rust, `use` | the whole tree after `use`: `a::{b, c::d as e}` | all leaves of the tree: `b`, `d as e` | if the whole tree is one path that ends in `::*` |
+| Swift | the module | the name for `import struct M.X` | for an import of a whole module |
 
-**`form`** — метка формы. Она нужна там, где по остальным полям не понять, что написано. Других значений нет:
+**`form`** is the form tag. It is needed where what is written cannot be understood from the other fields. There are no other values:
 
-| язык | `form` | запись |
+| language | `form` | notation |
 |---|---|---|
 | C, C++, Objective-C | `system` | `#include <x.h>`, `#import <x.h>` |
 | C, C++, Objective-C | `macro` | `#include CONFIG_HEADER` |
@@ -458,343 +458,343 @@
 | C# | `static`, `global`, `global static` | `using static A.B;`, `global using A;`, `global using static A.B;` |
 | C# | `extern` | `extern alias Legacy;` |
 | Java | `static` | `import static a.b.C.max;` |
-| Java | `requires` | `requires a.b;` в `module-info.java` |
+| Java | `requires` | `requires a.b;` in `module-info.java` |
 | PHP | `function`, `const` | `use function A\f;`, `use const A\X;` |
 | PHP | `group`, `function-group`, `const-group` | `use A\{B, C};`, `use function A\{f, g};`, `use const A\{X, Y};` |
-| PHP | `include` | `require`, `include` и их варианты с `_once`, если аргумент — одна строка без подстановок |
-| PHP | `computed` | то же с любым другим аргументом: `require __DIR__ . '/a.php';`; `spec` — выражение вместе с кавычками |
+| PHP | `include` | `require`, `include` and their `_once` variants, if the argument is one string without interpolation |
+| PHP | `computed` | the same with any other argument: `require __DIR__ . '/a.php';`; `spec` is the expression together with the quotes |
 | Ruby | `relative`, `load`, `autoload` | `require_relative '../a'`, `load 'a.rb'`, `autoload :Parser, 'billing/parser'` |
 | Rust | `mod` | `mod x;` |
-| Rust | `path` | `#[path = "sys/unix.rs"] mod sys;`: `spec` — путь, `alias` — `sys` |
+| Rust | `path` | `#[path = "sys/unix.rs"] mod sys;`: `spec` is the path, `alias` is `sys` |
 | Rust | `crate`, `include` | `extern crate alloc;`, `include!("tables.rs");` |
-| Swift | `struct`, `class`, `enum`, `protocol`, `typealias`, `func`, `let`, `var` | `import struct Foundation.URL`: слово вида |
-| Swift | `testable` | `@testable import App`, в том числе вместе со словом вида |
+| Swift | `struct`, `class`, `enum`, `protocol`, `typealias`, `func`, `let`, `var` | `import struct Foundation.URL`: the kind keyword |
+| Swift | `testable` | `@testable import App`, including together with a kind keyword |
 
-Полный список форм каждого языка и то, что импортом не считается, — в разделе 6 его инвентаря и в части 4.
+The full list of forms of each language and what does not count as an import are in section 6 of its inventory and in part 4.
 
-### 1.6. Локальные экспорты (`exports`)
+### 1.6. Local exports (`exports`)
 
-Записываются только там, где экспортируемое имя может отличаться от локального, то есть в TypeScript, TSX и JavaScript: `{name, local, line}`, где `name` — экспортируемое имя, `local` — локальное.
+They are recorded only where the exported name may differ from the local one, that is, in TypeScript, TSX and JavaScript: `{name, local, line}`, where `name` is the exported name, `local` is the local one.
 
-| исходник | `name` | `local` |
+| source | `name` | `local` |
 |---|---|---|
-| `export { a, b as c };` без `from` | `a`; `c` | `a`; `b` |
+| `export { a, b as c };` without `from` | `a`; `c` | `a`; `b` |
 | `export default foo;` | `default` | `foo` |
 | `export default class Foo { … }`, `export default function foo() { … }` | `default` | `Foo`; `foo` |
-| `module.exports = foo;` в JavaScript | `default` | `foo` |
+| `module.exports = foo;` in JavaScript | `default` | `foo` |
 | `module.exports = { a, b: c };` | `a`; `b` | `a`; `c` |
 | `exports.a = b;`, `module.exports.a = b;` | `a` | `b` |
 
-В CommonJS справа должно стоять простое имя; любое другое выражение экспорта не даёт. Безымянное объявление по умолчанию само называется `default`, поэтому записи в `exports` ему не нужно. Объявление под `export` тоже: его имя и есть экспортируемое. В остальных языках список пуст.
+In CommonJS a simple name must stand on the right; any other expression gives no export. An unnamed default declaration is itself named `default`; therefore it needs no entry in `exports`. Neither does a declaration under `export`: its name is the exported one. In the other languages the list is empty.
 
-### 1.7. Ссылки на типы (`refs`)
+### 1.7. Type references (`refs`)
 
-Только для языков с `uses.scm`: сейчас это Go и Java, где файл видит типы своего пакета без импорта. Каждое упоминание имени типа — одна запись `{name, qual?, line, from}` в порядке текста:
+Only for languages with `uses.scm`: at present these are Go and Java, where a file sees the types of its package without an import. Each mention of a type name is one entry `{name, qual?, line, from}` in text order:
 
-- `name` — имя типа без квалификатора, `qual` — квалификатор перед ним: `http.Handler` даёт `Handler` и `http`, `java.util.Date` — `Date` и `java.util`;
-- `line` — строка упоминания;
-- `from` — индекс самого внутреннего узла, которому принадлежит упоминание, или `-1`. Упоминание внутри одной из `parts` принадлежит узлу целиком.
+- `name` is the name of the type without the qualifier, `qual` is the qualifier before it: `http.Handler` gives `Handler` and `http`, `java.util.Date` gives `Date` and `java.util`;
+- `line` is the line of the mention;
+- `from` is the index of the innermost node to which the mention belongs, or `-1`. A mention inside one of the `parts` belongs to the node as a whole.
 
-Упоминание — это тип в сигнатуре, в поле, в теле функции, в аргументе обобщения. То, что объявление говорит о себе само, упоминанием не считается: его имя, владелец (`func (s *Server)`) и базовые типы. Аргументы базового типа считаются: `Base[Item]` упоминает `Item`. Тип, объявленный внутри функции, узлом не становится, поэтому то, что в него встроено, упоминает функция. Имена пакетов, параметры обобщения и предопределённые типы языка (`int`, `string`, `error` в Go) упоминаний не дают.
+A mention is a type in a signature, in a field, in the body of a function, in a generic argument. What a declaration says about itself does not count as a mention: its name, its owner (`func (s *Server)`) and its base types. The arguments of a base type count: `Base[Item]` mentions `Item`. A type declared inside a function does not become a node; therefore what is embedded in it is mentioned by the function. Package names, generic parameters and the predefined types of the language (`int`, `string`, `error` in Go) give no mentions.
 
-### 1.8. Пакет (`pkg`)
+### 1.8. Package (`pkg`)
 
-Имя пакета или пространства имён, которое файл объявляет для себя, как написано, без пробелов внутри:
+The name of the package or namespace that the file declares for itself, as written, without spaces inside:
 
-| язык | `pkg` |
+| language | `pkg` |
 |---|---|
-| Go, Java, Kotlin | имя из `package` |
-| C#, PHP | первое по тексту пространство имён верхнего уровня: `namespace A.B;` и `namespace A.B { … }` дают `A.B`, `namespace A { namespace B { … } }` — `A` |
-| остальные | нет |
+| Go, Java, Kotlin | the name from `package` |
+| C#, PHP | the first top-level namespace in the text: `namespace A.B;` and `namespace A.B { … }` give `A.B`, `namespace A { namespace B { … } }` gives `A` |
+| the others | none |
 
-У C++ `pkg` пуст: файл обычно открывает несколько пространств имён, и все они продолжаются в других файлах. Пространства имён, вложенные в первое, и следующие за ним узлами не становятся и нигде не записываются.
+For C++ `pkg` is empty: a file usually opens several namespaces, and all of them continue in other files. The namespaces nested in the first one and those that follow it do not become nodes and are not recorded anywhere.
 
-### 1.9. Размер, ошибки и пометка файла (`loc`, `errors`, `note`)
+### 1.9. Size, errors and file note (`loc`, `errors`, `note`)
 
-`loc` — число строк файла; последняя строка без перевода строки тоже считается. `errors` — число узлов дерева `ERROR` и `MISSING`: 0 значит, что файл разобран целиком. Объявления, которые удалось разобрать рядом с ошибкой, записываются как обычно.
+`loc` is the number of lines of the file; a last line without a newline counts too. `errors` is the number of `ERROR` and `MISSING` tree nodes: 0 means that the whole file is parsed. Declarations that can be parsed next to an error are recorded as usual.
 
-`note` есть, если из файла ничего не извлечено. Все списки у него пусты, описания нет, `loc` равен 0:
+`note` is present if nothing is extracted from the file. All its lists are empty, it has no description, `loc` is 0:
 
-| `note` | когда | `errors` |
+| `note` | when | `errors` |
 |---|---|---|
-| `binary` | в первых 8 КБ есть нулевой байт | 0 |
-| `too-large` | файл больше 1 МБ | 0 |
-| `parse-failed` | разбор прерван | 1 |
-| `extract-failed` | факты не удалось собрать | 1 |
+| `binary` | there is a NUL byte in the first 8 KB | 0 |
+| `too-large` | the file is larger than 1 MB | 0 |
+| `parse-failed` | parsing is aborted | 1 |
+| `extract-failed` | the facts cannot be assembled | 1 |
 
-Файл с пометками `parse-failed` и `extract-failed` читается заново при каждом запуске.
+A file with the note `parse-failed` or `extract-failed` is read again on every run.
 
-## 2. Запросы и настройки языка
+## 2. Queries and language settings
 
-Движок не знает ни одного языка: всё, что отличает язык от других, лежит в каталоге `queries/<id>/`.
+The engine knows no language: everything that distinguishes a language from the others lies in the directory `queries/<id>/`.
 
-| файл | что в нём |
+| file | what it holds |
 |---|---|
-| `language.json` | настройки (2.5) |
-| `structure.scm` | объявления, базовые типы, имя пакета (2.1) |
-| `imports.scm` | импорты и локальные экспорты (2.2) |
-| `uses.scm` | ссылки на типы (2.3); есть только у Go и Java |
+| `language.json` | settings (2.5) |
+| `structure.scm` | declarations, base types, package name (2.1) |
+| `imports.scm` | imports and local exports (2.2) |
+| `uses.scm` | type references (2.3); only Go and Java have it |
 
-Язык регистрируется самим наличием каталога. Пока в нём нет `structure.scm`, файлы языка видны в дереве проекта, но не разбираются. Проверить один файл: `node src/cli/main.ts debug facts <файл>`.
+A language is registered by the mere presence of the directory. As long as the directory has no `structure.scm`, the files of the language are visible in the project tree but are not parsed. To check one file: `node src/cli/main.ts debug facts <file>`.
 
-**Общее для всех запросов.** Поддерживаются предикаты `#eq?`, `#not-eq?`, `#match?`, `#not-match?`, `#any-of?`, `#not-any-of?`, их варианты для захвата из нескольких узлов `#any-eq?`, `#any-not-eq?`, `#any-match?`, `#any-not-match?` и директива `#set!`; всё остальное — ошибка (2.6). Захваты с подчёркиванием (`@_x`) служат только предикатам. Предикаты `#not-eq?`, `#not-match?` и `#not-any-of?` истинны и тогда, когда необязательный захват пуст, поэтому запрос может выразить отсутствие слова:
+**Common to all queries.** The `#eq?`, `#not-eq?`, `#match?`, `#not-match?`, `#any-of?` and `#not-any-of?` predicates, their variants for a capture of several nodes `#any-eq?`, `#any-not-eq?`, `#any-match?`, `#any-not-match?` and the `#set!` directive are supported; everything else is an error (2.6). Captures with an underscore (`@_x`) serve only predicates. The `#not-eq?`, `#not-match?` and `#not-any-of?` predicates are also true when an optional capture is empty; therefore a query can express the absence of a word:
 
 ```scm
-; Java: видно снаружи всё, у чего нет слова private
+; Java: everything without the word private is visible from outside
 ((method_declaration (modifiers)? @_modifiers name: (identifier) @name)
  (#not-match? @_modifiers "\\bprivate\\b")
  (#set! exported))
 ```
 
-При пустом захвате истинен и `#eq?`, а `#match?` и `#any-of?` ложны. Поэтому присутствие слова проверяют ими, а не `#eq?`: иначе шаблон сработает и там, где слова нет.
+When the capture is empty, `#eq?` is true too, while `#match?` and `#any-of?` are false. Therefore the presence of a word is checked with them, not with `#eq?`: otherwise the pattern also matches where the word is absent.
 
-Если модификаторы — отдельные узлы дерева, как `(modifier)` в C#, их захватывают все сразу: `(modifier)* @_modifiers`. Тогда предикат должен выполняться для каждого захваченного узла, а его вариант с `any-` — хотя бы для одного. С `(modifier)? @_modifiers` шаблон срабатывает отдельно на каждом модификаторе, и `static private` проходит проверку на отсутствие `private` по слову `static`.
+If the modifiers are separate tree nodes, like `(modifier)` in C#, they are captured all at once: `(modifier)* @_modifiers`. Then the predicate must hold for every captured node, and its `any-` variant for at least one. With `(modifier)? @_modifiers` the pattern matches separately on each modifier, and `static private` passes the check for the absence of `private` on the word `static`.
 
-Если конструкцию нельзя выразить захватами, директивами и настройками этой части, запрос не подгоняют и движок ради одного языка не правят, а сообщают о нехватке.
+If a construct cannot be expressed with the captures, directives and settings of this part, the query is not bent to fit and the engine is not changed for the sake of one language, but the gap is reported.
 
 ### 2.1. `structure.scm`
 
-**Все захваты:**
+**All captures:**
 
-| захват | что захватить | что с ним делает движок |
+| capture | what to capture | what the engine does with it |
 |---|---|---|
-| `@def.<kind>.<tag>` | узел дерева, который и есть объявление, вместе со значением | создаёт объявление; `kind` — `type`, `ext` или `member`, `tag` — метка из 1.1. Захвата `@def` без вида и метки нет |
-| `@name` | имя; если оно состоит из частей — каждую часть | по первому узлу `@name` объединяются совпадения; части склеиваются в порядке текста без разделителя |
-| `@statement` | инструкцию вокруг объявления: `export …`, `const …;`, `typedef …;`, `static …;` | даёт диапазон, начало сигнатуры и комментарий одному или нескольким именам |
-| `@body` | блок, значение или то, что служит телом (1.1) | сигнатура кончается перед ним; у объявления есть тело; у члена всё, что начинается с этого места, локально |
-| `@sigend` | узел, перед которым кончается сигнатура, хотя тела нет: первый член `@interface` | только конец сигнатуры |
-| `@owner` | владельца (1.4), можно вместе с именем: `A::B::f` | текст перед именем делится на сегменты |
-| `@base`, `@base.conforms` | имя базового типа, по узлу на каждый | запись в `bases` с `inherits` или `conforms` (1.3) |
-| `@doc` | строку или комментарий, который описывает то, внутри чего стоит | документация объявления, а в шаблоне без `@name` и `@def` — описание файла (1.1). `docIgnore` к нему не применяется |
-| `@package` | имя пакета, отдельным шаблоном без `@name` и `@def` | `pkg`; из нескольких берётся первое по тексту. Комментарий над этой инструкцией может описывать файл (1.1) |
-| `@local` | узел дерева, содержимое которого снаружи не видно | ни сам узел, ни то, что внутри, не становится узлом фактов |
-| `@local.block` | блок, из которого видно только поднятое | то же, но объявления с `hoisted` остаются |
-| `@_x` | что угодно | ничего; для предикатов |
+| `@def.<kind>.<tag>` | the tree node that is the declaration itself, together with the value | creates a declaration; `kind` is `type`, `ext` or `member`, `tag` is a tag from 1.1. There is no `@def` capture without a kind and a tag |
+| `@name` | the name; if it consists of parts, each part | matches are merged by the first `@name` node; the parts are concatenated in text order without a separator |
+| `@statement` | the statement around the declaration: `export …`, `const …;`, `typedef …;`, `static …;` | gives the range, the start of the signature and the comment to one name or several |
+| `@body` | the block, the value or whatever serves as the body (1.1) | the signature ends before it; the declaration has a body; for a member, everything that begins from this place on is local |
+| `@sigend` | the node before which the signature ends although there is no body: the first member of an `@interface` | only the end of the signature |
+| `@owner` | the owner (1.4), may be together with the name: `A::B::f` | the text before the name is split into segments |
+| `@base`, `@base.conforms` | the name of a base type, one node per base type | an entry in `bases` with `inherits` or `conforms` (1.3) |
+| `@doc` | a string or a comment that describes what it stands inside | the documentation of the declaration, and in a pattern without `@name` and `@def` the file description (1.1). `docIgnore` is not applied to it |
+| `@package` | the package name, in a separate pattern without `@name` and `@def` | `pkg`; of several, the first in the text is taken. The comment above this statement may describe the file (1.1) |
+| `@local` | a tree node whose content is not visible from outside | neither the node itself nor what is inside becomes a node of the facts |
+| `@local.block` | a block of which only hoisted declarations are visible | the same, but declarations with `hoisted` stay |
+| `@_x` | anything | nothing; for predicates |
 
-**Все директивы:**
+**All directives:**
 
-| директива | смысл |
+| directive | meaning |
 |---|---|
-| `(#set! name "default")` | имя, которого в тексте нет; важнее `@name` |
-| `(#set! exported)`, `(#set! accessor)`, `(#set! bodiless)` | одноимённый флаг (1.1) |
-| `(#set! static)` | член принадлежит самому типу, а не экземпляру (1.2); в факты не попадает |
-| `(#set! hoisted)` | объявление видно за пределами всех `@local.block`, в которых оно стоит |
+| `(#set! name "default")` | a name that is not in the text; takes precedence over `@name` |
+| `(#set! exported)`, `(#set! accessor)`, `(#set! bodiless)` | the flag of the same name (1.1) |
+| `(#set! static)` | the member belongs to the type itself, not to the instance (1.2); this does not go into the facts |
+| `(#set! hoisted)` | the declaration is visible outside every `@local.block` in which it stands |
 
-#### Одно объявление — несколько совпадений
+#### One declaration, several matches
 
-Совпадения, у которых первый по тексту узел `@name` один и тот же, описывают одно объявление. Если имени в совпадении нет, ключом служит узел `@def`. Данные совпадений объединяются так:
+Matches whose first `@name` node in the text is the same describe one declaration. If a match has no name, the `@def` node serves as the key. The data of the matches is merged as follows:
 
-- `@def` и `@statement` — побеждает самый широкий узел. Диапазон без `@statement` — это диапазон самого широкого `@def`.
-- Вид и метка, `@owner`, `@doc`, `(#set! name …)` и конец сигнатуры (`@body`, `@sigend`) — побеждает шаблон, который стоит в файле ниже. Внутри одного совпадения сигнатура кончается перед самым ранним из узлов `@body` и `@sigend`.
-- Тело есть, если `@body` захватило хотя бы одно совпадение.
-- Базовые типы и директивы складываются. Если один узел захвачен и как `@base`, и как `@base.conforms`, остаётся `conforms`.
-- Имя — самый длинный из списков частей.
+- `@def` and `@statement`: the widest node wins. The range without `@statement` is the range of the widest `@def`.
+- Kind and tag, `@owner`, `@doc`, `(#set! name …)` and the end of the signature (`@body`, `@sigend`): the pattern that stands below in the file wins. Within one match the signature ends before the earliest of the `@body` and `@sigend` nodes.
+- There is a body if at least one match captures `@body`.
+- Base types and directives add up. If one node is captured both as `@base` and as `@base.conforms`, `conforms` stays.
+- The name is the longest of the lists of parts.
 
-Поэтому шаблон с общей меткой стоит выше шаблонов с частными: сначала `member.method`, ниже — `member.constructor` для того же узла. Шаблону, который только добавляет данные, `@def` не нужен, но `@name` нужен: по нему движок узнаёт, к какому объявлению они относятся. Если `@def` нет ни в одном совпадении, узла не будет.
+Therefore a pattern with a general tag stands above the patterns with specific ones: first `member.method`, below it `member.constructor` for the same node. A pattern that only adds data does not need `@def` but needs `@name`: from it the engine learns which declaration the data belongs to. If no match has `@def`, there is no node.
 
 ```scm
 (function_definition name: (identifier) @name body: (block) @body) @def.member.function
-; декораторы расширяют диапазон
+; decorators widen the range
 (decorated_definition definition: (function_definition name: (identifier) @name)) @def.member.function
-; строка документации
+; docstring
 (function_definition name: (identifier) @name body: (block . (expression_statement (string) @doc)))
 ```
 
-Объявление с пустым именем узла не даёт.
+A declaration with an empty name gives no node.
 
-#### Инструкция с одним или несколькими именами
+#### A statement with one name or several
 
-`@statement` стоит в одном совпадении с `@name`. Сколько имён вводит инструкция, движок считает сам: каждое имя с этим же `@statement` — ещё одно, а объявление без `@statement`, стоящее внутри инструкции раньше первого имени, — тип, который она определяет.
+`@statement` stands in the same match as `@name`. The engine itself counts how many names a statement introduces: every name with this same `@statement` is one more, and a declaration without `@statement` that stands inside the statement before the first name is a type that the statement defines.
 
-- Одно имя и ни одного типа: инструкция и есть объявление. Диапазон, начало сигнатуры и комментарий берутся от неё.
-- Иначе диапазон каждого имени — его `@def`. Поэтому `@def` ставится на отдельный описатель (`variable_declarator`, `init_declarator`), а не на всю инструкцию. Начало сигнатуры и комментарий — по 1.1.
+- One name and no type: the statement is the declaration itself. The range, the start of the signature and the comment are taken from it.
+- Otherwise the range of each name is its `@def`. Therefore `@def` is put on the individual declarator (`variable_declarator`, `init_declarator`), not on the whole statement. The start of the signature and the comment: according to 1.1.
 
 ```scm
 ; const a = 1, b = 2;
 (lexical_declaration (variable_declarator name: (identifier) @name)) @statement
 (lexical_declaration (variable_declarator name: (identifier) @name value: (_)? @body) @def.member.const)
-; под export та же инструкция шире
+; under export the same statement is wider
 ((export_statement declaration: (_ (variable_declarator name: (identifier) @name))) @statement
  (#set! exported))
 ```
 
-В Go инструкцию не захватывают: `@def` вне группы стоит на всём объявлении, а в группе — на спецификации.
+In Go the statement is not captured: outside a group `@def` stands on the whole declaration, and in a group on the specification.
 
-#### Что не видно снаружи
+#### What is not visible from outside
 
-Движок сам скрывает только то, что стоит в члене начиная с его `@body`. Остальное должен пометить запрос:
+The engine itself hides only what stands in a member starting from its `@body`. The rest must be marked by the query:
 
-- **`@local`** — функции и классы без имени, лямбды, литералы объектов, блоки инициализации, члены с вычисляемым именем, а в языках с блочной областью видимости — и сами блоки (`if`, `for`, `try`).
-- **Заголовок ничего не скрывает.** Блок безымянной структуры в типе поля (`struct { int x; } pos;` в C, C++, Objective-C и Go) и поля варианта (`Rect { min: Point }` в Rust) нужно пометить `@local`. Тело константы перечисления Java — это `@body` константы. Члены, объявленные в параметрах конструктора, и константы безымянного `enum` помечать не нужно: они становятся соседями того, внутри чего стоят.
-- **Значение имени помечать можно.** `@local`, который охватывает начало `@body` ближайшего объемлющего объявления, — это значение этого объявления, и движок его пропускает. Поэтому запрос помечает `@local` все функции и классы в выражениях подряд, а `const A = class { … }` сохраняет свои члены.
-- **`@local` на том же узле, что и `@def`**, снимает само объявление. Так записывается конструкция, которая только выглядит объявлением: `const fs = require('fs')`.
-- **`@local.block`** нужен только там, где объявление может выйти из блока: `var` в TypeScript и JavaScript с директивой `hoisted`. В остальных языках достаточно `@local`.
+- **`@local`**: functions and classes without a name, lambdas, object literals, initializer blocks, members with a computed name and, in languages with block scope, also the blocks themselves (`if`, `for`, `try`).
+- **A header hides nothing.** The block of an unnamed struct in the type of a field (`struct { int x; } pos;` in C, C++, Objective-C and Go) and the fields of an enum case (`Rect { min: Point }` in Rust) must be marked `@local`. The body of a Java enum constant is the `@body` of the constant. Members declared in the parameters of a constructor and the constants of an unnamed `enum` need not be marked: they become siblings of what they stand inside.
+- **The value of a name may be marked.** `@local` that covers the start of the `@body` of the nearest enclosing declaration is the value of that declaration, and the engine skips it. Therefore the query marks all functions and classes in expressions `@local` without distinction, and `const A = class { … }` keeps its members.
+- **`@local` on the same node as `@def`** removes the declaration itself. This is how a construct that only looks like a declaration is expressed: `const fs = require('fs')`.
+- **`@local.block`** is needed only where a declaration may leave the block: `var` in TypeScript and JavaScript with the `hoisted` directive. In the other languages `@local` is enough.
 
-#### Тело и конец сигнатуры
+#### Body and end of the signature
 
-`@body` говорит две вещи: здесь кончается сигнатура, и это определение, а не обещание. Второе решает, какое объявление станет главным (1.2). `@sigend` говорит только первое.
+`@body` says two things: the signature ends here, and this is a definition, not a promise. The second decides which declaration becomes the primary one (1.2). `@sigend` says only the first.
 
-- Каждое значение захватывается как `@body`, даже число: иначе оно попадёт в сигнатуру, а объявления внутри него станут узлами.
-- Из блоков класса в Objective-C тело есть только у `@implementation`: `@body` — это `{`, первый член или, если блок пуст, `@end`. У `@interface`, `@protocol` и категории на том же месте стоит `@sigend`.
-- `= default` и `= delete` в классе C++ и у свободной функции — ни `@body`, ни `bodiless`: такое объявление закончено, но определения у него нет. Вне класса `A::A() = default;` — определение, и `= default` захватывается как `@body`. `virtual ~A() = 0;` — `bodiless`.
-- Список аксессоров без кода (`{ get; set; }`) не захватывается.
+- Every value is captured as `@body`, even a number: otherwise it goes into the signature, and the declarations inside it become nodes.
+- Of the class blocks in Objective-C only `@implementation` has a body: `@body` is `{`, the first member or, if the block is empty, `@end`. For `@interface`, `@protocol` and a category, `@sigend` stands in the same place.
+- `= default` and `= delete` in a C++ class and for a free function are neither `@body` nor `bodiless`: such a declaration is complete, but it has no definition. Outside the class, `A::A() = default;` is a definition, and `= default` is captured as `@body`. `virtual ~A() = 0;` is `bodiless`.
+- An accessor list without code (`{ get; set; }`) is not captured.
 
-#### Имена из частей и владельцы
+#### Multi-part names and owners
 
-Селектор Objective-C захватывается по частям, вместе с двоеточиями:
+An Objective-C selector is captured part by part, together with the colons:
 
 ```scm
 (method_declaration ((identifier) @name . (method_parameter . ":" @name))+)
 ```
 
-Владелец захватывается целиком вместе с именем, если отдельного узла для него в дереве нет:
+The owner is captured as a whole together with the name if the tree has no separate node for it:
 
 ```scm
-; void Grid::reset() { … }; для каждой глубины вложенности — свой шаблон
+; void Grid::reset() { … }; each nesting depth has its own pattern
 (function_definition
   declarator: (function_declarator declarator: (qualified_identifier name: (identifier) @name) @owner)
   body: (_) @body) @def.member.function
 ```
 
-Указатели, аргументы обобщения и скобки из владельца и из базового типа убирает движок, обратные кавычки и другие знаки из имён — настройка `nameStrip`.
+The engine removes pointers, generic arguments and brackets from the owner and from the base type; the `nameStrip` setting removes backticks and other signs from names.
 
-#### Время
+#### Time
 
-Шаблон вида `(parent (child) @x)`, где `parent` вкладывается сам в себя (сумма, вложенный вызов, список), на длинном выражении работает квадратично. Захватывайте сам узел: `(child) @x`. Шаблон, который начинается с `(_ …)` без поля или захватывает каждый идентификатор, выполняется на каждом узле дерева.
+A pattern like `(parent (child) @x)`, where `parent` nests inside itself (a sum, a nested call, a list), takes quadratic time on a long expression. Capture the node itself: `(child) @x`. A pattern that begins with `(_ …)` without a field or captures every identifier runs on every tree node.
 
 ### 2.2. `imports.scm`
 
-**Все захваты:**
+**All captures:**
 
-| захват | что захватить |
+| capture | what to capture |
 |---|---|
-| `@import` | узел одного импорта: один узел — один факт, `line` — его первая строка |
-| `@spec` | указатель модуля. Несколько узлов в одном совпадении дают текст от начала первого до конца последнего |
-| `@binding` с `@name` и необязательным `@alias` | одно импортируемое имя |
-| `@alias` в совпадении с `@import`, но без `@binding` | локальное имя модуля целиком |
-| `@lazy` | область, внутри которой импорт отложен: тело функции |
-| `@typeonly` | область, внутри которой импорт нужен только типам: тело `if TYPE_CHECKING:` |
-| `@export` с `@name` и необязательным `@alias` | локальный экспорт: `@name` — локальное имя, `@alias` — экспортируемое |
-| `@_x` | что угодно; для предикатов |
+| `@import` | the node of one import: one node is one fact, `line` is its first line |
+| `@spec` | the module specifier. Several nodes in one match give the text from the start of the first to the end of the last |
+| `@binding` with `@name` and an optional `@alias` | one imported name |
+| `@alias` in a match with `@import` but without `@binding` | the local name of the module as a whole |
+| `@lazy` | a region inside which the import is deferred: the body of a function |
+| `@typeonly` | a region inside which the import is needed only by types: the body of `if TYPE_CHECKING:` |
+| `@export` with `@name` and an optional `@alias` | a local export: `@name` is the local name, `@alias` is the exported one |
+| `@_x` | anything; for predicates |
 
-**Все директивы:**
+**All directives:**
 
-| директива | к чему относится | смысл |
+| directive | applies to | meaning |
 |---|---|---|
-| `(#set! typeOnly)` | к `@binding`, если он есть в совпадении, иначе к `@import` | флаг (1.5) |
-| `(#set! lazy)`, `(#set! reexport)`, `(#set! dynamic)`, `(#set! star)` | к `@import` | одноимённый флаг (1.5) |
-| `(#set! form "system")` | к `@import` | метка формы (1.5) |
-| `(#set! verbatim)` | к `@spec` того же шаблона | указатель — выражение: кавычки не снимаются, `nameStrip` не применяется |
-| `(#set! name "default")`, `(#set! name "*")` | к `@binding` | имя, которого в тексте нет |
-| `(#set! alias "default")` | к `@export` | экспортируемое имя, которого в тексте нет |
+| `(#set! typeOnly)` | `@binding` if the match has one, otherwise `@import` | the flag (1.5) |
+| `(#set! lazy)`, `(#set! reexport)`, `(#set! dynamic)`, `(#set! star)` | `@import` | the flag of the same name (1.5) |
+| `(#set! form "system")` | `@import` | the form tag (1.5) |
+| `(#set! verbatim)` | the `@spec` of the same pattern | the module specifier is an expression: quotes are not stripped, `nameStrip` is not applied |
+| `(#set! name "default")`, `(#set! name "*")` | `@binding` | a name that is not in the text |
+| `(#set! alias "default")` | `@export` | an exported name that is not in the text |
 
-**Как складываются совпадения.** Совпадения с одним узлом `@import` описывают один факт. Для `@spec`, `@alias` и `form` побеждает шаблон, который стоит в файле ниже; флаги складываются. `@binding` относится к `@import` из того же совпадения, а если его там нет — к ближайшему объемлющему `@import`. Факта не дают `@import` без `@spec`, `@binding` без имени или вне какого-либо импорта, `@export` без `@name`.
+**How matches add up.** Matches with the same `@import` node describe one fact. For `@spec`, `@alias` and `form` the pattern that stands below in the file wins; flags add up. `@binding` belongs to the `@import` of the same match, and if the match has none, to the nearest enclosing `@import`. `@import` without `@spec`, `@binding` without a name or outside any import and `@export` without `@name` give no fact.
 
-Кавычки и угловые скобки вокруг указателя, кавычки вокруг имён и всё, что описывает `nameStrip`, снимает движок. Псевдоним, равный имени, не записывается.
+The engine strips the quotes and angle brackets around the module specifier, the quotes around names and everything that `nameStrip` describes. An alias equal to the name is not recorded.
 
 ```scm
 ; import { a, b as c, type T } from './x'
 (import_statement source: (string) @spec) @import
 (import_specifier name: (_) @name alias: (_)? @alias) @binding
 ((import_specifier "type" name: (_)) @binding (#set! typeOnly))
-; import('./x') в теле стрелочной функции
+; import('./x') in the body of an arrow function
 ((call_expression function: (import) arguments: (arguments . (string) @spec)) @import (#set! dynamic))
 (arrow_function body: (_) @lazy)
 ```
 
 ### 2.3. `uses.scm`
 
-**Все захваты:** `@ref` — имя типа в месте упоминания, `@qual` в том же совпадении — квалификатор перед ним, `@_x` — для предикатов. Директив нет.
+**All captures:** `@ref` is the name of a type at the place of the mention, `@qual` in the same match is the qualifier before it, `@_x` is for predicates. There are no directives.
 
-Совпадения с одним узлом `@ref` — одно упоминание. Имя объявления, его владельца и его базовые типы запрос может захватывать вместе с остальными: движок знает о них из `structure.scm` и не записывает (1.7). Предопределённые типы исключает сам запрос предикатом `#not-any-of?`. Настройка `nameStrip` к ссылкам не применяется.
+Matches with the same `@ref` node are one mention. The query may capture the name of a declaration, its owner and its base types together with the others: the engine knows about them from `structure.scm` and does not record them (1.7). The query itself excludes predefined types with the `#not-any-of?` predicate. The `nameStrip` setting is not applied to type references.
 
-### 2.4. Крюки: что меняется в тексте перед разбором
+### 2.4. Hooks: what changes in the text before parsing
 
-Некоторые записи грамматика прочесть не может, хотя язык их допускает. Для них есть крюк — изменение текста перед разбором. Номера строк при этом не сдвигаются. Таблица крюков в `src/core/extract/prepass.ts` — единственное место, где движок называет язык по имени.
+The grammar cannot read some notations, although the language allows them. For them there is a hook: a change to the text before parsing. Line numbers do not shift in the process. The table of hooks in `src/core/extract/prepass.ts` is the only place where the engine names a language by name.
 
-| язык | крюк |
+| language | hook |
 |---|---|
-| TypeScript, TSX | в конце строки, под которой стоит строка, начинающаяся с `<`, ставится точка с запятой: грамматика не заканчивает там инструкцию сама |
-| C, C++, Objective-C | макросы убираются с дороги грамматики |
+| TypeScript, TSX | a semicolon is put at the end of a line under which stands a line that begins with `<`: the grammar does not end the statement there itself |
+| C, C++, Objective-C | macros are removed from the grammar's way |
 
-#### Макросы в C, C++ и Objective-C
+#### Macros in C, C++ and Objective-C
 
-Грамматика читает текст до препроцессора, и макрос на месте модификатора, атрибута или целого объявления для неё ошибка, которая уносит с собой соседние объявления. Поэтому такие макросы заменяются пробелами или ключевым словом не длиннее самого макроса. Каждый символ остаётся на своём месте. Запросы пишутся по дереву, которое получилось после замены.
+The grammar reads the text before the preprocessor, and a macro in the place of a modifier, an attribute or a whole declaration is for it an error that takes the neighboring declarations with it. Therefore such macros are replaced by spaces or by a keyword no longer than the macro itself. Every character stays in its place. Queries are written for the tree that results after the replacement.
 
-Похожим на макрос считается слово из заглавных букв, цифр и подчёркиваний, в котором есть подчёркивание между буквами: `NS_ENUM`, `SQLITE_API`, `_LIB_API`. Слова без него (`EXPORT`, `WINAPI`) и слова вида `__init`, `__user` считаются макросом только в местах, где это указано. Скобки с аргументами — часть макроса, даже если они занимают несколько строк.
+A word of uppercase letters, digits and underscores that has an underscore between letters counts as resembling a macro: `NS_ENUM`, `SQLITE_API`, `_LIB_API`. Words without it (`EXPORT`, `WINAPI`) and words like `__init`, `__user` count as a macro only in the places where this is stated. The parentheses with the arguments are part of the macro, even if they occupy several lines.
 
-| № | место | пример | что видит грамматика | в сигнатуре |
+| No. | place | example | what the grammar sees | in the signature |
 |---|---|---|---|---|
-| 1 | макрос один на своей строке, в начале объявления | `NS_ASSUME_NONNULL_BEGIN`, `Q_OBJECT`, `API_AVAILABLE(ios(13.0))` над `@interface` | пробелы | нет |
-| 2 | на той же строке перед `@interface`, `@protocol`, `@implementation`, `@property`, `template`, `class`, `struct`, `union`, `enum`, `namespace`, `using`, `typedef` | `LIB_EXPORT @interface A`, `FMT_EXPORT template <class T> …` | пробелы | нет |
-| 3 | модификатор: дальше на строке стоят тип и имя; в том числе слово без подчёркивания | `SQLITE_API int f(void);`, `EXPORT int f(void)`, `static FMT_CONSTEXPR void f()` | `inline`, а если макрос короче — пробелы | остаётся |
-| 4 | между типом и именем; в том числе слово без подчёркивания и `__init` | `BOOL WINAPI DllMain(…)`, `static int __init setup(void)`, `void __user *p` | пробелы | остаётся |
-| 5 | между `class`, `struct`, `union`, `enum` и именем в определении; в том числе слово без подчёркивания | `class QT_EXPORT Widget : public Base {` | пробелы | остаётся |
-| 6 | атрибут в конце: после параметров, после имени переменной, поля, свойства, псевдонима, параметра или варианта, после `}` | `- (void)f NS_REQUIRES_SUPER;`, `int x LIB_UNUSED = 3;`, `typedef NSString *Key NS_TYPED_ENUM;`, `} NS_SWIFT_NAME(State);`, `} __packed;` | пробелы | нет |
-| 7 | перечисление, созданное макросом: последняя часть слова — `ENUM` или `OPTIONS`, последний аргумент — имя | `typedef NS_ENUM(NSInteger, State) {` | `enum State {` | как написано: `typedef NS_ENUM(NSInteger, State)` |
-| 8 | макрос на месте параметра шаблона | `template <typename T, FMT_ENABLE_IF(…)>` | `int` | остаётся |
-| 9 | аргумент `has_include` и макросов на `HAS_INCLUDE` в `#if` и `#elif` | `#if FMT_HAS_INCLUDE(<bit>)` | `0` | — |
-| 10 | `extern "C" {` и его `}`, каждый под своим `#ifdef __cplusplus` | рамка заголовка C | пробелы | — |
-| 11 | группа `#if … #endif`, которая разрезает объявление: в одной из веток скобки не сходятся или ветки содержат разные части одного заголовка | `#ifdef X` ⏎ `if (a) {` ⏎ `#else` ⏎ `{` ⏎ `#endif` | первая ветка; остальные ветки и сами директивы — пробелы | первая ветка |
+| 1 | a macro alone on its own line, at the start of a declaration | `NS_ASSUME_NONNULL_BEGIN`, `Q_OBJECT`, `API_AVAILABLE(ios(13.0))` above `@interface` | spaces | no |
+| 2 | on the same line before `@interface`, `@protocol`, `@implementation`, `@property`, `template`, `class`, `struct`, `union`, `enum`, `namespace`, `using`, `typedef` | `LIB_EXPORT @interface A`, `FMT_EXPORT template <class T> …` | spaces | no |
+| 3 | a modifier: a type and a name stand further on the line; including a word without an underscore | `SQLITE_API int f(void);`, `EXPORT int f(void)`, `static FMT_CONSTEXPR void f()` | `inline`, and if the macro is shorter, spaces | stays |
+| 4 | between the type and the name; including a word without an underscore and `__init` | `BOOL WINAPI DllMain(…)`, `static int __init setup(void)`, `void __user *p` | spaces | stays |
+| 5 | between `class`, `struct`, `union`, `enum` and the name in a definition; including a word without an underscore | `class QT_EXPORT Widget : public Base {` | spaces | stays |
+| 6 | an attribute at the end: after the parameters, after the name of a variable, field, property, alias, parameter or enum case, after `}` | `- (void)f NS_REQUIRES_SUPER;`, `int x LIB_UNUSED = 3;`, `typedef NSString *Key NS_TYPED_ENUM;`, `} NS_SWIFT_NAME(State);`, `} __packed;` | spaces | no |
+| 7 | an enum created by a macro: the last part of the word is `ENUM` or `OPTIONS`, the last argument is the name | `typedef NS_ENUM(NSInteger, State) {` | `enum State {` | as written: `typedef NS_ENUM(NSInteger, State)` |
+| 8 | a macro in the place of a template parameter | `template <typename T, FMT_ENABLE_IF(…)>` | `int` | stays |
+| 9 | the argument of `has_include` and of macros ending in `HAS_INCLUDE` in `#if` and `#elif` | `#if FMT_HAS_INCLUDE(<bit>)` | `0` | — |
+| 10 | `extern "C" {` and its `}`, each under its own `#ifdef __cplusplus` | the wrapper of a C header file | spaces | — |
+| 11 | a group `#if … #endif` that cuts a declaration apart: in one of the branches the brackets do not balance or the branches contain different parts of one header | `#ifdef X` ⏎ `if (a) {` ⏎ `#else` ⏎ `{` ⏎ `#endif` | the first branch; the other branches and the directives themselves are spaces | the first branch |
 
-**Макрос перед объявлением — его атрибут.** Макрос из строк 1 и 2 входит в диапазон объявления, если между ними нет ничего, кроме пробелов, комментариев и других таких макросов, и нет пустой строки: `l0` — строка первого из них. Комментарий над ними документирует объявление; если его нет — комментарий между ними и объявлением. Макросы, у которых одна из частей имени `BEGIN` или `END`, атрибутами не бывают.
+**A macro before a declaration is its attribute.** A macro of rows 1 and 2 is part of the range of the declaration if there is nothing between them except spaces, comments and other such macros, and no blank line: `l0` is the line of the first of them. The comment above them documents the declaration; if there is none, the comment between them and the declaration does. Macros in which one of the parts of the name is `BEGIN` or `END` are never attributes.
 
-| исходник | узел |
+| source | node |
 |---|---|
-| `LIB_API int WINAPI open_file(const char *path) LIB_PURE;` | `open_file`, сигнатура `LIB_API int WINAPI open_file(const char *path)` |
-| `// Opens a file.` ⏎ `LIB_DEPRECATED("x")` ⏎ `int open_file(void);` на строках 1–3 | `open_file` 2–3, сигнатура `int open_file(void)`, `doc` — `Opens a file.` |
-| `typedef NS_ENUM(NSInteger, State) { StateIdle, StateFailed NS_SWIFT_NAME(failed) };` | перечисление `State` с сигнатурой `typedef NS_ENUM(NSInteger, State)`, варианты `StateIdle` и `StateFailed` |
+| `LIB_API int WINAPI open_file(const char *path) LIB_PURE;` | `open_file`, signature `LIB_API int WINAPI open_file(const char *path)` |
+| `// Opens a file.` ⏎ `LIB_DEPRECATED("x")` ⏎ `int open_file(void);` on lines 1–3 | `open_file` 2–3, signature `int open_file(void)`, `doc` is `Opens a file.` |
+| `typedef NS_ENUM(NSInteger, State) { StateIdle, StateFailed NS_SWIFT_NAME(failed) };` | enum `State` with the signature `typedef NS_ENUM(NSInteger, State)`, enum cases `StateIdle` and `StateFailed` |
 
-**Что не заменяется.** Слово из заглавных букв, которое может быть типом (`SCROLL_INFO info;`), именем (`static const size_t MAX_SIZE = 3;`), значением или вызовом (`int x = MAX_SIZE;`, `LIB_EXPORT_SYMBOL(f);`), остаётся на месте. То же с телами, которые пишет макрос: `TEST(suite, name) { … }`. В сомнительном случае ничего не заменяется: лишняя замена теряет объявление, а недостающая оставляет всё как было. Поэтому макрос, который движок не узнал, всё ещё может стоить соседнего объявления.
+**What is not replaced.** A word of uppercase letters that may be a type (`SCROLL_INFO info;`), a name (`static const size_t MAX_SIZE = 3;`), a value or a call (`int x = MAX_SIZE;`, `LIB_EXPORT_SYMBOL(f);`) stays in place. The same applies to bodies that a macro writes: `TEST(suite, name) { … }`. In a doubtful case nothing is replaced: an extra replacement loses a declaration, and a missing one leaves everything as it was. Therefore a macro that the engine does not recognize may still cost a neighboring declaration.
 
-### 2.5. Настройки языка (`language.json`)
+### 2.5. Language settings (`language.json`)
 
-Полный список полей. «Нет» в столбце «по умолчанию» значит, что поле обязательно.
+The full list of fields. "None" in the "default" column means that the field is required.
 
-| поле | тип | по умолчанию | действие |
+| field | type | default | effect |
 |---|---|---|---|
-| `id` | строка | нет | совпадает с именем каталога |
-| `name` | строка | нет | название языка для людей |
-| `extensions` | список строк | нет | расширения файлов строчными буквами, с точкой; регистр в имени файла не важен. Одно расширение принадлежит одному языку. `.h` записано за C, но язык заголовка — C, C++ или Objective-C — определяет его содержимое |
-| `grammar` | строка | нет | имя файла в `grammars/` |
-| `queries` | строка | сам `id` | каталог, из которого берутся файлы `.scm`: TSX использует запросы `typescript` |
-| `comments` | список типов узлов | нет | все виды комментариев грамматики |
-| `attributes` | список типов узлов | пусто | соседние узлы, которые стоят перед объявлением и принадлежат ему: его диапазон начинается с первого из них |
-| `sigSkip` | список типов узлов | пусто | что вырезается из сигнатур кроме комментариев: декораторы, атрибуты, аннотации |
-| `preamble` | список типов узлов | пусто | что может стоять над описанием файла и кодом не считается: `<?php`, строка `#!` |
-| `docComments` | `before` или `none` | нет | документирует ли комментарий объявление, над которым стоит (1.1). При `none` документацию называет только запрос |
-| `docIgnore` | список строк | пусто | пометки, с которых начинаются комментарии, не служащие описанием |
-| `docStrip` | список регулярных выражений | пусто | что убирается из текста описания |
-| `nameStrip` | список регулярных выражений | пусто | что пишется вместе с именем, но в него не входит |
-| `overloads` | `true` или `false` | нет | могут ли несколько вещей одной группы носить одно имя (1.2) |
-| `pairBodiless` | `true` или `false` | нет, если `overloads` — `true`; иначе запрещено | принадлежит ли объявление без тела единственному определению того же имени (1.2) |
-| `apart` | список меток | пусто | метки, у которых своё пространство имён (1.2) |
-| `ownerPath` | `last`, `whole` или `nested` | `last` | какие контейнеры создаются для владельца, которого в файле нет (1.4) |
-| `resolver` | строка | нет | кто находит цели импортов; пустая строка — импорты не разрешаются |
-| `scope` | `file`, `dir`, `package`, `module` или `global` | нет | какие файлы видят имена верхнего уровня друг друга без импорта |
-| `ecosystem` | строка | нет значения | чьи модули ограничивают `scope`, равный `package` или `module` |
-| `nesting` | `own` | нет значения | имя базового типа внутри тела типа видит только имена этого тела, но не объемлющих тел |
-| `looseNames` | `true` или `false` | `false` | имя может начинаться с пространства имён, которое узлом не становится; тогда ищется его последний сегмент |
-| `order` | `text` | нет значения | верхний уровень файла и тело типа выполняются сверху вниз, поэтому базовый тип означает то, что объявлено выше его строки |
-| `exportsOnly` | `true` или `false` | `false` | файл и блок пространства имён показывают другим только объявления с флагом `exported` |
-| `valueBases` | `true` или `false` | `false` | базовым типом может быть значение, которое хранит тип: член с меткой `const`, `var` или `function` |
-| `reopen` | `none` или `types` | нет значения | какие контейнеры продолжаются в других местах, так что объявленное в одной части находится из остальных. Без значения — контейнеры с меткой `namespace` или `module`; `none` — никакие; `types` — кроме них все типы и блоки `ext` |
-| `entry` | список шаблонов имён | пусто | файлы, описание которых служит и описанием их папки, лучший — первым; `*` заменяет любые знаки, кроме точки |
+| `id` | string | none | equals the directory name |
+| `name` | string | none | the name of the language for people |
+| `extensions` | list of strings | none | file extensions in lowercase letters, with the dot; letter case in the file name does not matter. One extension belongs to one language. `.h` is assigned to C, but the language of a header file (C, C++ or Objective-C) is determined by its content |
+| `grammar` | string | none | the name of the file in `grammars/` |
+| `queries` | string | the `id` itself | the directory from which the `.scm` files are taken: TSX uses the queries of `typescript` |
+| `comments` | list of node types | none | all kinds of comments of the grammar |
+| `attributes` | list of node types | empty | sibling nodes that stand before a declaration and belong to it: its range begins with the first of them |
+| `sigSkip` | list of node types | empty | what is cut out of signatures besides comments: decorators, attributes, annotations |
+| `preamble` | list of node types | empty | what may stand above the file description and does not count as code: `<?php`, the `#!` line |
+| `docComments` | `before` or `none` | none | whether a comment documents the declaration above which it stands (1.1). With `none` only the query names the documentation |
+| `docIgnore` | list of strings | empty | markers that begin comments that do not serve as a description |
+| `docStrip` | list of regular expressions | empty | what is removed from the text of a description |
+| `nameStrip` | list of regular expressions | empty | what is written together with a name but is not part of it |
+| `overloads` | `true` or `false` | none | whether several things of one group may bear one name (1.2) |
+| `pairBodiless` | `true` or `false` | none if `overloads` is `true`; otherwise forbidden | whether a declaration without a body belongs to the only definition of the same name (1.2) |
+| `apart` | list of tags | empty | tags that have a namespace of their own (1.2) |
+| `ownerPath` | `last`, `whole` or `nested` | `last` | which containers are created for an owner that is not in the file (1.4) |
+| `resolver` | string | none | who resolves the import targets; an empty string: imports are not resolved |
+| `scope` | `file`, `dir`, `package`, `module` or `global` | none | which files see each other's top-level names without an import |
+| `ecosystem` | string | no value | whose modules limit a `scope` equal to `package` or `module` |
+| `nesting` | `own` | no value | the name of a base type inside the body of a type sees only the names of that body, but not of the enclosing bodies |
+| `looseNames` | `true` or `false` | `false` | a name may begin with a namespace that does not become a node; then its last segment is looked up |
+| `order` | `text` | no value | the top level of a file and the body of a type run from top to bottom; therefore a base type means what is declared above its line |
+| `exportsOnly` | `true` or `false` | `false` | a file and a namespace block show others only the declarations with the `exported` flag |
+| `valueBases` | `true` or `false` | `false` | a base type may be a value that holds a type: a member with the tag `const`, `var` or `function` |
+| `reopen` | `none` or `types` | no value | which containers continue in other places, so that what is declared in one part is found from the others. Without a value: containers with the tag `namespace` or `module`; `none`: no containers; `types`: besides them, all types and `ext` blocks |
+| `entry` | list of name patterns | empty | files whose description also serves as the description of their folder, the best one first; `*` replaces any characters except a dot |
 
-Поля от `resolver` и ниже читает компоновщик, на факты файла они не влияют. Значения `scope`: `file` — никакие файлы; `dir` — файлы одной папки с одинаковым `pkg`; `package` — файлы одного модуля с одинаковым `pkg`; `module` — все файлы одного модуля; `global` — все файлы репозитория, но только после импортов со `star`.
+The linker reads the fields from `resolver` and below; they do not affect the facts of a file. The values of `scope`: `file`: no files; `dir`: the files of one folder with the same `pkg`; `package`: the files of one module with the same `pkg`; `module`: all files of one module; `global`: all files of the repository, but only after imports with `star`.
 
-#### Как действуют списки
+#### How the lists work
 
-**`docStrip` и `nameStrip`** — регулярные выражения JavaScript, они выполняются с флагами `g` и `u`. Каждое найденное место заменяется первой группой выражения, а если группы нет или она пуста — ничем. `docStrip` применяется к каждой строке описания после снятия знаков комментария и ещё раз к готовому абзацу. `nameStrip` применяется к именам объявлений, владельцев, базовых типов и пакетов, а в импортах — к именам, псевдонимам и указателям без `verbatim`.
+**`docStrip` and `nameStrip`** are JavaScript regular expressions; they run with the `g` and `u` flags. Every place found is replaced by the first group of the expression, and if there is no group or it is empty, by nothing. `docStrip` is applied to every line of a description after the comment delimiters are stripped and once more to the finished paragraph. `nameStrip` is applied to the names of declarations, owners, base types and packages, and in imports to names, aliases and module specifiers without `verbatim`.
 
-**`docIgnore`** — начала комментариев. Пометка сравнивается с комментарием как он написан, вместе со знаками (`//go:`, `#--`), и с его первой строкой, в которой есть буква или цифра, уже без знаков (`TODO`, `eslint`). Пометка, которая кончается буквой, цифрой или подчёркиванием, должна кончаться там же, где слово: `region` не подходит к `regional`. Регистр различается. Комментарии, которые назвал запрос захватом `@doc`, не проверяются.
+**`docIgnore`**: the starts of comments. A marker is compared with the comment as it is written, delimiters included (`//go:`, `#--`), and with its first line that has a letter or a digit, already without delimiters (`TODO`, `eslint`). A marker that ends with a letter, a digit or an underscore must end where the word ends: `region` does not fit `regional`. Letter case matters. Comments that the query names with the `@doc` capture are not checked.
 
-#### Разбор и сигнатуры
+#### Parsing and signatures
 
-| язык | `comments` | `attributes` | `sigSkip` | `preamble` |
+| language | `comments` | `attributes` | `sigSkip` | `preamble` |
 |---|---|---|---|---|
 | C, C++ | `comment` | | `attribute_specifier`, `attribute_declaration`, `ms_declspec_modifier`, `alignas_qualifier` | |
-| Objective-C | `comment` | | те же и `availability_attribute_specifier` | |
+| Objective-C | `comment` | | the same and `availability_attribute_specifier` | |
 | C# | `comment`, `documentation_comment` | | `attribute_list` | |
 | Go, Ruby | `comment` | | | |
 | Java | `line_comment`, `block_comment` | | `annotation`, `marker_annotation` | |
@@ -806,29 +806,29 @@
 | Rust | `line_comment`, `block_comment` | `attribute_item` | | |
 | Swift | `comment`, `multiline_comment` | | `attribute` | |
 
-#### Имена
+#### Names
 
-`overloads`, `pairBodiless` и `apart` — в таблице раздела 1.2, `ownerPath` — в 1.4.
+`overloads`, `pairBodiless` and `apart`: in the table of section 1.2; `ownerPath`: in 1.4.
 
-| язык | `nameStrip` | пример |
+| language | `nameStrip` | example |
 |---|---|---|
-| Kotlin, Swift | `` ` `` | `` `when` `` — это `when` |
-| C# | `(^\|[.:])@` | `@class` — это `class` |
-| Rust | `(^\|:)r#` | `r#match` — это `match` |
-| PHP | `^\$` | свойство `$count` — это `count` |
-| Ruby | `^:(?!:)` | `attr_reader :id` — это `id` |
-| C++ | `^operator(?=\W)\s*` | `operator==` — это `==`, `operator bool` — это `bool` |
+| Kotlin, Swift | `` ` `` | `` `when` `` is `when` |
+| C# | `(^\|[.:])@` | `@class` is `class` |
+| Rust | `(^\|:)r#` | `r#match` is `match` |
+| PHP | `^\$` | the property `$count` is `count` |
+| Ruby | `^:(?!:)` | `attr_reader :id` is `id` |
+| C++ | `^operator(?=\W)\s*` | `operator==` is `==`, `operator bool` is `bool` |
 
-#### Комментарии, которые не описывают
+#### Comments that do not describe
 
-`docComments` равно `none` только у Python, у остальных — `before`. Во всех языках, кроме Python, в `docIgnore` входят `TODO`, `FIXME`, `XXX` и `HACK`. Кроме них:
+`docComments` is `none` only for Python, and `before` for the others. In all languages except Python, `docIgnore` includes `TODO`, `FIXME`, `XXX` and `HACK`. Besides them:
 
-| язык | `docIgnore` |
+| language | `docIgnore` |
 |---|---|
 | C, C++ | `///<`, `//!<`, `/**<`, `/*!<`, `NOLINT`, `clang-format`, `cppcheck-suppress`, `coverity[`, `IWYU pragma`, `-*-` |
-| Objective-C | те же и `MARK:` |
+| Objective-C | the same and `MARK:` |
 | C# | `////`, `#region`, `region`, `ReSharper`, `<auto-generated`, `<copyright` |
-| Go | `//go:`, `// +build`, `//line ` и `//export ` с пробелом в конце, `nolint`, `lint:` |
+| Go | `//go:`, `// +build`, `//line ` and `//export ` with a space at the end, `nolint`, `lint:` |
 | Java | `region`, `endregion`, `<editor-fold`, `</editor-fold`, `noinspection`, `@formatter:`, `CHECKSTYLE`, `spotless:`, `NOPMD`, `NOSONAR` |
 | JavaScript, TypeScript, TSX | `#!`, `#region`, `#endregion`, `/// <`, `eslint`, `jslint`, `jshint`, `tslint:`, `@ts-`, `@vite-ignore`, `@jsx`, `prettier-ignore`, `biome-ignore`, `deno-lint-ignore`, `deno-fmt-ignore`, `istanbul ignore`, `c8 ignore`, `v8 ignore`, `webpack` |
 | Kotlin | `#!`, `region`, `endregion`, `noinspection`, `@formatter:`, `ktlint-`, `detekt:`, `spotless:`, `language=` |
@@ -837,72 +837,72 @@
 | Rust | `//!`, `/*!`, `SAFETY:`, `rustfmt` |
 | Swift | `swift-tools-version`, `swiftlint:`, `swiftformat:`, `swift-format-ignore`, `sourcery:`, `MARK:` |
 
-#### Разметка в описаниях
+#### Markup in descriptions
 
-Сами выражения `docStrip` лежат в `language.json`. Они делают следующее:
+The `docStrip` expressions themselves lie in `language.json`. They do the following:
 
-| язык | что убирается | пример |
+| language | what is removed | example |
 |---|---|---|
-| C, C++, Objective-C | метка перед описанием (`@brief`, `\brief`, `@abstract`, `@discussion`); строка, в которой только `@file`, `@class`, `\defgroup` и подобная метка с именем; знаки `\c`, `@p`, `\ref` перед словом | `\brief Opens \c Session.` — `Opens Session.` |
-| C# | теги `<summary>`, `<see>`, `<c>`, `<b>` и подобные; от тега со ссылкой остаётся то, на что он ссылается | `Reads <see cref="T:App.Report"/>.` — `Reads App.Report.` |
-| Java, Kotlin | `{@inheritDoc}` и теги HTML внутри строки; от `{@code …}` остаётся содержимое, от `{@link …}` — подпись, а без неё имя | `{@link #open} and {@link Session#close closes}` — `open and closes` |
-| JavaScript, TypeScript, TSX | метка перед описанием (`@fileoverview`, `@description`, `@summary`); строка `@module имя`; от `{@link …}` остаётся подпись, а без неё имя | `@fileoverview Routes requests.` — `Routes requests.` |
-| PHP | `@inheritDoc` и теги HTML внутри строки; от `{@see …}` и `{@link …}` остаётся подпись, а без неё имя | `{@see Session::open()}` — `Session::open()` |
-| Go, Python, Ruby, Rust, Swift | ничего: разметка Markdown остаётся как есть | |
+| C, C++, Objective-C | a tag before the description (`@brief`, `\brief`, `@abstract`, `@discussion`); a line that has only `@file`, `@class`, `\defgroup` or a similar tag with a name; the signs `\c`, `@p`, `\ref` before a word | `\brief Opens \c Session.`: `Opens Session.` |
+| C# | the tags `<summary>`, `<see>`, `<c>`, `<b>` and similar ones; of a tag with a reference, what it refers to stays | `Reads <see cref="T:App.Report"/>.`: `Reads App.Report.` |
+| Java, Kotlin | `{@inheritDoc}` and HTML tags inside a line; of `{@code …}` the content stays, of `{@link …}` the label, and without it the name | `{@link #open} and {@link Session#close closes}`: `open and closes` |
+| JavaScript, TypeScript, TSX | a tag before the description (`@fileoverview`, `@description`, `@summary`); the line `@module name`; of `{@link …}` the label stays, and without it the name | `@fileoverview Routes requests.`: `Routes requests.` |
+| PHP | `@inheritDoc` and HTML tags inside a line; of `{@see …}` and `{@link …}` the label stays, and without it the name | `{@see Session::open()}`: `Session::open()` |
+| Go, Python, Ruby, Rust, Swift | nothing: Markdown markup stays as it is | |
 
-#### Связи между файлами
+#### Links between files
 
-Настройка, названная в столбце «остальное» без значения, равна `true`.
+A setting named in the "other" column without a value is `true`.
 
-| язык | `extensions` | `resolver` | `scope` | остальное | `entry` |
+| language | `extensions` | `resolver` | `scope` | other | `entry` |
 |---|---|---|---|---|---|
 | C | `.c`, `.h` | `cfamily` | `file` | | |
 | C++ | `.cc`, `.cpp`, `.cxx`, `.c++`, `.hpp`, `.hh`, `.hxx`, `.h++`, `.ipp`, `.tpp`, `.inl` | `cfamily` | `file` | `looseNames` | |
 | Objective-C | `.m`, `.mm`, `.pch` | `cfamily` | `file` | | |
-| C# | `.cs` | пустая строка | `module` | `looseNames`; `reopen`: `types` | |
+| C# | `.cs` | empty string | `module` | `looseNames`; `reopen`: `types` | |
 | Go | `.go` | `go` | `dir` | | `doc.go`, `*.go`, `main.go` |
 | Java | `.java` | `jvm` | `package` | `ecosystem`: `gradle` | `package-info.java` |
 | JavaScript | `.js`, `.mjs`, `.cjs`, `.jsx` | `ecmascript` | `file` | `exportsOnly`; `valueBases` | `index.*` |
 | TypeScript | `.ts`, `.mts`, `.cts` | `ecmascript` | `file` | `exportsOnly`; `valueBases` | `index.*` |
 | TSX | `.tsx` | `ecmascript` | `file` | `queries`: `typescript`; `exportsOnly`; `valueBases` | `index.*` |
 | Kotlin | `.kt`, `.kts` | `jvm` | `package` | `ecosystem`: `gradle` | |
-| PHP | `.php`, `.phtml` | пустая строка | `dir` | | |
+| PHP | `.php`, `.phtml` | empty string | `dir` | | |
 | Python | `.py`, `.pyi` | `python` | `file` | `nesting`: `own`; `order`: `text`; `valueBases` | `__init__.py`, `__init__.pyi` |
 | Ruby | `.rb`, `.rake`, `.gemspec`, `.ru` | `ruby` | `global` | `valueBases`; `reopen`: `types` | |
 | Rust | `.rs` | `rust` | `file` | `reopen`: `none` | `lib.rs`, `mod.rs`, `main.rs` |
 | Swift | `.swift` | `swift` | `module` | `ecosystem`: `swiftpm`; `reopen`: `types` | |
 
-### 2.6. Ошибки при загрузке
+### 2.6. Errors at load time
 
-Запросы и настройки проверяются один раз, когда язык загружается. Ошибка останавливает весь запуск: индекс не записывается, прежний остаётся. Сообщение имеет вид `language "<id>": <файл>[:<строка>]: <что не так>`.
+Queries and settings are checked once, when the language is loaded. An error stops the whole run: the index is not written, the previous one stays. The message has the shape `language "<id>": <file>[:<line>]: <what is wrong>`.
 
-| что не так | сообщение |
+| what is wrong | message |
 |---|---|
-| синтаксис запроса; тип узла или поле, которых нет в грамматике | текст ошибки разборщика |
-| захват, которого нет в 2.1–2.3 | `unknown capture @x` |
-| директива, которой нет в списке этого файла | `unknown directive (#set! x)` |
-| `name`, `form` или `alias` без значения | `(#set! form) needs a value` |
-| предикат, которого нет в списке части 2 | `unsupported predicate #x` |
-| `#is?` и `#is-not?` | `unsupported predicate #is? or #is-not?` |
-| предикат или директива после закрывающей скобки шаблона | `a predicate or directive stands outside the parentheses of its pattern` |
-| `@def` без `@name`, который есть в каждом совпадении, и без `(#set! name …)` | `a pattern with @def needs @name or (#set! name …)` |
-| тип узла в `comments`, `attributes`, `sigSkip`, `preamble`, которого нет в грамматике | `"sigSkip" lists "x", which is not a node type of <grammar>` |
-| запись в `docStrip` или `nameStrip` — не регулярное выражение | `"docStrip" lists "x", which is not a regular expression` |
-| нет `overloads` | `"overloads" is missing: …` |
-| `overloads` — `true`, а `pairBodiless` нет | `"pairBodiless" is missing: …` |
-| `pairBodiless` при `overloads`, равном `false` | `"pairBodiless" is read only where "overloads" is true` |
-| метка в `apart`, которой нет в `structure.scm` | `"apart" lists "x", which is not a tag of structure.scm` |
-| `ownerPath` с другим значением | `"ownerPath" is "x", not "last", "whole" or "nested"` |
+| the syntax of a query; a node type or a field that is not in the grammar | the error text of the parser |
+| a capture that is not in 2.1–2.3 | `unknown capture @x` |
+| a directive that is not in the list of this file | `unknown directive (#set! x)` |
+| `name`, `form` or `alias` without a value | `(#set! form) needs a value` |
+| a predicate that is not in the list of part 2 | `unsupported predicate #x` |
+| `#is?` and `#is-not?` | `unsupported predicate #is? or #is-not?` |
+| a predicate or a directive after the closing parenthesis of the pattern | `a predicate or directive stands outside the parentheses of its pattern` |
+| `@def` without an `@name` that is in every match, and without `(#set! name …)` | `a pattern with @def needs @name or (#set! name …)` |
+| a node type in `comments`, `attributes`, `sigSkip`, `preamble` that is not in the grammar | `"sigSkip" lists "x", which is not a node type of <grammar>` |
+| an entry in `docStrip` or `nameStrip` is not a regular expression | `"docStrip" lists "x", which is not a regular expression` |
+| `overloads` is missing | `"overloads" is missing: …` |
+| `overloads` is `true` and `pairBodiless` is missing | `"pairBodiless" is missing: …` |
+| `pairBodiless` with `overloads` equal to `false` | `"pairBodiless" is read only where "overloads" is true` |
+| a tag in `apart` that is not in `structure.scm` | `"apart" lists "x", which is not a tag of structure.scm` |
+| `ownerPath` with another value | `"ownerPath" is "x", not "last", "whole" or "nested"` |
 
-Отдельные сообщения есть у трёх случаев: `id` не совпадает с именем каталога, одно расширение записано за двумя языками, грамматику или сам разборщик не удалось прочитать. Последнее сообщение говорит, какой командой npm это исправить.
+Three cases have separate messages: `id` does not equal the directory name, one extension is assigned to two languages, the grammar or the parser itself cannot be read. The last message says with which npm command to fix this.
 
-Не ошибка: нет `structure.scm` (файлы языка не разбираются), нет `imports.scm` или `uses.scm` (этих фактов не будет). Опечатки в полях `scope`, `docComments`, `nesting`, `resolver` и `ecosystem` при загрузке не обнаруживаются.
+Not an error: `structure.scm` is missing (the files of the language are not parsed), `imports.scm` or `uses.scm` is missing (there are no such facts). Typos in the `scope`, `docComments`, `nesting`, `resolver` and `ecosystem` fields are not detected at load time.
 
-## 3. Эталоны
+## 3. Reference fixtures
 
-Эталон пишется по части 1 этого документа и по исходнику — без чтения запросов и кода движка. Иначе он проверяет только то, что код равен самому себе.
+A reference fixture is written according to part 1 of this document and to the source text, without reading the queries or the engine code. Otherwise it checks only that the code is equal to itself.
 
-Расположение: `test/fixtures/lang/<id>/<случай>/<файл>` и рядом `<файл>.expected.json`:
+Location: `test/fixtures/lang/<id>/<case>/<file>` and next to it `<file>.expected.json`:
 
 ```json
 {
@@ -922,52 +922,52 @@
 }
 ```
 
-- `pkg` — `null`, если пакета нет. `doc` и `docLine` верхнего уровня — описание файла; если его нет, опускаются оба. Они сравниваются всегда.
-- `defs` — в порядке шага 12 процедуры 1.2. Поля `doc`, `bases`, `parts` опускаются, когда пусты.
-- `sym` — по `docs/address-grammar.md`: особые знаки в имени закодированы, `#priv` — это `%23priv`, `setObject:forKey:` — `setObject%3AforKey%3A`. Цифры суффикса даёт команда `printf '%s' '<полная сигнатура>' | shasum -a 256 | cut -c1-4`.
-- `bases` — строки `Имя`, для реализации интерфейса `Имя:conforms`.
-- `parts` — пары строк `[l0, l1]`.
-- `names` — строки `имя` или `имя as псевдоним`; у имени только для типов в конце ` (type)`.
-- `flags` — имена установленных флагов по алфавиту. У импорта поле обязательно, пустой список — `[]`: `dynamic`, `lazy`, `reexport`, `star`, `typeOnly`. У объявления оно необязательно и сравнивается только там, где записано: `accessor`, `bodiless`, `exported`, `synthetic`.
-- `alias` опускается, когда его нет. `form` сравнивается только там, где записана, поэтому её записывают у каждого импорта, у которого она есть.
-- `exports` — записи `{ "name": …, "local": …, "line": … }`. `defs`, `imports` и `exports` записываются всегда, пустой список — `[]`.
-- `refs` — необязательный список для языков с `uses.scm`: `{ "line": 12, "name": "Handler", "qual": "http", "from": "Server.Start" }`. `qual` опускается, когда его нет; `from` — `sym` самого внутреннего узла, на уровне файла его нет. Если список записан, он сравнивается целиком.
+- `pkg` is `null` if there is no package. The top-level `doc` and `docLine` are the file description; if there is none, both are omitted. They are always compared.
+- `defs`: in the order of step 12 of the procedure in 1.2. The `doc`, `bases`, `parts` fields are omitted when they are empty.
+- `sym`: according to `docs/address-grammar.md`: special characters in the name are encoded, `#priv` is `%23priv`, `setObject:forKey:` is `setObject%3AforKey%3A`. The command `printf '%s' '<full signature>' | shasum -a 256 | cut -c1-4` gives the digits of the suffix.
+- `bases` are strings `Name`, for the implementation of an interface `Name:conforms`.
+- `parts` are pairs of lines `[l0, l1]`.
+- `names` are strings `name` or `name as alias`; a name that is only for types has ` (type)` at the end.
+- `flags` are the names of the flags that are set, in alphabetical order. For an import the field is required, an empty list is `[]`: `dynamic`, `lazy`, `reexport`, `star`, `typeOnly`. For a declaration it is optional and is compared only where it is written: `accessor`, `bodiless`, `exported`, `synthetic`.
+- `alias` is omitted when there is none. `form` is compared only where it is written; therefore it is written for every import that has it.
+- `exports` are entries `{ "name": …, "local": …, "line": … }`. `defs`, `imports` and `exports` are always written, an empty list is `[]`.
+- `refs` is an optional list for languages with `uses.scm`: `{ "line": 12, "name": "Handler", "qual": "http", "from": "Server.Start" }`. `qual` is omitted when there is none; `from` is the `sym` of the innermost node, at file level there is none. If the list is written, it is compared as a whole.
 
-Файлы эталона должны быть небольшими (до 80 строк) и покрывать каждую строку инвентаря языка хотя бы раз.
+The files of a reference fixture must be small (up to 80 lines) and cover every row of the inventory of the language at least once.
 
-## 4. Инвентарь по языкам
+## 4. Inventory by language
 
-Инвентарь говорит, какая конструкция каким узлом становится. Диапазоны, сигнатуры, флаги и документация — по части 1. Ниже — TypeScript, JavaScript, Python и Go; инвентари остальных языков лежат в `docs/languages/<id>.md`.
+The inventory says which construct becomes which node. Ranges, signatures, flags and documentation: according to part 1. Below are TypeScript, JavaScript, Python and Go; the inventories of the other languages lie in `docs/languages/<id>.md`.
 
-### TypeScript и TSX
+### TypeScript and TSX
 
-| конструкция | узел | примечания |
+| construct | node | notes |
 |---|---|---|
-| `class A`, `abstract class A` | `type.class` | `extends X` — `inherits`, `implements I` — `conforms` |
-| `interface I extends A` | `type.interface` | `extends` — `inherits` |
-| `type T = …` | `type.alias` | значение — тело |
-| `enum E { A, B = 2 }` | `type.enum` | варианты — `member.case`, значение варианта — тело |
-| `namespace N { … }`, `module N { … }` | `type.namespace` | содержимое — дети; функции внутри остаются `member.function`; `namespace A.B` называет владельца `A` (1.4) |
-| `function f() {}`, `function* g() {}` | `member.function` | сигнатура перегрузки и `declare function` — `bodiless` |
-| `const x = …` | `member.const` | `let`, `var` — `member.var` |
-| `const f = () => …`, `const f = function () {}` | `member.function` | тело — тело функции |
-| `const A = class { … }` | `type.class` | члены и базовые типы — как у обычного класса |
-| `constructor(…)` | `member.constructor` | сигнатура перегрузки — `bodiless` |
-| параметр конструктора с `public`, `protected`, `private`, `override` или `readonly` | `member.field` | член класса (1.1) |
-| метод класса | `member.method` | абстрактный и сигнатура перегрузки — `bodiless` |
-| `get x()`, `set x(v)` | `member.property` | `accessor`; абстрактный — ещё и `bodiless` |
-| поле класса, в том числе `#priv`, `static` и `accessor` | `member.field` | значение — тело; имя приватного поля — с решёткой; поле с `abstract` — `bodiless` |
-| поле, значение которого — функция | `member.method` | |
-| свойство интерфейса | `member.property` | без флагов |
-| метод интерфейса | `member.method` | `bodiless`; `get x()` и `set x(v)` — `member.property` с `accessor` и `bodiless` |
+| `class A`, `abstract class A` | `type.class` | `extends X` is `inherits`, `implements I` is `conforms` |
+| `interface I extends A` | `type.interface` | `extends` is `inherits` |
+| `type T = …` | `type.alias` | the value is the body |
+| `enum E { A, B = 2 }` | `type.enum` | the enum cases are `member.case`, the value of an enum case is the body |
+| `namespace N { … }`, `module N { … }` | `type.namespace` | the content is children; functions inside stay `member.function`; `namespace A.B` names the owner `A` (1.4) |
+| `function f() {}`, `function* g() {}` | `member.function` | an overload signature and `declare function` are `bodiless` |
+| `const x = …` | `member.const` | `let`, `var` are `member.var` |
+| `const f = () => …`, `const f = function () {}` | `member.function` | the body is the body of the function |
+| `const A = class { … }` | `type.class` | members and base types: as for an ordinary class |
+| `constructor(…)` | `member.constructor` | an overload signature is `bodiless` |
+| constructor parameter with `public`, `protected`, `private`, `override` or `readonly` | `member.field` | a member of the class (1.1) |
+| method of a class | `member.method` | an abstract one and an overload signature are `bodiless` |
+| `get x()`, `set x(v)` | `member.property` | `accessor`; an abstract one is also `bodiless` |
+| field of a class, including `#priv`, `static` and `accessor` | `member.field` | the value is the body; the name of a private field: with the hash sign; a field with `abstract` is `bodiless` |
+| field whose value is a function | `member.method` | |
+| property of an interface | `member.property` | without flags |
+| method of an interface | `member.method` | `bodiless`; `get x()` and `set x(v)` are `member.property` with `accessor` and `bodiless` |
 
-Члены со словом `static` принадлежат самому классу (1.2). `exported` получают объявления под `export`. Имя, заданное строкой или числом, записывается без кавычек.
+Members with the word `static` belong to the class itself (1.2). Declarations under `export` get `exported`. A name given as a string or a number is recorded without quotes.
 
-Не узлы: члены литералов объектов, члены с вычисляемым именем, сигнатуры вызова, конструктора и индексации, деструктурирующие объявления, `declare module '…'` и `declare global` (их содержимое лежит в файле), `const fs = require('fs')`, `export default <выражение>`. Объявления `let`, `const`, `class` и функции внутри `if`, `for`, `while`, `do`, `switch`, `try`, `with`, метки и голого блока локальны, `var` — нет. Не записываются `export =`, `export as namespace`, `export import`, `import r = A.B` и `using`.
+Not nodes: members of object literals, members with a computed name, call, construct and index signatures, destructuring declarations, `declare module '…'` and `declare global` (their content lies in the file), `const fs = require('fs')`, `export default <expression>`. `let`, `const`, `class` and function declarations inside `if`, `for`, `while`, `do`, `switch`, `try`, `with`, a labeled statement and a bare block are local, `var` is not. `export =`, `export as namespace`, `export import`, `import r = A.B` and `using` are not recorded.
 
-**Импорты** (`form` не ставится):
+**Imports** (`form` is not set):
 
-| исходник | `alias` | `names` | `flags` |
+| source | `alias` | `names` | `flags` |
 |---|---|---|---|
 | `import d, { a as b, type C } from './x'` | | `default as d`, `a as b`, `C (type)` | |
 | `import * as ns from './x'` | | `* as ns` | |
@@ -982,69 +982,69 @@
 | `const x = require('y')` | `x` | | `dynamic` |
 | `const { a, b: c } = require('y')` | | `a`, `b as c` | `dynamic` |
 
-Импортом считается только вызов со строкой без подстановок. Импорт в теле функции, в том числе функции-значения, получает ещё `lazy`. Локальные экспорты — по 1.6.
+Only a call with a string without interpolation counts as an import. An import in the body of a function, including a function value, also gets `lazy`. Local exports: according to 1.6.
 
 ### JavaScript
 
-То же без конструкций типов; `using x = …` — `member.const`. Дополнительно — запись в модуль CommonJS:
+The same without the type constructs; `using x = …` is `member.const`. In addition, writing to a CommonJS module:
 
-| конструкция | узел | примечания |
+| construct | node | notes |
 |---|---|---|
-| `exports.show = function () {}`, `module.exports.show = () => …` | `member.function` с именем `show` | `exported`; сигнатура — вся запись до тела: `exports.show = async (req, res)` |
-| `exports.List = class { … }` | `type.class` с именем `List` | `exported` |
-| `module.exports = function run() {}`, `module.exports = class Foo { … }` | `member.function` `run`, `type.class` `Foo` | `exported`; экспорт `{name: "default", local: "run"}` |
-| `module.exports = () => …`, `module.exports = class { … }` | то же с именем `default` | `exported` |
+| `exports.show = function () {}`, `module.exports.show = () => …` | `member.function` with the name `show` | `exported`; the signature is everything written up to the body: `exports.show = async (req, res)` |
+| `exports.List = class { … }` | `type.class` with the name `List` | `exported` |
+| `module.exports = function run() {}`, `module.exports = class Foo { … }` | `member.function` `run`, `type.class` `Foo` | `exported`; the export `{name: "default", local: "run"}` |
+| `module.exports = () => …`, `module.exports = class { … }` | the same with the name `default` | `exported` |
 
-`exports.version = '1.0'` узлом не становится: значение — не функция и не класс. Присваивания другим объектам (`Foo.prototype.bar = function () {}`, `app.use = function () {}`) тоже не узлы.
+`exports.version = '1.0'` does not become a node: the value is neither a function nor a class. Assignments to other objects (`Foo.prototype.bar = function () {}`, `app.use = function () {}`) are not nodes either.
 
 ### Python
 
-| конструкция | узел | примечания |
+| construct | node | notes |
 |---|---|---|
-| `class A(B, metaclass=M)` | `type.class` | позиционные аргументы — `inherits`; именованные пропускаются |
-| `type P = …` | `type.alias` | значение — тело |
-| `def f()`, `async def f()` на уровне модуля | `member.function` | декораторы входят в диапазон |
-| то же в классе | `member.method` | в том числе `@staticmethod`, `@classmethod` и `@cached_property` |
+| `class A(B, metaclass=M)` | `type.class` | positional arguments are `inherits`; keyword arguments are skipped |
+| `type P = …` | `type.alias` | the value is the body |
+| `def f()`, `async def f()` at module level | `member.function` | decorators are part of the range |
+| the same in a class | `member.method` | including `@staticmethod`, `@classmethod` and `@cached_property` |
 | `@property`, `@x.getter`, `@x.setter`, `@x.deleter` | `member.property` | `accessor` |
-| функция под `@overload` или `@typing.overload` | — | `bodiless`; метка обычная |
-| `X = …`, `X: T = …`, `X: T` на уровне модуля | `member.var` | слева — только простое имя; значение — тело, аннотация остаётся в сигнатуре |
-| то же в теле класса | `member.field` | |
+| function under `@overload` or `@typing.overload` | — | `bodiless`; the tag is the ordinary one |
+| `X = …`, `X: T = …`, `X: T` at module level | `member.var` | on the left: only a simple name; the value is the body, the annotation stays in the signature |
+| the same in the body of a class | `member.field` | |
 
-`OK = SUCCESS = 0` объявляет оба имени; диапазон каждого имени, кроме последнего, — само имя. Имя `_` — обычное имя.
+`OK = SUCCESS = 0` declares both names; the range of every name except the last is the name itself. The name `_` is an ordinary name.
 
-Не узлы: присваивание атрибуту, индексу или кортежу, составное присваивание (`+=`), переменная цикла, имя после `as` и `:=`, всё внутри функций. Определения внутри `if`, `for`, `while`, `try`, `with` на уровне модуля или класса — узлы этого модуля или класса. Функция в двух ветках условия — один узел (1.2). Документация — строка документации; комментарии не считаются. Строка документации модуля описывает файл.
+Not nodes: an assignment to an attribute, an index or a tuple, an augmented assignment (`+=`), a loop variable, a name after `as` and `:=`, everything inside functions. Definitions inside `if`, `for`, `while`, `try`, `with` at module or class level are nodes of that module or class. A function in two branches of a condition is one node (1.2). The documentation is the docstring; comments do not count. The docstring of the module describes the file.
 
-**Импорты:**
+**Imports:**
 
-| исходник | `spec` | `alias` | `names` | `flags` |
+| source | `spec` | `alias` | `names` | `flags` |
 |---|---|---|---|---|
 | `import a.b` | `a.b` | | | |
 | `import a.b as c` | `a.b` | `c` | | |
-| `import a, b` — два факта | `a`; `b` | | | |
+| `import a, b` is two facts | `a`; `b` | | | |
 | `from .x import a, b as c` | `.x` | | `a`, `b as c` | |
 | `from . import x` | `.` | | `x` | |
 | `from x import *` | `x` | | | `star` |
 | `from __future__ import annotations` | `__future__` | | `annotations` | |
 
-Под `if TYPE_CHECKING:` и `if typing.TYPE_CHECKING:` добавляется `typeOnly`, в ветке `else` — нет. В теле функции добавляется `lazy`.
+Under `if TYPE_CHECKING:` and `if typing.TYPE_CHECKING:`, `typeOnly` is added, in the `else` branch it is not. In the body of a function, `lazy` is added.
 
 ### Go
 
-| конструкция | узел | примечания |
+| construct | node | notes |
 |---|---|---|
-| `type A struct { … }` | `type.struct` | поля — `member.field`, по узлу на каждое имя; встроенное поле `B`, `*B`, `pkg.B` — `inherits`, а не член |
-| `type I interface { … }` | `type.interface` | методы — `member.method`, `bodiless`; встроенные интерфейсы — `inherits`; наборы типов `~int \| ~string` — ни то ни другое |
-| `type T = X`, `type T X` | `type.alias` | тип справа остаётся в сигнатуре |
-| `func f()` | `member.function` | функция без тела (она написана на ассемблере) — `bodiless` |
-| `func (r *T) m()` | `member.method` | владелец `T` (1.4) |
-| `const X = …`, `var X …` на уровне файла | `member.const`, `member.var` | по узлу на каждое имя; значение — тело |
+| `type A struct { … }` | `type.struct` | the fields are `member.field`, one node per name; an embedded field `B`, `*B`, `pkg.B` is `inherits`, not a member |
+| `type I interface { … }` | `type.interface` | the methods are `member.method`, `bodiless`; embedded interfaces are `inherits`; type sets `~int \| ~string` are neither |
+| `type T = X`, `type T X` | `type.alias` | the type on the right stays in the signature |
+| `func f()` | `member.function` | a function without a body (it is written in assembly) is `bodiless` |
+| `func (r *T) m()` | `member.method` | owner `T` (1.4) |
+| `const X = …`, `var X …` at file level | `member.const`, `member.var` | one node per name; the value is the body |
 
-В группе `type ( … )`, `const ( … )`, `var ( … )` диапазон узла — его собственная спецификация; вне группы — всё объявление. У нескольких имён одной записи (`X, Y float64`, `const min, max int = 1, 64`) диапазон и сигнатура общие: `X, Y float64`, `const min, max int`. Тег поля остаётся в сигнатуре: ``ID int `json:"id"` ``.
+In a group `type ( … )`, `const ( … )`, `var ( … )` the range of a node is its own specification; outside a group it is the whole declaration. For several names written together (`X, Y float64`, `const min, max int = 1, 64`) the range and the signature are shared: `X, Y float64`, `const min, max int`. The field tag stays in the signature: ``ID int `json:"id"` ``.
 
-Не узлы: имя `_`, члены безымянной структуры и безымянного интерфейса, всё внутри функций. Две функции с одним именем (`init`) — один узел.
+Not nodes: the name `_`, members of an unnamed struct and of an unnamed interface, everything inside functions. Two functions with the same name (`init`) are one node.
 
-Документация — комментарий над объявлением или над спецификацией в группе. Комментарий над `package` описывает файл. `pkg` — имя из `package`.
+The documentation is the comment above a declaration or above a specification in a group. The comment above `package` describes the file. `pkg` is the name from `package`.
 
-**Импорты:** по факту на каждую спецификацию, `line` — строка спецификации. `import j "encoding/json"` — `alias` `j`; `import _ "x"` — `alias` `_`; `import . "x"` — `alias` `.` и флаг `star`.
+**Imports:** one fact per specification, `line` is the line of the specification. `import j "encoding/json"`: `alias` `j`; `import _ "x"`: `alias` `_`; `import . "x"`: `alias` `.` and the `star` flag.
 
-**Ссылки** (`uses.scm`): имена типов в сигнатурах, полях, телах и аргументах обобщения; у `pkg.Type` квалификатор `pkg`. Предопределённые типы (`int`, `string`, `error`, `any` и остальные) не записываются.
+**References** (`uses.scm`): type names in signatures, fields, bodies and generic arguments; for `pkg.Type` the qualifier is `pkg`. Predefined types (`int`, `string`, `error`, `any` and the others) are not recorded.

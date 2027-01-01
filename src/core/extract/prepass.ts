@@ -1,15 +1,25 @@
+import { maskMacros, type Prepared } from './macros.ts';
+
 /**
  * Rewrites of the source text that run before parsing, by language id. This table is the only place where the
  * engine names a language (2.4 of docs/query-conventions.md); a rewrite must keep the number of lines.
  */
-const PREPASS: Readonly<Record<string, (text: string) => string>> = {
-  typescript: endStatementBeforeAngle,
-  tsx: endStatementBeforeAngle,
+const PREPASS: Readonly<Record<string, (source: string) => Prepared>> = {
+  typescript: (source) => same(endStatementBeforeAngle(source)),
+  tsx: (source) => same(endStatementBeforeAngle(source)),
+  c: maskMacros,
+  cpp: maskMacros,
+  objc: maskMacros,
 };
 
-export function prepass(lang: string, text: string): string {
-  const rewrite = Object.hasOwn(PREPASS, lang) ? PREPASS[lang] : undefined;
-  return rewrite ? rewrite(text) : text;
+export function prepass(lang: string, source: string): Prepared {
+  const prepare = Object.hasOwn(PREPASS, lang) ? PREPASS[lang]! : same;
+  return prepare(source);
+}
+
+/** One text for the grammar and for everything that is cut out of it. */
+function same(text: string): Prepared {
+  return { parsed: text, shown: text, attributes: [] };
 }
 
 /**

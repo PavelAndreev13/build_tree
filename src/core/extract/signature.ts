@@ -8,11 +8,18 @@ export const SIGNATURE_MAX = 240;
  * The header [start, end) of a declaration without the nodes a signature leaves out, on one line and in full.
  * Nothing is taken off the end of the name, which ends at `nameEnd`: an operator may be called `=` or `,`.
  * `lead` is what stands before the header in the statement that declares several names.
+ * In the definition of a macro the backslash that continues a line belongs to the line break. Elsewhere it is the author's text.
  */
-export function signature(text: string, skipped: readonly Span[], start: number, end: number, nameEnd: number, lead = ''): string {
+export function signature(
+  text: string, skipped: readonly Span[], start: number, end: number, nameEnd: number, lead = '', isMacro = false,
+): string {
+  const cut = (from: number, to: number): string => {
+    const header = withoutSkipped(text, skipped, from, to);
+    return isMacro ? header.replace(/\\(?=\r?\n)/g, '') : header;
+  };
   const split = nameEnd > start && nameEnd <= end ? nameEnd : start;
-  const upToName = onOneLine(lead + withoutSkipped(text, skipped, start, split));
-  return (upToName + withoutTail(onOneLine(withoutSkipped(text, skipped, split, end)))).trimStart();
+  const upToName = onOneLine(lead + cut(start, split));
+  return (upToName + withoutTail(onOneLine(cut(split, end)))).trimStart();
 }
 
 /** What the facts carry; the hash of an overload suffix is taken from the signature in full. */

@@ -10,8 +10,15 @@ export interface Comment extends Span {
   firstRow: number;
   /** Row of the last line the comment has text on. */
   lastRow: number;
-  /** Code stands before it on its first line. */
+  /** Code stands before it on its first line; an attribute that is not in the tree is code as well. */
   besideCode: boolean;
+}
+
+/** A place where a declaration begins: its first node, or an attribute in front of it that is not in the tree. */
+export interface Start {
+  at: number;
+  /** 0-based. */
+  row: number;
 }
 
 export interface Documentation {
@@ -37,7 +44,7 @@ const FILE_TAG = /^[@\\](?:module|file|fileoverview|packagedocumentation)\b/i;
 const NOT_ABOUT_THE_FILE = /copyright|licen[cs]e|SPDX-|^\W*created by\b/im;
 
 /** The comments of a file in text order. */
-export function readComments({ text, pack }: ParsedSource, nodes: readonly Node[]): Comment[] {
+export function readComments({ text, attributes, pack }: ParsedSource, nodes: readonly Node[]): Comment[] {
   const comments: Comment[] = [];
   for (const node of nodes) {
     if (!pack.comments.has(node.type)) continue;
@@ -46,12 +53,13 @@ export function readComments({ text, pack }: ParsedSource, nodes: readonly Node[
     // After another comment on the same line only the text in between is new.
     const sameLine = before !== undefined && before.lastRow === node.startPosition.row && before.end <= start;
     const from = sameLine ? before.end : start - node.startPosition.column;
+    const attribute = attributes[firstFrom(attributes, start) - 1];
     comments.push({
       start,
       end: node.endIndex,
       firstRow: node.startPosition.row,
       lastRow: lastRow(node),
-      besideCode: !isBlank(text, from, start) || (sameLine && before.besideCode),
+      besideCode: !isBlank(text, from, start) || (attribute !== undefined && attribute.end > from) || (sameLine && before.besideCode),
     });
   }
   return comments;
@@ -61,7 +69,8 @@ function isBlank(text: string, start: number, end: number): boolean {
   return text.slice(start, end).trim() === '';
 }
 
-export function readDocumentation(source: ParsedSource, comments: readonly Comment[]): Documentation {
+/** `startsOf` tells where a declaration or the code of the file begins, the nearest place first. */
+export function readDocumentation(source: ParsedSource, comments: readonly Comment[], startsOf: (top: Node) => Start[]): Documentation {
   const { text, root, pack } = source;
   const rules = pack.docRules;
   /** Comments that `above` gave to a declaration. */
@@ -84,6 +93,27 @@ export function readDocumentation(source: ParsedSource, comments: readonly Comme
   const speaksOfTheFile = (block: readonly Comment[]): boolean =>
     block.some(({ start, end }) => text.slice(start, end).split('\n').some((line) => FILE_TAG.test(line.replace(/^[^@\\\w]*/, ''))));
 
+  const directlyAbove = ({ at, row }: Start): DocText | undefined => {
+    const block: Comment[] = [];
+    for (let i = firstFrom(comments, at) - 1; i >= 0; i--) {
+      const comment = comments[i]!;
+      const distance = row - comment.lastRow;
+      if (comment.end > at || distance > 1 || (distance === 1 && comment.besideCode) || !isBlank(text, comment.end, at)) break;
+      const line = isLine(comment);
+      // An ignored comment is not there: what stands above it is as near as if the line were missing.
+      if (!isIgnored(text.slice(comment.start, comment.end), rules)) {
+        if (block.length > 0 && !line) break;
+        block.unshift(comment);
+        if (!line) break;
+      }
+      at = comment.start;
+      row = comment.firstRow;
+    }
+    if (block.length === 0 || speaksOfTheFile(block)) return undefined;
+    for (const comment of block) taken.add(comment);
+    return commentDoc(block.map(textOf), rules);
+  };
+
   return {
     of(node) {
       const from = node.startIndex;
@@ -97,39 +127,25 @@ export function readDocumentation(source: ParsedSource, comments: readonly Comme
     },
 
     above(top) {
-      let at = top.startIndex;
-      let row = top.startPosition.row;
-      const block: Comment[] = [];
-      for (let i = firstFrom(comments, at) - 1; i >= 0; i--) {
-        const comment = comments[i]!;
-        const distance = row - comment.lastRow;
-        if (comment.end > at || distance > 1 || (distance === 1 && comment.besideCode) || !isBlank(text, comment.end, at)) break;
-        const line = isLine(comment);
-        // An ignored comment is not there: what stands above it is as near as if the line were missing.
-        if (!isIgnored(text.slice(comment.start, comment.end), rules)) {
-          if (block.length > 0 && !line) break;
-          block.unshift(comment);
-          if (!line) break;
-        }
-        at = comment.start;
-        row = comment.firstRow;
-      }
-      if (block.length === 0 || speaksOfTheFile(block)) return undefined;
-      for (const comment of block) taken.add(comment);
-      return commentDoc(block.map(textOf), rules);
+      const starts = startsOf(top);
+      let doc = directlyAbove(starts.at(-1)!);
+      // Nothing above the attributes: then the comment between them and the declaration speaks of it, the nearest one.
+      for (let i = 0; !doc && i < starts.length - 1; i++) doc = directlyAbove(starts[i]!);
+      return doc;
     },
 
     ofFile({ named, pkg, firstDeclaration }) {
       const own = named && this.of(named);
       if (own || !pack.docBefore) return own;
       const code = firstCode(root, pack);
+      const start = code && startsOf(code).at(-1)!;
       const isPackage = code !== null && pkg !== undefined && code.startIndex <= pkg.startIndex && pkg.endIndex <= code.endIndex;
       /** Whether the block can describe the file although it does not say so; `isFirst`: nothing but ignored comments stands above it. */
       const isHead = (block: readonly Comment[], isFirst: boolean): boolean => {
         if (block.some((comment) => taken.has(comment))) return false;
-        if (code === null) return true;
+        if (start === null) return true;
         // A later comment right above code speaks of that code: "Disable bogus warnings." above an #if.
-        return block[0]!.end <= code.startIndex && (isFirst || isPackage || code.startPosition.row - block.at(-1)!.lastRow > 1);
+        return block[0]!.end <= start.at && (isFirst || isPackage || start.row - block.at(-1)!.lastRow > 1);
       };
       let isFirst = true;
       for (let i = 0; i < comments.length && comments[i]!.start < firstDeclaration; ) {

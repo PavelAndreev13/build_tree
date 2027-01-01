@@ -57,17 +57,17 @@ export async function createExtractor(registry: LanguageRegistry = loadLanguages
       if (!registry.isParsed(lang)) return facts;
 
       const pack = await packOf(lang);
-      const text = prepass(lang, source);
+      const { parsed, shown, attributes } = prepass(lang, source);
       let tree: Tree | null;
       try {
-        tree = (await runtime!).parse(pack.language, text);
+        tree = (await runtime!).parse(pack.language, parsed);
       } catch {
         tree = null;
       }
       if (!tree) return withNote({ ...facts, errors: 1 }, 'parse-failed');
       try {
         const root = tree.rootNode;
-        const file: ParsedSource = { text, root, pack };
+        const file: ParsedSource = { text: shown, parsed, attributes, root, pack };
         const structure = readStructure(file);
         const { imports, exports } = readImports(file);
         const refs = readRefs(file, structure);

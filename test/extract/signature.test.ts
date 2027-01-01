@@ -35,6 +35,11 @@ describe('the header on one line', () => {
     expect(sigs(await typescript('function  f( a: A,   b: B, ) {}'))).toEqual(['function f( a: A, b: B, )']);
   });
 
+  it('keeps the backslash that continues a line, which may be a part of a string', async () => {
+    expect(sigs(await typescript('function f(a = "x\\', 'y") {}'))).toEqual(['function f(a = "x\\ y")']);
+    expect(sigs(await python('def f(a, \\', '    b):', '    pass'))).toEqual(['def f(a, \\ b)']);
+  });
+
   it('closes the gap where a comment or a decorator was cut out', async () => {
     const facts = await typescript('class S {', '  m(@Inject() a: A, /* b */ b: B /* last */) {}', '  n(a: A, // first', '    b: B) {}', '  o /* why */ (a/* a */: A) {}', '}');
     expect(sigs(facts).slice(1)).toEqual(['m(a: A, b: B)', 'n(a: A, b: B)', 'o (a : A)']);

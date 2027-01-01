@@ -8,7 +8,7 @@ import { DefFlag, type DefFact } from '../types.ts';
 import { MAX_DEPTH, type Declaration } from './declaration.ts';
 import { defFactsOf } from './def-facts.ts';
 import type { DocText } from './doc-text.ts';
-import { readComments, readDocumentation } from './documentation.ts';
+import { readComments, readDocumentation, type Start } from './documentation.ts';
 import { type Described, readMatches } from './matches.ts';
 import { placeByOwner } from './owners.ts';
 import type { LanguagePack } from './pack.ts';
@@ -17,8 +17,12 @@ import { bySpan, firstFrom, lastRow, type Span } from './spans.ts';
 import { pathOf, stripped, typeName, wellFormed, withoutArguments } from './text.ts';
 
 export interface ParsedSource {
-  /** The text the tree was parsed from; node indices point into it. */
+  /** What names, signatures and documentation are cut out of. Node indices point into it, whatever the parser was given. */
   text: string;
+  /** What the parser was given: blanks or a keyword stand there for words that would be an error to the grammar. */
+  parsed: string;
+  /** Attributes in front of declarations that are not in the tree, in text order. */
+  attributes: readonly Span[];
   root: Node;
   pack: LanguagePack;
 }
@@ -37,14 +41,14 @@ export interface Structure {
 const NEVER = -1;
 
 export function readStructure(source: ParsedSource): Structure {
-  const { text, root, pack } = source;
+  const { text, parsed, attributes, root, pack } = source;
   const { described, local, blocks, pkg, fileDoc } = readMatches(source);
   const nameOf = (nodes: readonly Node[]): string => stripped(wellFormed(nodes.map((node) => text.slice(node.startIndex, node.endIndex)).join('')), pack.nameStrip).trim();
 
   // What signatures leave out, and the comments documentation is looked up in. Both in text order.
   const cut = pack.skipped.length > 0 ? root.descendantsOfType([...pack.skipped]).filter((node) => node !== null) : [];
   const skipped = cut.map((node): Span => ({ start: node.startIndex, end: node.endIndex }));
-  const documentation = readDocumentation(source, readComments(source, cut));
+  const comments = readComments(source, cut);
 
   /** The first node of the declaration: the node itself or the first attribute that stands above it as a sibling. */
   const topOf = (def: Node): Node => {
@@ -56,6 +60,46 @@ export function readStructure(source: ParsedSource): Structure {
     }
     return top;
   };
+
+  const isMasked = parsed !== text;
+  /** Where a node begins: a word in front of it that only the parser was not given is a modifier and belongs to it. */
+  const beginOf = (node: Node): Start => {
+    let at = node.startIndex;
+    if (isMasked) {
+      let end = at;
+      for (; end > 0 && isSpace(parsed, end - 1); end--) if (!isSpace(text, end - 1)) at = end - 1;
+      // It may be the rest of a macro that the parser was given a keyword for, and the keyword is no part of the node.
+      const word = startOfWord(parsed, end);
+      if (parsed.slice(word, end) !== text.slice(word, end)) at = node.startIndex;
+    }
+    return { at, row: node.startPosition.row - breaksIn(text.slice(at, node.startIndex)) };
+  };
+
+  /**
+   * Where the declaration with the first node `top` begins: at the node, and at every attribute in front of it that is
+   * not in the tree, the nearest first. Comments may stand between them, but no empty line and no code.
+   */
+  const startsOf = (top: Node): Start[] => {
+    let { at, row } = beginOf(top);
+    const starts = [{ at, row }];
+    let attribute = firstFrom(attributes, at) - 1;
+    let comment = attribute < 0 ? NEVER : firstFrom(comments, at) - 1;
+    while (attribute >= 0) {
+      const isComment = comment >= 0 && comments[comment]!.start > attributes[attribute]!.start;
+      const above: Span = isComment ? comments[comment]! : attributes[attribute]!;
+      const between = text.slice(above.end, at);
+      if (between.trim() !== '' || breaksIn(between) > 1) break;
+      row -= breaksIn(text.slice(above.start, at));
+      at = above.start;
+      if (isComment) comment--;
+      else {
+        starts.push({ at, row });
+        attribute--;
+      }
+    }
+    return starts;
+  };
+  const documentation = readDocumentation(source, comments, startsOf);
 
   // --- nesting -------------------------------------------------------------------------------------------------
   // Local is what a `@local` node holds, itself included, what a block holds unless it is hoisted, and what lies in
@@ -75,7 +119,7 @@ export function readStructure(source: ParsedSource): Structure {
   }
   const scopeOf = (node: Node, isBlock: boolean): Entry => ({ start: node.startIndex, end: node.endIndex, seq: NEVER, declaration: null, isBlock, body: Infinity });
   const entries = [...local.map((node) => scopeOf(node, false)), ...blocks.map((node) => scopeOf(node, true))];
-  const statements = readStatements(described, text, skipped);
+  const statements = readStatements(described, text, skipped, beginOf);
   const itemOf = new Map<Declaration, Described>();
   const hidden = new Set(local.map((node) => node.id));
   for (const item of described) {
@@ -134,9 +178,13 @@ export function readStructure(source: ParsedSource): Structure {
     const statement = item.statement ? statements.get(item.statement.id) : undefined;
     const range = statement?.isDeclaration ? statement.node : item.def!;
     const top = topOf(range);
-    declaration.l0 = top.startPosition.row + 1;
+    declaration.l0 = startsOf(top).at(-1)!.row + 1;
     declaration.l1 = lastRow(range) + 1;
-    declaration.sig = signature(text, skipped, declaration.start, Math.min(body, declaration.end), item.name.at(-1)?.endIndex ?? NEVER, statement?.lead);
+    // What stands in front of one of several names is in the lead of each.
+    const start = statement?.lead ? declaration.start : beginOf(range).at;
+    declaration.sig = signature(
+      text, skipped, start, Math.min(body, declaration.end), item.name.at(-1)?.endIndex ?? NEVER, statement?.lead, item.tag === 'macro',
+    );
     declaration.doc = docOf(item, top, statement)?.doc;
     declaration.flags = (item.exported ? DefFlag.exported : 0) | (item.accessor ? DefFlag.accessor : 0);
     nameOwner(declaration, item);
@@ -165,7 +213,8 @@ export function readStructure(source: ParsedSource): Structure {
     if (named || !pack.docBefore) return named ?? undefined;
     const above = documentation.above(top);
     if (above || !statement || statement.isDeclaration || top.startPosition.row !== statement.firstRow) return above;
-    return documentation.above(topOf(statement.node));
+    if (statement.doc === undefined) statement.doc = documentation.above(topOf(statement.node)) ?? null;
+    return statement.doc ?? undefined;
   }
 
   const doc = documentation.ofFile({ named: fileDoc, pkg, firstDeclaration: kept[0]?.start ?? Infinity });
@@ -183,6 +232,21 @@ export function readStructure(source: ParsedSource): Structure {
   return { defs, pkg: pkg ? nameOf([pkg]) || undefined : undefined, doc, scopes, named };
 }
 
+function breaksIn(text: string): number {
+  return text.split('\n').length - 1;
+}
+
+function isSpace(text: string, at: number): boolean {
+  return text.charCodeAt(at) <= 0x20;
+}
+
+/** Where the word starts that ends at `end`: there as well when it is no word. */
+function startOfWord(text: string, end: number): number {
+  let start = end;
+  while (start > 0 && /\w/.test(text[start - 1]!)) start--;
+  return start;
+}
+
 // --- statements that declare several names -------------------------------------------------------------------------
 
 interface Statement {
@@ -193,6 +257,8 @@ interface Statement {
   firstRow: number;
   /** What stands before the first of its names, for the signature of each; '' for a statement of one name. */
   lead: string;
+  /** The comment above it, once a name has asked for it: there may be thousands of names. Null when there is none. */
+  doc?: DocText | null;
 }
 
 /**
@@ -200,7 +266,7 @@ interface Statement {
  * `static struct a { … } x, y;`. Then it is not the declaration of `x` even if there is no `y`, and what stands
  * before `x` is told without the body of the type: `static struct a`.
  */
-function readStatements(described: readonly Described[], text: string, skipped: readonly Span[]): Map<number, Statement> {
+function readStatements(described: readonly Described[], text: string, skipped: readonly Span[], beginOf: (node: Node) => Start): Map<number, Statement> {
   const items = new Map<number, Described[]>();
   for (const item of described) {
     if (!item.statement || !item.def) continue;
@@ -226,7 +292,7 @@ function readStatements(described: readonly Described[], text: string, skipped: 
     let lead = '';
     if (definesMore) {
       const cuts = bodies.length > 0 ? [...skipped.slice(firstFrom(skipped, node.startIndex), firstFrom(skipped, first.startIndex)), ...bodies].sort(bySpan) : skipped;
-      lead = withoutSkipped(text, cuts, node.startIndex, first.startIndex);
+      lead = withoutSkipped(text, cuts, beginOf(node).at, first.startIndex);
     }
     statements.set(id, { node, isDeclaration: !definesMore, firstRow: first.startPosition.row, lead });
   }
